@@ -4,6 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ACE SKU Wall - Centurion Reference v8</title>
+<script>
+(function(){
+ let promptEvent=null,refresh=null;
+ window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();promptEvent=event;if(refresh)refresh();});
+ window.addEventListener('appinstalled',function(){promptEvent=null;if(refresh)refresh(true);});
+ function show(){
+  if(location.hash!=='#install-desktop'||document.getElementById('desktop-install-panel'))return;
+  const host=document.createElement('div');host.id='desktop-install-panel';document.body.appendChild(host);
+  const shadow=host.attachShadow({mode:'open'});
+  shadow.innerHTML=`<style>:host{position:fixed;inset:0;z-index:2147483647;font:15px/1.5 system-ui,sans-serif;color:#191b20}@media print{:host{display:none!important}}.veil{position:absolute;inset:0;background:#10182799;display:grid;place-items:center;padding:16px}.panel{box-sizing:border-box;width:min(440px,100%);max-height:90vh;overflow:auto;background:white;border-radius:16px;padding:25px;box-shadow:0 18px 70px #0005}.top{display:flex;align-items:center;gap:14px}.top img{border-radius:12px;width:56px;height:56px}h2{font-size:21px;line-height:1.2;margin:0}p{color:#616975;margin:14px 0}button{font:inherit;font-weight:650;border-radius:9px;padding:11px 15px;cursor:pointer;border:1px solid #d7dbe0;background:#fff;color:#20242b}button.primary{background:#b91c2e;border-color:#b91c2e;color:white}.buttons{display:flex;flex-wrap:wrap;gap:9px}button:focus-visible{outline:3px solid #1269ae;outline-offset:3px}details{font-size:13px;color:#59616b;margin-top:16px}summary{cursor:pointer;font-weight:600}li{margin:6px 0}button[disabled]{opacity:.55;cursor:default}</style><div class="veil"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="install-title"><div class="top"><img src="./icon-192.png" alt=""><h2 id="install-title">Install SKU Wall</h2></div><p id="message" aria-live="polite">Install this tool as its own application with a dedicated icon.</p><div class="buttons"><button class="primary" id="install">Install app</button><button id="close">Continue to tool</button></div><details id="help"><summary>Install manually</summary><ul><li>Chrome: open the menu, then Cast, save, and share (or Save and share) → Install page as app.</li><li>Microsoft Edge: open the menu → Apps → Install this site as an app.</li><li>If already installed, launch the app from Start or the browser's installed apps list. Desktop shortcuts can be created through the browser or Windows.</li></ul></details></section></div>`;
+  const msg=shadow.getElementById('message'),install=shadow.getElementById('install'),help=shadow.getElementById('help'),close=shadow.getElementById('close');
+  function dismiss(){host.remove();refresh=null;history.replaceState(null,'',location.pathname+location.search)}
+  refresh=function(installed){if(installed||matchMedia('(display-mode: standalone)').matches){msg.textContent='This tool is installed or running as a standalone app.';install.disabled=true;install.textContent='Installed';return;}install.disabled=false;install.textContent=promptEvent?'Install app':'Show install instructions';msg.textContent=promptEvent?'Install this tool as its own application with a dedicated icon.':'Your browser may need a moment to prepare installation. You can also install using its app menu.';};
+  install.addEventListener('click',async function(){if(!promptEvent){help.open=true;return;}const event=promptEvent;promptEvent=null;try{await event.prompt();const result=await event.userChoice;if(result.outcome==='accepted'){refresh(true)}else{refresh();help.open=true;}}catch(e){refresh();help.open=true;}});
+  close.addEventListener('click',dismiss);shadow.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});refresh();install.focus();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
+ window.addEventListener('hashchange',show);
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2219%22%20fill%3D%22%23b91c2e%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M23%2025L23%2075%22%2F%3E%3Cpath%20d%3D%22M33%2025L33%2075%22%2F%3E%3Cpath%20d%3D%22M46%2025L46%2075%22%2F%3E%3Cpath%20d%3D%22M52%2025L52%2075%22%2F%3E%3Cpath%20d%3D%22M66%2025L66%2075%22%2F%3E%3Cpath%20d%3D%22M77%2025L77%2075%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#b91c2e">
