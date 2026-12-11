@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Screen Price Generator — v11.15</title>
+<title>Screen Price Generator — v11.16</title>
 <style>
 :root{--bg:#dfe2e5;--paper:#fff;--ink:#161616;--accent:#b11f2c;--ok:#17643c;--warn:#955600}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
@@ -463,13 +463,13 @@ const defs=[
  {id:'r1',t:'R',w:[18,24,30,36],label:'Re-Screen Pricing',title:'Window Re-Screening Suggested Retail Pricing'},
  {id:'r2',t:'R',w:[42,48,54,60],label:'Re-Screen Pricing',title:'Window Re-Screening Suggested Retail Pricing'}
 ];
-const mats=['fiber','aluminum','charcoal','sunscreen_pet','suntex','poly_film'];const money=n=>'$'+Number(n).toFixed(2);const cell=k=>`<td class="price" data-key="${k}">${money(working[k])}</td>`;
+const mats=['fiber','aluminum','charcoal','sunscreen_pet','suntex'];const money=n=>'$'+Number(n).toFixed(2);const cell=k=>`<td class="price" data-key="${k}">${money(working[k])}</td>`;
 const sheetNote='For screen sizes not listed, round up width and length to next closest size. &nbsp; Example: 17&quot; x 26&quot;, use 18&quot; x 30&quot;.';
 const sheetFooter='<span>1-800-255-3505 Outside California / 909-887-8118 Inside California</span><span>© 1999 PRIME-LINE</span>';
 const sheetHead=d=>`<div class="band">${d.label}</div><h2>${d.title}</h2><h3>3/4&quot; Aluminum Screen Frame</h3>`;
 const sheetEnd=()=>`<div class="sheet-note"><b>Note:</b> ${sheetNote}</div><div class="sheet-footer">${sheetFooter}</div>`;
-function buildR(d){let rows='';d.w.forEach((w,wi)=>lengths.forEach((l,i)=>{rows+=`<tr class="${wi>0&&i===0?'group-start':''}"><td class="size">${w}&quot; x ${l}&quot;</td>${mats.map(m=>cell(`R|${w}|${l}|${m}`)).join('')}</tr>`;}));return `<article class="paper paper-rescreen" data-sheet="${d.id}">${sheetHead(d)}<table class="matrix matrix-rescreen"><thead><tr><th>W x L<br>FRAME</th><th>FIBER</th><th>ALUMINUM</th><th>CHARCOAL<br>ALUMINUM</th><th>SUNSCREEN</th><th>SUNTEX</th><th>POLY FILM</th></tr></thead><tbody>${rows}</tbody></table>${sheetEnd()}</article>`;}
-function buildN(d){let rows='';d.w.forEach((w,wi)=>lengths.forEach((l,i)=>{let c='';mats.forEach(m=>c+=cell(`N|${w}|${l}|${m}|mill`)+cell(`N|${w}|${l}|${m}|painted`));rows+=`<tr class="${wi>0&&i===0?'group-start':''}"><td class="size">${w}&quot; x ${l}&quot;</td>${c}</tr>`;}));return `<article class="paper paper-new" data-sheet="${d.id}">${sheetHead(d)}<table class="matrix matrix-new"><thead><tr><th>W x L</th><th colspan="2">FIBER</th><th colspan="2">ALUMINUM</th><th colspan="2">CHARCOAL<br>ALUMINUM</th><th colspan="2">SUNSCREEN</th><th colspan="2">SUNTEX</th><th colspan="2">POLY FILM</th></tr><tr><th>FRAME</th>${Array(6).fill('<th>Mill</th><th>Painted</th>').join('')}</tr></thead><tbody>${rows}</tbody></table>${sheetEnd()}</article>`;}
+function buildR(d){let rows='';d.w.forEach((w,wi)=>lengths.forEach((l,i)=>{rows+=`<tr class="${wi>0&&i===0?'group-start':''}"><td class="size">${w}&quot; x ${l}&quot;</td>${mats.map(m=>cell(`R|${w}|${l}|${m}`)).join('')}</tr>`;}));return `<article class="paper paper-rescreen" data-sheet="${d.id}">${sheetHead(d)}<table class="matrix matrix-rescreen"><thead><tr><th>W x L<br>FRAME</th><th>FIBER</th><th>ALUMINUM</th><th>CHARCOAL<br>ALUMINUM</th><th>SUNSCREEN</th><th>SUNTEX</th></tr></thead><tbody>${rows}</tbody></table>${sheetEnd()}</article>`;}
+function buildN(d){let rows='';d.w.forEach((w,wi)=>lengths.forEach((l,i)=>{let c='';mats.forEach(m=>c+=cell(`N|${w}|${l}|${m}|mill`)+cell(`N|${w}|${l}|${m}|painted`));rows+=`<tr class="${wi>0&&i===0?'group-start':''}"><td class="size">${w}&quot; x ${l}&quot;</td>${c}</tr>`;}));return `<article class="paper paper-new" data-sheet="${d.id}">${sheetHead(d)}<table class="matrix matrix-new"><thead><tr><th>W x L</th><th colspan="2">FIBER</th><th colspan="2">ALUMINUM</th><th colspan="2">CHARCOAL<br>ALUMINUM</th><th colspan="2">SUNSCREEN</th><th colspan="2">SUNTEX</th></tr><tr><th>FRAME</th>${Array(mats.length).fill('<th>Mill</th><th>Painted</th>').join('')}</tr></thead><tbody>${rows}</tbody></table>${sheetEnd()}</article>`;}
 function render(){document.getElementById('sheets').innerHTML=defs.map(d=>d.t==='R'?buildR(d):buildN(d)).join('');document.querySelectorAll('.price').forEach(td=>{td.contentEditable=editing?'true':'false';td.addEventListener('blur',()=>{const n=Number(td.textContent.replace(/[$,\s]/g,''));if(!Number.isFinite(n)||n<0){td.classList.add('invalid');return;}working[td.dataset.key]=Number(n.toFixed(2));td.textContent=money(n);td.classList.remove('invalid');updateChanged();});td.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();td.blur();}if(e.key==='Escape'){td.textContent=money(working[td.dataset.key]);td.blur();}});});updateChanged();}
 function diffs(){return Object.keys(working).filter(k=>Number(working[k])!==Number(saved[k]));}function updateChanged(){const d=new Set(diffs());document.querySelectorAll('.price').forEach(td=>td.classList.toggle('changed',d.has(td.dataset.key)));const n=d.size;document.getElementById('saveBtn').disabled=n===0;document.getElementById('discardBtn').disabled=n===0;}
 function setEditing(v){editing=v;document.getElementById('editBtn').textContent=v?'Lock Editing':'Edit Prices';document.querySelectorAll('.price').forEach(td=>td.contentEditable=v?'true':'false');}
@@ -491,7 +491,7 @@ const MATERIALS=[
  ['fiber_grey','Fiber Grey','fiber'],['fiber_black','Fiber Black','fiber'],
  ['aluminum','Aluminum','aluminum'],['charcoal','Charcoal Aluminum','charcoal'],
  ['sunscreen','Sunscreen','sunscreen_pet'],['suntex','Suntex','suntex'],
- ['pet_screen','Pet Screen','sunscreen_pet'],['poly_film','Poly Film','poly_film']
+ ['pet_screen','Pet Screen','sunscreen_pet']
 ];
 // Material selections are distinct for builders; existing pricing categories remain unchanged.
 const materialPriceKey=value=>MATERIALS.find(([id])=>id===value)?.[2]||value;
@@ -896,7 +896,7 @@ function writePdfOrder(customer,cards){
  objs[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${count} >>`;
  const metadata=objs.length;
  const title=`${customer.customer||'Customer'} - ${customer.date} - Screen Service Order`;
- objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.15) >>`);
+ objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.16) >>`);
  const parts=[];let off=0;
  const writeBytes=bytes=>{parts.push(bytes);off+=bytes.length;};
  const write=s=>writeBytes(encoder.encode(s));
@@ -972,7 +972,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
     <div class="secret-credit-emblem" aria-hidden="true"></div>
     <p class="secret-credit-intro">Created by</p>
     <h2 id="secretCreditName" class="secret-credit-name">Cody H.</h2>
-    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.15</span></p>
+    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.16</span></p>
     <dl class="secret-credit-contacts">
       <dt>Developer</dt><dd><a href="https://github.com/merlin-dev-33" target="_blank" rel="noopener noreferrer">merlin-dev-33 on GitHub</a></dd>
     </dl>
