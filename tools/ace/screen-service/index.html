@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Screen Price Generator — v11.14</title>
+<title>Screen Price Generator — v11.15</title>
 <style>
 :root{--bg:#dfe2e5;--paper:#fff;--ink:#161616;--accent:#b11f2c;--ok:#17643c;--warn:#955600}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
@@ -488,9 +488,13 @@ if(!orderRoot)return;
 const widths=[18,24,30,36,42,48,54,60];
 const lengths=[24,30,36,42,48,54,60,66,72,78,84,96];
 const MATERIALS=[
- ['fiber','Fiber'],['aluminum','Aluminum'],['charcoal','Charcoal Aluminum'],
- ['sunscreen_pet','Sunscreen / Pet Screen'],['suntex','Suntex'],['poly_film','Poly Film']
+ ['fiber_grey','Fiber Grey','fiber'],['fiber_black','Fiber Black','fiber'],
+ ['aluminum','Aluminum','aluminum'],['charcoal','Charcoal Aluminum','charcoal'],
+ ['sunscreen','Sunscreen','sunscreen_pet'],['suntex','Suntex','suntex'],
+ ['pet_screen','Pet Screen','sunscreen_pet'],['poly_film','Poly Film','poly_film']
 ];
+// Material selections are distinct for builders; existing pricing categories remain unchanged.
+const materialPriceKey=value=>MATERIALS.find(([id])=>id===value)?.[2]||value;
 let nextItemId=1;
 const items=document.getElementById('orderItems');
 const money=n=>'$'+Number(n||0).toFixed(2);
@@ -566,12 +570,12 @@ function priceItem(card){
  if(w==null||h==null||w<=0||h<=0){error='Enter width and length.';}
  else if(!rw||!rh){error='Pricing matrix unavailable.';}
  else if(f.workType==='rescreen'){
-  key=`R|${rw}|${rh}|${f.material}`;base=prices[key];if(base==null)error='No matching rescreen price found.';
+  key=`R|${rw}|${rh}|${materialPriceKey(f.material)}`;base=prices[key];if(base==null)error='No matching rescreen price found.';
  }else{
   const framePricing=f.frameColor==='mill'?'mill':(f.frameColor==='bronze'||f.frameColor==='white')?'painted':'';
   if(!framePricing){error='Select frame color.';}
   else{
-   key=`N|${rw}|${rh}|${f.material}|${framePricing}`;base=prices[key];if(base==null)error='No matching New Screen price is cataloged for this size yet.';
+   key=`N|${rw}|${rh}|${materialPriceKey(f.material)}|${framePricing}`;base=prices[key];if(base==null)error='No matching New Screen price is cataloged for this size yet.';
   }
  }
  const qty=Math.max(1,Math.floor(Number(f.quantity)||1));
@@ -892,7 +896,7 @@ function writePdfOrder(customer,cards){
  objs[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${count} >>`;
  const metadata=objs.length;
  const title=`${customer.customer||'Customer'} - ${customer.date} - Screen Service Order`;
- objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.14) >>`);
+ objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.15) >>`);
  const parts=[];let off=0;
  const writeBytes=bytes=>{parts.push(bytes);off+=bytes.length;};
  const write=s=>writeBytes(encoder.encode(s));
@@ -968,7 +972,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
     <div class="secret-credit-emblem" aria-hidden="true"></div>
     <p class="secret-credit-intro">Created by</p>
     <h2 id="secretCreditName" class="secret-credit-name">Cody H.</h2>
-    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.14</span></p>
+    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.15</span></p>
     <dl class="secret-credit-contacts">
       <dt>Developer</dt><dd><a href="https://github.com/merlin-dev-33" target="_blank" rel="noopener noreferrer">merlin-dev-33 on GitHub</a></dd>
     </dl>
