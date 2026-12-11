@@ -1,0 +1,125 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Fold • Gift wrap planner</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw 20px;background:#f7f5ee;color:#163e36;font:16px/1.5 system-ui}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #bbc6bc;padding-bottom:20px;margin-bottom:24px}h1{font:italic bold 44px Georgia;margin:0}small,strong{font:bold 11px system-ui;letter-spacing:1.6px;text-transform:uppercase}button{background:#174b40;color:white;border:none;padding:13px 18px;border-radius:30px;font-weight:bold;cursor:pointer}main{display:grid;grid-template-columns:305px 1fr;gap:20px}article,aside{background:white;border:1px solid #deded4;border-radius:18px;overflow:hidden;min-width:0}aside,footer,section{padding:24px}h2{font:26px Georgia;margin:0 0 14px}label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}input{width:100%;padding:10px;border:1px solid #bfcac2;border-radius:8px;color:inherit;font:18px system-ui;background:#fcfcf8}input:focus{outline:2px solid #b56a42}p{font-size:14px;color:#526660;margin:10px 0}summary{cursor:pointer;font-weight:600;margin-top:22px}section{display:block;background:#123f36;color:#fff9e9}#size{font:clamp(29px,4vw,48px) Georgia;margin:5px 0}#fit{font-size:14px;color:#ffe1ac}svg{width:100%;display:block;background:#fafaf6}footer{border-top:1px solid #ddd}b{color:#163e36}#error{color:#a13124}span{color:#b54832}@media(max-width:750px){main{display:block}aside{margin-bottom:14px}aside,footer,section{padding:17px}h1{font-size:34px}}@media print{body{padding:0}button,aside{display:none}main{display:block}section,#fit{color:black;background:white}svg{max-height:330px}header{margin-bottom:8px}}
+.row{display:block}.measure{display:grid;grid-template-columns:minmax(0,1fr) 98px;gap:8px}select{font:16px system-ui;color:inherit;background:#eef5ef;border:1px solid #bfcac2;border-radius:8px;padding:6px}#mode{width:100%;padding:10px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px;padding:14px}nav button{background:white;border:1px solid #d7ded8;border-radius:10px;text-align:left;padding:11px;color:#587569}nav button[aria-pressed=true]{background:#e6f2e9;border-color:#205748}em{display:block;font:13px system-ui;margin-top:4px}nav button:hover{border-color:#205748}main{align-items:start}article[hidden]{display:none}@media print{nav{display:none}footer{padding:10px}}@media(max-width:480px){nav{grid-template-columns:1fr 1fr;padding:8px}nav button{padding:8px}body{padding:12px}} </style>
+<header><div><h1><span>✳</span> Fold</h1><small>Gift wrap planner</small></div><button onclick="window.print()">Print layout</button></header>
+<main><aside><h2>Measure your box</h2><small>Outside dimensions · inches</small>
+<div class=row><label>Length<input value="12"></label><label>Width<input value="8"></label><label>Height<input value="3"></label></div>
+<p>Enter inches and pick a fraction in 1/16″ steps, or type the full measurement (8.5 or 8 1/2). Start with the largest face down.</p>
+<label for=mode>Available paper</label><select id=mode><option value=0>Unlimited paper</option><option value=1>Fixed-width roll</option><option value=2>Precut sheet</option></select>
+<div id=stock hidden><label>Paper width<input value="30"></label><div id=sheet hidden><label>Paper length<input value="24"></label></div></div>
+<details><summary>Seams &amp; folds</summary>
+<label>Underlap at center<input value="3/4"></label>
+<label>Fold under exposed edge<input value="1/2"></label>
+<label>Overlap on each end face<input value="1/2"></label>
+<p>Use zero for a raw edge. Keep end overlap smaller than box height.</p></details>
+<p id=error role=alert></p><p>Sample measurements are filled in. Replace them with yours before cutting.</p></aside>
+<article id=plan><section aria-live=polite><small id=title></small><div id=size></div><div id=fit></div></section>
+<nav id=options aria-label="Compare wrapping methods"></nav><svg viewBox="0 0 620 360" role=img aria-label="Cutting layout viewed from above" id=map></svg>
+<footer id=guide></footer></article></main>
+<script>
+const fields=[...document.querySelectorAll('input')], el=id=>document.getElementById(id)
+function read(i){
+let s=i.value.trim().replace(/["″]$/,'').trim(),m=s.match(/^(?:(\d+)[ -]+)?(\d+)\s*\/\s*(\d+)$/)
+return m?Number(m[1]||0)+m[2]/m[3]:/^([0-9]+\.?[0-9]*|\.\d+)$/.test(s)?Number(s):NaN}
+function fmt(x){let n=Math.round(x*16),a=Math.floor(n/16),b=n%16,d=16;if(!b)return a+'″';while(b%2===0){b/=2;d/=2}return (a?a+' ':'')+b+'/'+d+'″'}
+const up=x=>Math.ceil(x*16-1e-8)/16
+const mode=el('mode'),pair=(a,b)=>fmt(a)+' × '+fmt(b)
+let picks=[]
+function draw(){
+const [L,W,H,R,S,u,t,o]=fields.map(read),m=+mode.value
+el('stock').hidden=!m;el('sheet').hidden=m!==2
+const vals=[L,W,H,u,o,...(m?[R]:[]),...(m===2?[S]:[])]
+let msg=![...vals,t].every(x=>Number.isFinite(x)&&x>=0&&x<10000)||Math.min(...vals)<1/16?'Check measurements and seam settings. Use at least 1/16″ except for the hem.':o>=Math.min(L,W,H)?'Set end overlap below the smallest box dimension.':''
+el('error').textContent=msg;el('plan').hidden=!!msg;if(msg)return
+const r=m?R:Infinity,s=m===2?S:Infinity,plans={}
+function add(name,p,cuts,layout=''){
+let a=Math.max(...cuts.map(c=>c[0]+c[2])),b=Math.max(...cuts.map(c=>c[1]+c[3]))
+let dx=up(Math.max(0,a-r)),dy=up(Math.max(0,b-s)),loss=dx+dy
+let area=cuts.reduce((n,[x,y])=>n+x*y,0),score=[loss,m===1?b:area,area,a*b]
+let old=plans[name]
+if(old){let j=score.findIndex((v,i)=>v!==old.score[i]);if(j<0||score[j]>old.score[j])return}
+plans[name]={...p,name,cuts,a,b,dx,dy,loss,area,score,layout}}
+function one(name,p,A,B){
+add(name,p,[[A,B,0,0]])
+add(name,p,[[B,A,0,0]])}
+for(let [l,w,h] of [[L,W,H],[W,L,H],[L,H,W],[H,L,W],[W,H,L],[H,W,L]]){
+let A=up(l+h+o),C=2*(w+h),B=up(C+u+t),p={l,w,h,A,B}
+if(h<=w){
+one(l===L&&w===W?'Standard':'Alternate orientation',p,A,B)
+one('Corner seam',{...p,corner:true,B:up(C+u)},A,up(C+u))
+// Join two panels flat, then wrap the joined sheet. Reserve one extra lap.
+let lap=up(u),T=B+lap
+if(lap<l){
+let small=Math.floor((A+lap)*8)/16,big=A+lap-small
+for(let i of [0,1])for(let j of [0,1])for(let side of [0,1]){
+let [a,b]=i?[B,big]:[big,B],[c,d]=j?[B,small]:[small,B]
+add('Two panels',{...p,big,small,lap,axial:true},[[a,b,0,0],[c,d,side?a:0,side?0:b]])}}
+
+for(let band of [true,false]){
+let small=band?up(2*lap+Math.max(.5,w/4)):Math.floor(T*8)/16
+if(small*2>T||band&&small>w)continue
+let big=T-small
+for(let i of [0,1])for(let j of [0,1])for(let side of [0,1]){
+let [a,b]=i?[big,A]:[A,big],[c,d]=j?[small,A]:[A,small]
+add(band?'Decorative band':'Two panels',{...p,big,small,lap,band},[[a,b,0,0],[c,d,side?a:0,side?0:b]])}}
+}
+// Unfold the four side faces and the top regions nearest each edge.
+// The top ridge runs along the longer axis. Project all extreme vertices.
+if(l>=w){
+let X=l/2,Y=w/2,D=h+Math.max(o,u)/2
+let verts=[[X+D,Y],[X,Y+D],[X+Y+D,0],[X-Y,2*Y+D]]
+for(let deg=1;deg<90;deg++){
+let rad=deg*Math.PI/180,c=Math.cos(rad),q=Math.sin(rad)
+let extent=(a,b)=>up(2*Math.max(...verts.map(([x,y])=>x*a+y*b)))
+let a=extent(c,q),b=extent(q,c)
+add('Diagonal envelope',{l,w,h,deg,A:a,B:b},[[a,b,0,0]])}
+}}
+picks=Object.values(plans).sort((a,b)=>Number(!!a.loss)-Number(!!b.loss)|| (a.loss? a.loss-b.loss:0)||rank(a)-rank(b)||a.score[1]-b.score[1])
+function rank(p){return p.band?4:p.big?5:p.deg?2:p.corner?3:1}
+el('options').innerHTML=picks.map((p,i)=>`<button onclick="showPlan(${i})"><b>${p.name}</b><em>${p.loss?'Short '+[p.dx?fmt(p.dx)+' wide':'',p.dy?fmt(p.dy)+' long':''].filter(Boolean).join(' + '):pair(p.a,p.b)}</em></button>`).join('')
+showPlan(0)}
+function showPlan(i){
+const p=picks[i],{l,w,h,A,B,deg,big,small,lap,band,corner,cuts,a,b,loss}=p
+const [,,,R,S,u,t,o]=fields.map(read),m=+mode.value
+Array.from(el('options').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+el('title').textContent=p.name+' · '+(loss?'More paper needed':i?'Fits':'Recommended')
+el('size').textContent=pair(a,b)
+el('fit').textContent=loss?'Do not cut yet. '+(picks[0].loss?'None of the tested layouts fit. ':'')+'This plan needs '+[p.dx?fmt(p.dx)+' more width':'',p.dy?fmt(p.dy)+' more length':''].filter(Boolean).join(' and ')+'.':(m===1?'Unroll '+fmt(b)+' · ':m===2?'Sheet · ':'')+(m?Math.round(100*p.area/(R*(m===1?b:S)))+'% of stock area used · ':'')+(big?'Two cuts inside this footprint':'One cut')
+let k=Math.min(440/a,230/b),x=310-a*k/2,y=175-b*k/2
+let rect=(x,y,w,h,color)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" stroke="#306451"/>`
+let base=cuts.map(([a,b,X,Y],j)=>rect(x+X*k,y+Y*k,a*k,b*k,j?'#efc38c':'#d6e9dc')+(big?`<text x="${x+(X+a/2)*k}" y="${y+(Y+b/2)*k+6}">${j?'B':'A'}</text>`:'')).join('')
+let f=h+(corner?0:w/2+t),g=B-w-f,angle=deg||((a===A)?0:90)
+let wrap=`<g transform="translate(310 175) rotate(${angle})">${rect(-l*k/2,(deg?-w/2:g-B/2)*k,l*k,w*k,'#205748')}${deg?'':rect(-A*k/2,B*k/2-3,A*k,3,'#bd503d')}</g>`
+el('map').innerHTML=`<g text-anchor="middle" font-size="19" fill="#123f36">${base}${big?'':wrap}<text x="310" y="35">${fmt(a)}</text><text transform="translate(62 175) rotate(-90)">${fmt(b)}</text><text x="310" y="336" font-size="16">${big?'CUT BETWEEN A AND B':deg?'CENTER BOX · '+deg+'° CLOCKWISE':'DARK GREEN BOX · RED FINISHING EDGE'}</text></g>`
+let steps=big?[`Cut A at ${pair(...cuts[0])} and B at ${pair(...cuts[1])}. ${band?'Use contrasting paper for B if available.':''}`,p.axial?`Place both panels print side down with their ${fmt(B)} edges vertical. Put A on the left and B on the right. Overlap those edges by ${fmt(lap)} and tape the join on the back. The assembled sheet measures ${pair(A,B)}.`:`Turn each piece so its ${fmt(A)} edge is horizontal. Place B above A, printed sides down. Overlap their matching edges by ${fmt(lap)} with B underneath A. Tape the join on the back. The assembled sheet measures ${pair(A,B)}.`]:[]
+if(deg)steps.push(`Mark the sheet center by matching opposite corners. Center the ${pair(l,w)} face down, height ${fmt(h)}. Rotate the ${fmt(l)} edge ${deg}° clockwise from horizontal.`,`Crease along all four base edges. Lift the flaps along the two longer sides first, pinching excess paper into diagonal pleats at each corner. Fold over the top edges toward the center.`,`Bring the two ends up, tuck the pleats inward and tape the tips flat. Dry-fit first. The model checks face coverage with a ${fmt(up(Math.max(o,u)/2))} approximate allowance per flap. Thick paper and corner pleats can consume extra material. No rolled hem.`)
+else{
+if(!big&&angle)steps.push('Turn the cut sheet 90° counterclockwise so the red edge is at the bottom.')
+steps.push(`Place the ${pair(l,w)} face down on the unprinted side, height ${fmt(h)}. Run the ${fmt(l)} dimension horizontally. Center left to right with about ${fmt((A-l)/2)} at each end.`,`Leave ${fmt(f)} below the box and about ${fmt(g)} above. Bring the upper edge around first. ${corner?'Align the lower raw edge with the near corner on the upward face.':(t?'Fold '+fmt(t)+' under along the lower edge. ':'')+'Bring that edge to the center of the upward face.'} Secure with double-sided tape.`,`Pinch the sides inward at each end. Crease diagonally and close the broad flaps with about ${fmt(o)} overlap. Check before taping.`)}
+el('guide').innerHTML='<h2>'+ (big?'Cut, join &amp; wrap':'Place &amp; wrap')+'</h2>'+steps.map((v,j)=>'<p><b>'+(j+1)+'. </b>'+v+'</p>').join('')+'<p>Cut sizes round up to 1/16″. Placement marks are approximate. Test the folds before trimming.</p>'
+}
+mode.onchange=draw
+fields.forEach((i,index)=>{
+ const label=i.parentElement, group=document.createElement('div'), menu=document.createElement('select')
+ group.className='measure'
+ i.id='measure'+index
+ label.htmlFor=i.id
+ menu.setAttribute('aria-label',label.textContent.trim()+' fraction in inches')
+ label.after(group)
+ group.append(i,menu)
+ for(let n=0;n<16;n++)menu.add(new Option(fmt(n/16),String(n)))
+ function sync(){
+ const v=read(i)
+ menu.value=Number.isInteger(v*16)?String(v*16%16):'0'
+ }
+ menu.onchange=()=>{
+ const v=read(i),whole=Number.isFinite(v)?Math.floor(v):0
+ i.value=fmt(whole+Number(menu.value)/16).slice(0,-1)
+ draw()
+ }
+ i.oninput=()=>{sync();draw()}
+ i.onfocus=()=>i.select()
+ sync()
+});draw()
+</script></html>
