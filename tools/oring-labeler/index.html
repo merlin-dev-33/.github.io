@@ -1,0 +1,2469 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O-Ring Slip Generator V39 — Clear All / New Label</title><style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e9edf4;background:#111827}*{box-sizing:border-box}body{margin:0}.app{max-width:1120px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 8px}p{color:#aab5c7}.layout{display:grid;grid-template-columns:minmax(310px,1fr) 340px;gap:22px}.panel{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:12px;color:#cbd5e1;display:flex;flex-direction:column;gap:5px}input,select{width:100%;background:#0f172a;border:1px solid #475569;border-radius:7px;padding:10px;color:white;font-size:15px}input:focus{outline:2px solid #38bdf8}.wide{grid-column:1/-1}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer;background:#38bdf8;color:#071422}button.secondary{background:#475569;color:white}.note{font-size:12px;line-height:1.5;color:#aab5c7}.previewwrap{display:flex;justify-content:center;background:#64748b;padding:16px;border-radius:8px;overflow:auto}.slip{width:68mm;max-width:none;flex-shrink:0;background:white;color:#000;margin:0;padding:1.6mm 1.5mm 1.6mm;font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;line-height:1.1;overflow:visible}.slip .top{text-align:center;border-bottom:1px solid black;padding-bottom:1px}.slip .brand{font-size:11pt;font-weight:900;letter-spacing:.2px}.slip .sub{font-size:8pt;letter-spacing:.4px}.slip .partHead{text-align:center;margin:2px 0 1.5px;padding:2px 1px;border:1.5px solid #000}.slip .partLabel{font-size:7pt;font-weight:700;letter-spacing:.35px}.slip .partNumber{font-size:19pt;font-weight:900;letter-spacing:.1px;overflow-wrap:anywhere;line-height:1.03}.slip .size{text-align:center;font-size:10.5pt;font-weight:900;margin:1px 0 1px}.slip .desc{text-align:center;font-size:7.8pt;font-weight:600;margin:2px 0 2px;line-height:1.12}.slip .derivedBox{border:1px solid #000;padding:1px 0;margin:2px 0 3px}.slip .sizeCallout{margin:2px 0 2px;padding:2px 1mm 1px;text-align:center;font-size:8.3pt;font-weight:800;line-height:1.12;letter-spacing:-.12px}.slip .sizeCallout .inSize,.slip .sizeCallout .mmSize{display:block;font-size:inherit;font-weight:800;white-space:nowrap}.slip .sizeCallout .mmSize{margin-top:2px}.slip .sizeCallout.long{font-size:7.2pt}.slip .derivedTitle{display:none!important}.slip .derivedSize{display:none!important}.slip .diagramWrap{display:flex;justify-content:center;margin:1px 0 2px}.slip .ringSvg{width:62mm!important;min-width:62mm!important;max-width:62mm!important;height:auto;display:block;flex-shrink:0}.slip .derivedBox{padding:1px 0}.slip .derivedBox .derivedTitle,.slip .derivedBox .derivedSize,.slip .dimTable,.slip .dimHint{margin-left:1.0mm;margin-right:1.0mm}.slip .diagramWrap{width:100%;overflow:visible}.slip .dimRow{grid-template-columns:11mm 1fr}.slip .dimTable{border-top:1px solid #999;margin-top:1px}.slip .dimRow{display:grid;grid-template-columns:9.5mm 1fr;gap:3px;border-top:1px solid #ccc;padding:1.2px 0;font-size:8.2pt;line-height:1.06;align-items:start}.slip .dimRow:first-child{border-top:0}.slip .certHeader{font-size:7pt;font-weight:900;letter-spacing:.3px;border-top:1px solid #222;padding-top:2px;margin-top:2px}.slip .certSection{margin-top:2px}.slip .certHeading{font-size:7pt;font-weight:800;border-top:1px solid #555;padding-top:1.5px;margin-bottom:1px;overflow-wrap:anywhere}.slip .certMetaRow{display:flex;gap:3px;align-items:baseline;justify-content:space-between;font-size:7.6pt;padding:1px 0;line-height:1.06;border-top:1px solid #ddd}.slip .certMetaRow span{white-space:normal}.slip .certMetaRow b{font-weight:800}.slip .certQtyLine{font-size:7.6pt}.slip .dimImperial,.slip .dimMetric{display:block;font-size:8.2pt;line-height:1.06;white-space:normal;overflow-wrap:normal}.slip .dimMetric{margin-top:1px;font-weight:700}.slip .dimRow b{white-space:nowrap}.slip .dimHint{text-align:center;font-size:6.0pt;margin-top:1px;color:#333;line-height:1.1}.slip .spec{display:flex;justify-content:space-between;gap:4px;border-top:1px solid #aaa;padding:1.5px 0;font-size:7.6pt;line-height:1.07}.slip .spec strong{text-align:right}.slip .qty{border:1px solid #000;padding:2px;margin:2px 0;text-align:center;font-size:13pt;font-weight:900}.slip .barcode{width:100%;height:26px;display:block;margin-top:2px}.slip .barcodeText{text-align:center;font-size:6.5pt;font-weight:bold;letter-spacing:.4px}.slip .foot{text-align:center;font-size:7pt;border-top:1px solid #999;margin-top:8px;padding-top:5px}.slip .muted{font-size:8pt}.hidden{display:none!important}@media(max-width:780px){.layout{grid-template-columns:1fr}.app{padding:14px}}@media print{@page{size:80mm auto;margin:0}html,body{background:white!important;margin:0!important;padding:0!important;zoom:1!important}.app{display:none!important}#printArea{display:block!important}.slip{width:68mm;margin-left:6mm;margin-right:6mm;page-break-after:always;break-after:page;padding:1.6mm 1.5mm 1.6mm;box-shadow:none;overflow:visible}.slip:last-child{page-break-after:auto;break-after:auto}}
+
+
+
+/* V30: Epson feed compensation, preserving V25 measured offsets. V25 produced
+   120 mm front + 110 mm back at CSS 113+113. CSS 101/111 mm aims for two
+   physical 108 mm panels (5 mm shorter each) while retaining that offset,
+   while keeping the V22 receipt printer path and 1:1 SVG geometry unchanged.
+   Do not scale the SVG when stretching the enclosing diagram box. */
+.slip.foldSlip{padding:0!important;height:212mm;min-height:212mm;max-height:212mm;position:relative;overflow:hidden!important;display:flex;flex-direction:column;background:#fff}
+.slip.foldSlip .labelHalf{padding:1.6mm 1.5mm 1.6mm;overflow:hidden;display:flex;flex-direction:column;flex-shrink:0}
+.slip.foldSlip .labelHalf.front{height:101mm;min-height:101mm;max-height:101mm}
+.slip.foldSlip .labelHalf.back{height:111mm;min-height:111mm;max-height:111mm}
+.slip.foldSlip .labelHalf.back .labelInner{transform:rotate(180deg);transform-origin:center center;height:100%;min-height:0;display:flex;flex-direction:column}
+.slip.foldSlip .labelHalf.front .labelInner{height:100%;min-height:0;display:flex;flex-direction:column}
+.slip.foldSlip .labelInner>*{flex-shrink:0}
+.slip.foldSlip .foldLine{position:absolute;left:0.8mm;right:0.8mm;top:101mm;border-top:.32mm dashed #666;pointer-events:none;z-index:2}
+/* The diagram's surrounding box, not its dimensioned 1:1 SVG, absorbs available height. */
+.slip.foldSlip .labelInner>.derivedBox{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;margin:1.5mm 0 .7mm}
+/* Reclaim whitespace from the front's surrounding text before cropping a full-size ring. */
+.slip.foldSlip .labelHalf.front{padding-top:1mm;padding-bottom:1mm}
+.slip.foldSlip .labelHalf.front .top{padding-bottom:0}
+.slip.foldSlip .labelHalf.front .partHead{padding-top:1px;padding-bottom:1px}
+.slip.foldSlip .labelHalf.front .size{margin:0}
+.slip.foldSlip .labelHalf.front .desc{margin:0}
+.slip.foldSlip .labelHalf.front .labelInner>.derivedBox{margin:.7mm 0 .35mm}
+.slip.foldSlip .labelInner>.derivedBox>.sizeCallout{flex:0 0 auto}
+.slip.foldSlip .labelInner>.derivedBox>.diagramWrap{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;margin:1mm 0 .4mm}
+.slip.foldSlip .labelInner>.derivedBox>.qrDiagramWrap{align-items:center;margin:0}
+.slip.foldSlip .ringSvg{flex:0 0 auto}
+.slip.foldSlip .bigBagQr{width:46mm!important;height:46mm!important;flex:0 0 auto;display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+.slip.foldSlip .qrFallback{font-size:7pt;text-align:center;padding:8mm 2mm;line-height:1.25}
+@media print{
+  @page{size:80mm auto;margin:0}
+  .slip.foldSlip{width:68mm!important;height:212mm!important;min-height:212mm!important;max-height:212mm!important;margin-left:6mm!important;margin-right:6mm!important;padding:0!important;page-break-after:always;break-after:page}
+  .slip.foldSlip:last-child{page-break-after:auto;break-after:auto}
+}
+
+.bagQrWidget{border:1px solid #475569;border-radius:8px;padding:12px;margin:12px 0;background:#0e2234}
+.bagQrWidget h3{margin:0 0 5px;font-size:15px}
+.bagQrWidget p{font-size:12px;line-height:1.45;margin:5px 0 8px;color:#c7d5e5}
+.bagQrWidget .qrTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bagQrWidget .qrTools button{font-size:12px;padding:8px 12px}
+.bagQrWidget #bagQrStatus{font-size:12px;margin:8px 0 0;color:#a4d5ec;min-height:1.3em;overflow-wrap:anywhere}
+.bagQrWidget #bagQrStatus.error{color:#fca5a5}
+.bagQrWidget .qrManual{margin-top:8px;display:flex;gap:7px}
+.bagQrWidget .qrManual input{min-width:0;flex:1;font-size:12px;padding:7px}
+
+/* V29 — balance the part number between the barcode and center fold.
+   The flexible diagram box absorbs this 1–1.6 mm spacing; lengths, fold calibration,
+   QR geometry and barcode bars are unchanged. */
+.slip.foldSlip .labelHalf.front .barcodeText{margin-top:1mm}
+.slip.foldSlip .labelHalf.back .barcodeText{margin-top:1.6mm}
+
+/* OCR intake */
+.ocrbox{background:#0f172a;border:1px solid #475569;border-radius:12px;padding:14px;margin-bottom:18px}
+.ocrbox h2{font-size:18px;margin:0 0 5px}.ocrbox .hint{font-size:12px;line-height:1.5;margin:4px 0 12px;color:#b6c6d8}
+.dropzone{border:2px dashed #64748b;padding:16px;border-radius:9px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;cursor:pointer;background:#19283d}
+.dropzone.dragover{background:#18394b;border-color:#38bdf8}.dropzone strong{display:block;font-size:13px}.dropzone small{color:#b7c8da;display:block;margin-top:3px}
+.ocrbutton{background:#334155;color:#f8fafc;font-size:12px;padding:9px 12px}.ocrbutton.primary{background:#38bdf8;color:#061220}.ocrbutton:disabled{opacity:.4;cursor:not-allowed}
+.ocrtools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}.ocrtools label{flex-direction:row;align-items:center;gap:6px;font-size:12px}
+.ocrtools input[type=checkbox]{width:auto}
+.ocrimage{margin-top:11px;display:none}.ocrimage canvas{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;cursor:crosshair;touch-action:none;background:#111827;border:1px solid #526276;border-radius:5px}.ocrimage .help{color:#aab5c7;font-size:11px;margin:5px 0}
+.ocrstatus{font-size:12px;color:#cbd5e1;margin:10px 0 3px;line-height:1.45;min-height:1.5em}.ocrstatus.error{color:#fca5a5}.ocrstatus.success{color:#86efac}
+#ocrProgress{width:100%;height:7px;margin:5px 0;accent-color:#38bdf8;display:none}
+.ocrresults{margin-top:10px;padding:10px;background:#1e293b;border:1px solid #475569;border-radius:8px;display:none}
+.ocrresults h3{font-size:13px;margin:0 0 7px}.ocrresults dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:5px 9px;margin:5px 0 10px;font-size:12px}.ocrresults dt{color:#a5b4c8}.ocrresults dd{margin:0;overflow-wrap:anywhere;font-weight:700}
+.ocrresults .warning{font-size:12px;line-height:1.5;color:#fcd34d;margin-bottom:9px}.ocrresults .info{font-size:11px;color:#cbd5e1;line-height:1.5;margin-top:8px}
+.ocrresults details{margin-top:10px;font-size:12px;color:#cbd5e1}.ocrresults pre{font-size:11px;background:#0b1220;border-radius:6px;padding:9px;max-height:170px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.verification{display:none;border:1px solid #f59e0b;background:#2f2718;padding:10px;margin-top:10px;border-radius:8px;font-size:12px;line-height:1.5;color:#fde68a}.verification label{display:flex;flex-direction:row;align-items:start;gap:8px;color:#fef3c7;font-size:12px}.verification input{width:auto;margin-top:3px}
+@media(min-width:781px){.ocrbox{margin-left:-2px;margin-right:-2px}}
+
+/* Dual-source OCR workflow */
+.sourcegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.sourcecard{background:#152034;border:1px solid #46566a;border-radius:7px;padding:9px;min-width:0}
+.sourcecard b{display:block;font-size:12px;color:#e2e8f0}.sourcecard small{display:block;margin-top:4px;font-size:11px;color:#abbdd0;overflow-wrap:anywhere;line-height:1.35}
+.sourcecard.ok{border-color:#2f8d7c}.sourcecard.pending{border-color:#b58b3b}
+#associationBox{display:none;margin:12px 0 8px;padding:10px;border-radius:8px;border:1px solid #d29934;background:#302919}
+#associationBox label{display:flex;flex-direction:row;align-items:flex-start;font-size:12px;line-height:1.5;color:#ffedbd}
+#associationBox input{width:auto;margin:2px 5px 0 0}
+#ocrWarning:empty{display:none!important}.certinfo{border-left:3px solid #38bdf8;padding:8px 10px;background:#152638;color:#bcd9e8;font-size:12px;line-height:1.5;margin:12px 0}
+#pendingCert{display:none;margin:9px 0}.verified{color:#86efac}.entryHeading{font-size:14px;font-weight:700;margin:15px 0 10px;color:#e8eff9}
+@media print{.sourcegrid,.sourcecard,.certinfo{display:none!important}}
+
+/* Certificate-only cross-reference workflow */
+.lookupbox{background:#102335;border:1px solid #2d667b;border-radius:11px;padding:14px;margin:12px 0 19px}
+.lookupbox h2{font-size:16px;margin:0 0 6px}.lookupbox .lookupdesc{font-size:12px;line-height:1.55;color:#b6cadb;margin:0 0 9px}
+.lookupactions{display:flex;gap:8px;flex-wrap:wrap}.lookupresults{background:#071a2a;padding:10px;border:1px solid #425970;border-radius:8px;margin-top:10px;font-size:12px;line-height:1.5;color:#d8e7f4}
+.lookupresults:empty{display:none}.lookupcandidate{padding:9px 0;border-bottom:1px solid #2d435a;display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lookupcandidate:last-child{border-bottom:0}.lookupcandidate b{font-size:16px;color:#e8f7ff}.lookupcandidate span{color:#abc4d9;font-size:11px;display:block}
+.lookupbox textarea{width:100%;min-height:84px;resize:vertical;background:#0c1725;border:1px solid #50657c;border-radius:7px;color:white;padding:10px;font-size:12px}
+.lookupbox details{margin-top:12px}.lookupbox summary{cursor:pointer;color:#c9e2f3;font-size:12px}
+.lookupbox a{color:#7dd3fc;display:inline-block;margin:8px 14px 4px 0;font-size:12px;overflow-wrap:anywhere}
+#certOnlyStart{display:none;margin:8px 0;background:#0ea5e9;color:#061420}
+.lookupnotice{padding:9px 10px;border-left:3px solid #fbbf24;background:#2f2819;color:#ffe3a1;font-size:12px;line-height:1.45;margin:8px 0}
+.lookupgood{padding:9px 10px;border-left:3px solid #4ade80;background:#143127;color:#c9ffdd;font-size:12px;line-height:1.45;margin:8px 0}
+
+/* Packaging estimator: screen-only; printed receipt styling unchanged. */
+.packEstimate{background:#102637;border:1px solid #376078;border-radius:9px;padding:13px;margin:1px 0 2px;color:#e9edf4}
+.packEstimateHead{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.packEstimateTitle{font-size:13px;font-weight:800;color:#d5f5ff}
+.packEstimateTag{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#afd9e8}
+.packEstimateResult{font-size:22px;font-weight:900;line-height:1.5;color:#fff}
+.packEstimateDetail{font-size:12px;line-height:1.5;color:#c2d8e6;margin:3px 0 8px}
+.packEstimateApply{padding:8px 11px;font-size:12px;background:#38bdf8;color:#071422}
+.packEstimateApply:disabled{opacity:.45;cursor:not-allowed}
+.packEstimateAssumptions{font-size:11px;line-height:1.5;color:#a9c4d4;margin:8px 0 0}
+@media print{.packEstimate{display:none!important}}
+
+/* V36: fit-to-width dash heading; material stays directly beneath size dimensions. */
+.slip.foldSlip .labelInner>.size{font-size:15pt!important;line-height:1.08!important;font-weight:900!important;margin:0.45mm 0 0.6mm!important;white-space:nowrap;letter-spacing:-0.3px}
+.slip.foldSlip .labelInner>.size.pending{font-size:10pt!important;letter-spacing:0}
+.slip.foldSlip .labelInner>.derivedBox>.desc{flex:0 0 auto;font-size:7.8pt!important;line-height:1.08;margin:0.7mm 0.2mm 0.45mm!important;text-align:center;font-weight:600;white-space:nowrap}
+
+/* V38: visible manual entry for the existing source-of-truth McMaster field. */
+.manualPartQuick{margin:12px 0 13px;padding:12px;border:1px solid #426178;background:#122637;border-radius:9px}
+.manualPartQuick .manualPartTitle{font-size:13px;font-weight:800;color:#e8f7ff;margin-bottom:8px}
+.manualPartQuick .manualPartRow{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+.manualPartQuick .manualPartRow label{flex:1 1 200px;min-width:180px}
+.manualPartQuick .manualPartRow input{min-width:0;font-weight:700;letter-spacing:.45px}
+.manualPartQuick .manualPartHelp{font-size:11px;line-height:1.45;color:#bfd0dc;margin:8px 0 0}
+.manualPartQuick .manualPartFeedback{font-size:11px;line-height:1.4;margin-top:6px;color:#86efac}
+.manualPartQuick .manualPartFeedback.error{color:#fca5a5}
+@media print{.manualPartQuick{display:none!important}}
+</style></head><body><main class="app">
+<h1>O-Ring Package Slip Generator <span style="font-size:12px;font-weight:500;color:#7dd3fc">V39 · Clear All</span></h1>
+<p>McMaster-Carr indexed parts · USA Sealing certification · Epson TM-m30II / 80 mm</p>
+<div class="layout"><section class="panel">
+<section class="ocrbox" aria-label="Supplier and manufacturer OCR">
+ <h2>Scan supplier or manufacturer label <span style="font-weight:400;font-size:12px;color:#93a7be">OCR</span></h2>
+ <p class="hint">Scan either an original <b>McMaster-Carr label</b> or a <b>USA Sealing material certification</b>. If you only have the USA Sealing card, choose <b>Use certificate only</b> after OCR to find a matching McMaster reference. When linking two physical documents, the tool requires a size match and confirmation they belong to the same lot.</p>
+ <div class="sourcegrid">
+  <div id="mcStatus" class="sourcecard"><b>McMaster identification</b><small>Not scanned yet</small></div>
+  <div id="certStatus" class="sourcecard"><b>USA Sealing certificate</b><small>Not scanned yet</small></div>
+ </div>
+ <div class="manualPartQuick" aria-label="Manual McMaster part number entry">
+  <div class="manualPartTitle">Enter McMaster-Carr number manually</div>
+  <div class="manualPartRow">
+   <label>McMaster-Carr part number<input id="manualPartQuick" placeholder="e.g. 9452K28" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="manualPartHelp"></label>
+   <button type="button" id="applyManualPart" class="ocrbutton primary">Use number</button>
+  </div>
+  <p id="manualPartHelp" class="manualPartHelp">Use when OCR misses the number. Updates the front and back labels, Code 128 barcode, and QR inventory record. The main part-number field under Product identification remains editable.</p>
+  <div id="manualPartFeedback" class="manualPartFeedback" role="status" aria-live="polite"></div>
+ </div>
+ <div class="ocrtools" style="margin:2px 0 14px"><button type="button" id="clearAllTop" class="ocrbutton">Clear all / New label</button></div>
+ <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Select or drop supplier or certificate photo">
+  <div><strong>Drop a label or certificate photo here</strong><small>Or paste a screenshot with Ctrl+V</small></div>
+  <button type="button" id="choosePhoto" class="ocrbutton">Choose photo / phone camera</button>
+  <input type="file" id="ocrFile" accept="image/*" style="display:none" aria-label="Label image">
+ </div>
+ <div class="ocrtools" style="margin-top:10px"><button type="button" class="ocrbutton" id="startCam">Use live webcam</button><button type="button" class="ocrbutton primary" id="snapCam" disabled>Capture</button><button type="button" class="ocrbutton" id="stopCam" disabled>Stop camera</button></div>
+ 
+<section class="bagQrWidget" aria-label="Clone an existing bag using its QR code">
+ <h3>Clone a bag from its QR code</h3>
+ <p>Every printed QR stores the bag's entered inventory record so you can recreate a bag without re-running OCR. The printed rear flap uses a larger QR for better scan reliability.</p>
+ <div class="qrTools"><button type="button" id="bagQrScan" class="ocrbutton primary">Scan bag QR with webcam</button><button type="button" id="bagQrFromImage" class="ocrbutton">Read QR from loaded photo</button><button type="button" id="bagQrStop" class="ocrbutton" disabled>Stop QR scan</button></div>
+ <p id="bagQrStatus" aria-live="polite">Use the webcam or a loaded photo. Manual paste remains available as a fallback.</p>
+ <details><summary style="font-size:12px;cursor:pointer">Paste QR payload (manual backup)</summary><div class="qrManual"><input id="bagQrPaste" aria-label="Paste QR record text" placeholder="Paste an ORBAG1 QR record"><button id="bagQrImport" type="button" class="ocrbutton">Load</button></div></details>
+</section>
+<video id="ocrVideo" autoplay playsinline muted style="display:none;width:100%;max-height:340px;object-fit:contain;margin-top:8px;border-radius:7px;background:#000"></video>
+ <div class="ocrimage" id="ocrImage"><canvas id="ocrCanvas" aria-label="Label image; drag to select scan area"></canvas><div class="help">Drag a rectangle around the printed label for best accuracy. Rotate if necessary.</div></div>
+ <div class="ocrtools">
+  <button type="button" class="ocrbutton" id="ocrRotateL" disabled>↶ Rotate left</button>
+  <button type="button" class="ocrbutton" id="ocrRotateR" disabled>↷ Rotate right</button>
+  <button type="button" class="ocrbutton" id="ocrWhole" disabled>Clear selection</button>
+  <label><input type="checkbox" id="ocrContrast"> Boost contrast</label>
+  <button type="button" class="ocrbutton primary" id="scanLabel" disabled>Read document</button>
+ </div>
+ <progress id="ocrProgress" max="1" value="0"></progress>
+ <div class="ocrstatus" id="ocrStatus" role="status" aria-live="polite">Choose an image to begin.</div>
+ <div class="ocrresults" id="ocrResults">
+  <h3 id="resultTitle">Recognized information — verify against the photo</h3>
+  <div id="ocrFields"></div>
+  <div id="ocrWarning" class="warning"></div>
+  <div id="associationBox"><label><input type="checkbox" id="certAssociation"><span>I confirm this USA Sealing certificate physically accompanied the <b>same original bag or lot</b> as the McMaster label. Matching size alone is not proof.</span></label></div>
+  <button type="button" class="ocrbutton primary" id="applyOcr">Apply recognized fields</button><button type="button" id="certOnlyStart">Use certificate only — find McMaster number</button>
+  <p class="info">Original manufacturer quantities are informational only. Your 10/25/50-count resale quantity is never overwritten. Check all recognized digits.</p>
+  <details><summary>Show recognized text</summary><pre id="ocrRaw"></pre></details>
+ </div>
+ <button type="button" class="ocrbutton" id="pendingCert">Apply previously scanned certificate to the matching McMaster part</button>
+ <div class="verification" id="verification"><label><input type="checkbox" id="ocrVerified"><span><strong>Checked:</strong> I verified the scanned part number, dash number and applicable certification against the original package(s).</span></label></div>
+</section>
+<section class="lookupbox" aria-label="McMaster cross-reference finder">
+ <h2>McMaster part-number finder</h2>
+ <p class="lookupdesc">For bags with <b>only a USA Sealing certificate</b>: scan the card and choose <b>Use certificate only</b>. All inventory is treated as <b>McMaster’s Oil-Resistant Buna-N family, 70A, round profile</b>. Scan the USA Sealing certificate to get its AS568 dash number; the built-in offline index proposes its matching 9452K-series part. Check the original specification before approving it. Unlisted sizes are flagged, never guessed.</p>
+ <p class="lookupdesc" style="margin:5px 0 9px">Offline source: a published 2022 part-number listing for McMaster <b>Oil-Resistant Buna-N O-Rings (70A)</b>. The table is historical, not a live McMaster catalog. All proposals remain subject to verification.</p>
+ <label style="max-width:280px;margin:10px 0 8px">Durometer — choose manually for part matching
+  <select id="duro" aria-label="Manually select the O-ring durometer">
+   <option value="">Choose hardness (unverified)</option>
+   <option value="70A">70A — Buna-N catalog family</option>
+   <option value="75A">75A</option>
+   <option value="90A">90A</option>
+   <option value="60A">60A</option>
+   <option value="50A">50A</option>
+   <option value="Other">Other / unknown hardness</option>
+  </select>
+ </label>
+ <p class="lookupdesc" style="margin:0 0 9px">Select the hardness printed on the original package or material certificate. OCR hardness populates an empty selection when you apply a reviewed certificate; conflicting manual selections are blocked. The built-in <b>9452K</b> reference list applies to <b>70A Buna-N only</b>.</p><div id="lookupResults" class="lookupresults" aria-live="polite">Enter a dash number and select its durometer manually, then find the corresponding part.</div>
+ <div class="lookupactions" style="margin-top:11px">
+  <button type="button" class="ocrbutton primary" id="findPart">Find matching part</button>
+  <button type="button" class="ocrbutton" id="openCatalog">Open McMaster catalog</button><button type="button" class="ocrbutton" id="openInterchange">Check interchange reference</button>
+  <button type="button" class="ocrbutton" id="openSearch">Search web for exact part</button>
+ </div>
+ <details id="catalogPasteDetails"><summary>Paste text from McMaster or an interchange product page (for unlisted sizes)</summary>
+  <p class="lookupdesc" style="margin-top:8px">On a McMaster product page or Global O-Ring interchange page, press Ctrl+A, then Ctrl+C. Paste the text here to check the part number, dash size and hardness. Verify any proposed match on McMaster before printing.</p>
+  <textarea id="catalogText" placeholder="Paste one McMaster or interchange product page here. Example: Oil-Resistant Buna-N O-Ring · Dash Number 207 · Durometer 70A · 9452K..." aria-label="McMaster product page text"></textarea>
+  <div class="lookupactions" style="margin-top:8px"><button type="button" class="ocrbutton primary" id="checkCatalogText">Check pasted catalog text</button></div>
+ </details>
+ <details id="bulkIndexTools"><summary><b>Optional: import supplementary third-party catalog</b></summary>
+  <p class="lookupdesc" style="margin-top:8px">The built-in 9452K oil-resistant Buna-N/70A mappings do not need an import. If a rare size is absent, a supplementary third-party catalog may help. Download the <a href="https://files.minibearings.au/pdf/catalogues/O-Rings.pdf" target="_blank" rel="noopener noreferrer">MBA 2025.2 O-Ring reference PDF</a>, then choose the saved PDF here. The tool reads its table locally, saves the extracted part-number index in your browser, and can use it <b>offline thereafter</b>. Supplementary references are not automatically authoritative and may cover other product families. Only 9452K-series, round Buna-N/70A results are accepted; verify the proposed part number before printing.</p>
+  <div class="lookupactions"><button type="button" class="ocrbutton primary" id="importPdfIndex">Import cross-reference PDF</button><input id="crossrefPdf" type="file" accept=".pdf,application/pdf" style="display:none" aria-label="Cross-reference catalog PDF"><button type="button" class="ocrbutton" id="exportCompleteIndex">Export complete index CSV</button><button type="button" class="ocrbutton" id="clearPdfIndex">Clear imported index</button></div>
+  <div id="pdfImportStatus" class="hint" style="margin-top:9px" aria-live="polite">The complete locally embedded 2022 9452K reference table works immediately; optional catalog import can supplement it.</div>
+ </details>
+ <details><summary>Maintain personally verified part references (offline)</summary>
+  <p class="lookupdesc" style="margin-top:8px">Your personally confirmed references save on this device, separately from the imported catalog. Add a part once you have checked a McMaster package or catalog page, then reuse its mapping for future certificates.</p>
+  <div class="lookupactions"><button type="button" class="ocrbutton" id="saveReference">Save verified current part</button><button type="button" class="ocrbutton" id="exportReferences">Export reference CSV</button><button type="button" class="ocrbutton" id="importReferences">Import reference CSV</button><input type="file" id="referenceFile" accept=".csv,text/csv" style="display:none" /></div>
+  <p id="referenceCount" class="hint" style="margin:8px 0 0"></p>
+ </details>
+ </section>
+<div class="entryHeading">Product identification</div>
+<div class="fields">
+<label>McMaster-Carr part number<input id="part" value="" placeholder="e.g. 9452K41" autocomplete="off" spellcheck="false"></label>
+<label>Dash number (AS568)<input id="dash" value="" placeholder="e.g. 220" inputmode="numeric"></label>
+<label class="wide">Part-number provenance<select id="partBasis"><option value="original">Original McMaster-labeled stock</option><option value="equivalent">McMaster equivalent reference (certificate-only stock)</option></select></label>
+<label>Material (inventory family: Buna-N)<select id="material"><option value="Buna-N / NBR">Buna-N / NBR</option><option value="FKM">FKM</option><option value="EPDM">EPDM</option><option value="Silicone">Silicone</option><option value="Other">Other / unverified</option></select></label>
+<label>Nominal cross-section<select id="width"><option value="">Derive from dash size</option><option>1/16 in</option><option>3/32 in</option><option>1/8 in</option><option>3/16 in</option><option>1/4 in</option><option value="Unknown">Not verified</option></select></label>
+<label>O-rings per retail bag<input id="qty" type="number" min="1" value="25"></label>
+<label>Number of identical slips<input id="copies" type="number" min="1" max="200" value="1"></label>
+<div class="wide packEstimate" aria-label="Packaging quantity estimate" aria-live="polite">
+  <div class="packEstimateHead"><span class="packEstimateTitle">Suggested bag quantity</span><span class="packEstimateTag">3″ × 5″ bag · rough estimate</span></div>
+  <div class="packEstimateResult" id="packEstimateResult">Enter a dash number</div>
+  <div class="packEstimateDetail" id="packEstimateDetail">Uses the selected O-ring's actual AS568 dimensions.</div>
+  <button type="button" class="packEstimateApply" id="packEstimateApply" disabled>Use suggested quantity</button>
+  <p class="packEstimateAssumptions">Initial estimate only: assumes 4″ usable bag length, ~0.65″ filled thickness, and ~20% of that space occupied by rubber. Rounded to common retail quantities. We'll calibrate with actual bag tests.</p>
+</div>
+<div class="wide entryHeading">Manufacturer certification (only when verified)</div>
+
+<label>Manufacturer<input id="manufacturer" placeholder="e.g. USA Sealing"></label>
+<label>Batch / lot number<input id="batch" placeholder="e.g. US015255"></label>
+<label>Cure date<input id="cure" placeholder="e.g. 2Q18"></label>
+<input id="certQty" type="hidden" value="">
+<label>Color (optional)<input id="color" placeholder="e.g. Black"></label>
+<label>Shelf life on cert (years; records only)<input id="shelfLife" placeholder="e.g. 15" inputmode="numeric"></label>
+<label class="wide">Original McMaster order date (optional)<input id="date" placeholder="e.g. August 5, 2022"></label>
+<div class="wide entryHeading">Print and inventory</div>
+<label class="wide">Custom inventory SKU (optional)<input id="sku" placeholder="e.g. OR-220-025"></label>
+<label class="wide"><span><input id="showBarcode" type="checkbox" checked style="width:auto;vertical-align:middle"> Print Code 128 barcode (McMaster part number)</span></label>
+<label class="wide"><span><input id="showColor" type="checkbox" style="width:auto;vertical-align:middle"> Print color (usually unnecessary for black O-rings)</span></label>
+<label class="wide"><span><input id="showDate" type="checkbox" style="width:auto;vertical-align:middle"> Print original supplier order date</span></label>
+</div>
+<div class="buttons"><button id="print">Print slips</button><button class="secondary" id="save">Save print preferences</button><button type="button" class="secondary" id="clear">Clear all / New label</button></div>
+<p id="slipLengthStatus" class="note" style="margin:8px 0 0"></p>
+<div class="certinfo"><b>Catalog family:</b> "Oil-Resistant" is McMaster’s descriptor for this Buna-N/NBR inventory, not an additional material code. <b>On the slip:</b> McMaster number, dash size, cross-section, material, retail quantity, plus manufacturer, durometer, batch and cure date <em>when verified</em>. Color is optional. Manufacturer lot details print only when supplied and verified; claimed shelf life remains for reference only. Certificates for the wrong size are blocked.</div>
+<p class="note">Your eBay listing should disclose that opened stock has been repackaged. Manufacturer certification details should only be associated with a specific lot when its physical origin is known. Save stores print preferences only, not the previous lot's identifiers or batch details.</p>
+</section>
+<section class="panel"><h2 style="margin-top:0;font-size:16px">Live receipt preview</h2><div class="previewwrap"><div id="preview"></div></div><p class="note">80 mm paper with a centered 68 mm print area. The two halves are compensated for your Epson’s measured feed: the goal is a 226 mm slip with the fold at the physical 108 mm midpoint; the CSS segments are adjusted to correct the 120 / 110 mm result from V25. Print at 100% / Actual size; disable fit-to-page and headers/footers. The front keeps the 1:1 O-ring drawing, while the folded rear flap mirrors the bag details and replaces the drawing with a larger QR code for cloning. AS568 dimensions compiled from <a href="https://benchreference.com/data/" target="_blank" rel="noopener noreferrer" style="color:#93c5fd">BenchReference (CC BY 4.0)</a>.</p></section>
+</div></main><div id="printArea" class="hidden"></div>
+<script>
+const ids=['part','dash','material','width','qty','copies','duro','manufacturer','batch','cure','certQty','color','shelfLife','date','sku','partBasis','showBarcode','showColor','showDate'];
+const el=id=>document.getElementById(id);
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(function(){const modules={'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};const cache={};function load(n){if(!modules[n])throw Error(n);if(cache[n])return cache[n].exports;const m={exports:{}};cache[n]=m;modules[n](m,m.exports,load);return m.exports}window.BagQRGenerator=load('./index');window.BagQRErrorLevel=load('./QRErrorCorrectLevel')})();
+const BAG_QR_FIELDS=['part','dash','material','width','qty','duro','manufacturer','batch','cure','certQty','color','shelfLife','date','sku','partBasis','showBarcode','showColor','showDate'];
+const BAG_QR_PREFIX='ORBAG1:';
+const BAG_QR_DEFAULTS={material:'Buna-N / NBR',qty:'25',partBasis:'original',showBarcode:true};
+function qrChecksum(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function qrAscii(s){return String(s).replace(/[^\x00-\x7f]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))}
+function qrRecordFromForm(){return BAG_QR_FIELDS.map(id=>{const e=el(id);return e.type==='checkbox'?(e.checked?1:0):String(e.value||'').trim()})}
+function bagQrText(){const a=qrRecordFromForm();a[1]=dashKey(a[1]);const str=qrAscii(JSON.stringify(a));return BAG_QR_PREFIX+str+'#'+qrChecksum(str)}
+function unpackBagQr(raw){
+ const s=String(raw||'').trim();if(!s.startsWith(BAG_QR_PREFIX))throw Error('Not an O-Ring Bag QR (ORBAG1)');
+ const tail=s.slice(BAG_QR_PREFIX.length),idx=tail.lastIndexOf('#');if(idx<0)throw Error('Incomplete QR');
+ const json=tail.slice(0,idx);if(qrChecksum(json)!==tail.slice(idx+1))throw Error('QR checksum mismatch');
+ if(json.length>1200)throw Error('QR record too large');const data=JSON.parse(json);
+ if(!Array.isArray(data)||data.length>BAG_QR_FIELDS.length)throw Error('Invalid record layout');
+ const record={};BAG_QR_FIELDS.forEach((id,i)=>{record[id]=data[i]===undefined?(Object.hasOwn(BAG_QR_DEFAULTS,id)?BAG_QR_DEFAULTS[id]:''):data[i]});
+ const dash=dashKey(record.dash);if(!sizeRecord(dash))throw Error('Unknown AS568 dash number');record.dash=dash;
+ if(!/^[0-9]{3,6}K[0-9]{1,6}$/i.test(record.part))throw Error('Invalid McMaster part number');
+ const qty=Number(record.qty);if(!Number.isInteger(qty)||qty<1||qty>100000)throw Error('Invalid quantity');
+ if(!['Buna-N / NBR','FKM','EPDM','Silicone','Other'].includes(record.material))throw Error('Unknown material');
+ if(!['','50A','60A','70A','75A','90A','Other'].includes(record.duro))throw Error('Unknown durometer');
+ return record;
+}
+function bagQrSvg(payload){
+ try{
+  const qr=new BagQRGenerator(-1,BagQRErrorLevel.M);qr.addData(payload);qr.make();
+  const n=qr.getModuleCount(),side=n+8;let d='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))d+=`M${x+4},${y+4}h1v1h-1z`;
+  return `<svg class="bagQr" xmlns="http://www.w3.org/2000/svg" width="19mm" height="19mm" viewBox="0 0 ${side} ${side}" role="img" aria-label="Bag inventory QR code"><rect width="${side}" height="${side}" fill="white"/><path d="${d}" fill="black"/></svg>`;
+ }catch(e){return `<span class="qrError" style="font-size:7pt">QR too large</span>`}
+}
+window.bagQrText=bagQrText;window.unpackBagQr=unpackBagQr;
+function largeBagQrSvg(payload){
+ try{
+  return bagQrSvg(payload).replace('class="bagQr"','class="bagQr bigBagQr"').replace('width="19mm" height="19mm"','width="46mm" height="46mm"');
+ }catch(e){return '<div class="qrFallback">QR unavailable</div>'}
+}
+
+function crossSection(d){const n=Number(d);if(!Number.isInteger(n))return '';if(n===1)return '1/32 in';if(n===2)return '3/64 in';if(n===3)return '1/16 in';if(n>=4&&n<=55)return '1/16 in';if(n>=101&&n<=178)return '3/32 in';if(n>=201&&n<=284)return '1/8 in';if(n>=309&&n<=395)return '3/16 in';if(n>=404&&n<=475)return '1/4 in';return ''}
+// AS568 main-series sizes; complete 349-entry ID and cross-section table, embedded locally.
+// Reference: SAE AS568 nominal dimensions via BenchReference (CC BY 4.0).
+// OD = ID + 2 × cross-section. Values are nominal, not individual measured dimensions.
+const AS568_DATA = {"001":[0.029,0.04],"002":[0.042,0.05],"003":[0.056,0.06],"004":[0.07,0.07],"005":[0.101,0.07],"006":[0.114,0.07],"007":[0.145,0.07],"008":[0.176,0.07],"009":[0.208,0.07],"010":[0.239,0.07],"011":[0.301,0.07],"012":[0.364,0.07],"013":[0.426,0.07],"014":[0.489,0.07],"015":[0.551,0.07],"016":[0.614,0.07],"017":[0.676,0.07],"018":[0.739,0.07],"019":[0.801,0.07],"020":[0.864,0.07],"021":[0.926,0.07],"022":[0.989,0.07],"023":[1.051,0.07],"024":[1.114,0.07],"025":[1.176,0.07],"026":[1.239,0.07],"027":[1.301,0.07],"028":[1.364,0.07],"029":[1.489,0.07],"030":[1.614,0.07],"031":[1.739,0.07],"032":[1.864,0.07],"033":[1.989,0.07],"034":[2.114,0.07],"035":[2.239,0.07],"036":[2.364,0.07],"037":[2.489,0.07],"038":[2.614,0.07],"039":[2.739,0.07],"040":[2.864,0.07],"041":[2.989,0.07],"042":[3.239,0.07],"043":[3.489,0.07],"044":[3.739,0.07],"045":[3.989,0.07],"046":[4.239,0.07],"047":[4.489,0.07],"048":[4.739,0.07],"049":[4.989,0.07],"050":[5.239,0.07],"102":[0.049,0.103],"103":[0.081,0.103],"104":[0.112,0.103],"105":[0.143,0.103],"106":[0.174,0.103],"107":[0.206,0.103],"108":[0.237,0.103],"109":[0.299,0.103],"110":[0.362,0.103],"111":[0.424,0.103],"112":[0.487,0.103],"113":[0.549,0.103],"114":[0.612,0.103],"115":[0.674,0.103],"116":[0.737,0.103],"117":[0.799,0.103],"118":[0.862,0.103],"119":[0.924,0.103],"120":[0.987,0.103],"121":[1.049,0.103],"122":[1.112,0.103],"123":[1.174,0.103],"124":[1.237,0.103],"125":[1.299,0.103],"126":[1.362,0.103],"127":[1.424,0.103],"128":[1.487,0.103],"129":[1.549,0.103],"130":[1.612,0.103],"131":[1.674,0.103],"132":[1.737,0.103],"133":[1.799,0.103],"134":[1.862,0.103],"135":[1.924,0.103],"136":[1.987,0.103],"137":[2.049,0.103],"138":[2.112,0.103],"139":[2.174,0.103],"140":[2.237,0.103],"141":[2.299,0.103],"142":[2.362,0.103],"143":[2.424,0.103],"144":[2.487,0.103],"145":[2.549,0.103],"146":[2.612,0.103],"147":[2.674,0.103],"148":[2.737,0.103],"149":[2.799,0.103],"150":[2.862,0.103],"151":[2.987,0.103],"152":[3.237,0.103],"153":[3.487,0.103],"154":[3.737,0.103],"155":[3.987,0.103],"156":[4.237,0.103],"157":[4.487,0.103],"158":[4.737,0.103],"159":[4.987,0.103],"160":[5.237,0.103],"161":[5.487,0.103],"162":[5.737,0.103],"163":[5.987,0.103],"164":[6.237,0.103],"165":[6.487,0.103],"166":[6.737,0.103],"167":[6.987,0.103],"168":[7.237,0.103],"169":[7.487,0.103],"170":[7.737,0.103],"171":[7.987,0.103],"172":[8.237,0.103],"173":[8.487,0.103],"174":[8.737,0.103],"175":[8.987,0.103],"176":[9.237,0.103],"177":[9.487,0.103],"178":[9.737,0.103],"201":[0.171,0.139],"202":[0.234,0.139],"203":[0.296,0.139],"204":[0.359,0.139],"205":[0.421,0.139],"206":[0.484,0.139],"207":[0.546,0.139],"208":[0.609,0.139],"209":[0.671,0.139],"210":[0.734,0.139],"211":[0.796,0.139],"212":[0.859,0.139],"213":[0.921,0.139],"214":[0.984,0.139],"215":[1.046,0.139],"216":[1.109,0.139],"217":[1.171,0.139],"218":[1.234,0.139],"219":[1.296,0.139],"220":[1.359,0.139],"221":[1.421,0.139],"222":[1.484,0.139],"223":[1.609,0.139],"224":[1.734,0.139],"225":[1.859,0.139],"226":[1.984,0.139],"227":[2.109,0.139],"228":[2.234,0.139],"229":[2.359,0.139],"230":[2.484,0.139],"231":[2.609,0.139],"232":[2.734,0.139],"233":[2.859,0.139],"234":[2.984,0.139],"235":[3.109,0.139],"236":[3.234,0.139],"237":[3.359,0.139],"238":[3.484,0.139],"239":[3.609,0.139],"240":[3.734,0.139],"241":[3.859,0.139],"242":[3.984,0.139],"243":[4.109,0.139],"244":[4.234,0.139],"245":[4.359,0.139],"246":[4.484,0.139],"247":[4.609,0.139],"248":[4.734,0.139],"249":[4.859,0.139],"250":[4.984,0.139],"251":[5.109,0.139],"252":[5.234,0.139],"253":[5.359,0.139],"254":[5.484,0.139],"255":[5.609,0.139],"256":[5.734,0.139],"257":[5.859,0.139],"258":[5.984,0.139],"259":[6.234,0.139],"260":[6.484,0.139],"261":[6.734,0.139],"262":[6.984,0.139],"263":[7.234,0.139],"264":[7.484,0.139],"265":[7.734,0.139],"266":[7.984,0.139],"267":[8.234,0.139],"268":[8.484,0.139],"269":[8.734,0.139],"270":[8.984,0.139],"271":[9.234,0.139],"272":[9.484,0.139],"273":[9.734,0.139],"274":[9.984,0.139],"275":[10.484,0.139],"276":[10.984,0.139],"277":[11.484,0.139],"278":[11.984,0.139],"279":[12.984,0.139],"280":[13.984,0.139],"281":[14.984,0.139],"282":[15.955,0.139],"283":[16.955,0.139],"284":[17.955,0.139],"309":[0.412,0.21],"310":[0.475,0.21],"311":[0.537,0.21],"312":[0.6,0.21],"313":[0.662,0.21],"314":[0.725,0.21],"315":[0.787,0.21],"316":[0.85,0.21],"317":[0.912,0.21],"318":[0.975,0.21],"319":[1.037,0.21],"320":[1.1,0.21],"321":[1.162,0.21],"322":[1.225,0.21],"323":[1.287,0.21],"324":[1.35,0.21],"325":[1.475,0.21],"326":[1.6,0.21],"327":[1.725,0.21],"328":[1.85,0.21],"329":[1.975,0.21],"330":[2.1,0.21],"331":[2.225,0.21],"332":[2.35,0.21],"333":[2.475,0.21],"334":[2.6,0.21],"335":[2.725,0.21],"336":[2.85,0.21],"337":[2.975,0.21],"338":[3.1,0.21],"339":[3.225,0.21],"340":[3.35,0.21],"341":[3.475,0.21],"342":[3.6,0.21],"343":[3.725,0.21],"344":[3.85,0.21],"345":[3.975,0.21],"346":[4.1,0.21],"347":[4.225,0.21],"348":[4.35,0.21],"349":[4.475,0.21],"350":[4.6,0.21],"351":[4.725,0.21],"352":[4.85,0.21],"353":[4.975,0.21],"354":[5.1,0.21],"355":[5.225,0.21],"356":[5.35,0.21],"357":[5.475,0.21],"358":[5.6,0.21],"359":[5.725,0.21],"360":[5.85,0.21],"361":[5.975,0.21],"362":[6.225,0.21],"363":[6.475,0.21],"364":[6.725,0.21],"365":[6.975,0.21],"366":[7.225,0.21],"367":[7.475,0.21],"368":[7.725,0.21],"369":[7.975,0.21],"370":[8.225,0.21],"371":[8.475,0.21],"372":[8.725,0.21],"373":[8.975,0.21],"374":[9.225,0.21],"375":[9.475,0.21],"376":[9.725,0.21],"377":[9.975,0.21],"378":[10.475,0.21],"379":[10.975,0.21],"380":[11.475,0.21],"381":[11.975,0.21],"382":[12.975,0.21],"383":[13.975,0.21],"384":[14.975,0.21],"385":[15.955,0.21],"386":[16.955,0.21],"387":[17.955,0.21],"388":[18.955,0.21],"389":[19.955,0.21],"390":[20.955,0.21],"391":[21.955,0.21],"392":[22.94,0.21],"393":[23.94,0.21],"394":[24.94,0.21],"395":[25.94,0.21],"425":[4.475,0.275],"426":[4.6,0.275],"427":[4.725,0.275],"428":[4.85,0.275],"429":[4.975,0.275],"430":[5.1,0.275],"431":[5.225,0.275],"432":[5.35,0.275],"433":[5.475,0.275],"434":[5.6,0.275],"435":[5.725,0.275],"436":[5.85,0.275],"437":[5.975,0.275],"438":[6.225,0.275],"439":[6.475,0.275],"440":[6.725,0.275],"441":[6.975,0.275],"442":[7.225,0.275],"443":[7.475,0.275],"444":[7.725,0.275],"445":[7.975,0.275],"446":[8.475,0.275],"447":[8.975,0.275],"448":[9.475,0.275],"449":[9.975,0.275],"450":[10.475,0.275],"451":[10.975,0.275],"452":[11.475,0.275],"453":[11.975,0.275],"454":[12.475,0.275],"455":[12.975,0.275],"456":[13.475,0.275],"457":[13.975,0.275],"458":[14.475,0.275],"459":[14.975,0.275],"460":[15.475,0.275],"461":[15.955,0.275],"462":[16.455,0.275],"463":[16.955,0.275],"464":[17.455,0.275],"465":[17.955,0.275],"466":[18.455,0.275],"467":[18.955,0.275],"468":[19.455,0.275],"469":[19.955,0.275],"470":[20.955,0.275],"471":[21.955,0.275],"472":[22.94,0.275],"473":[23.94,0.275],"474":[24.94,0.275],"475":[25.94,0.275]};
+function normalizedDash(d){return String(d||'').trim().replace(/^AS\s*[- ]?\s*568\s*[-:# ]*/i,'').replace(/^Dash\s*(?:Number|No\.?|#)?\s*[-:# ]*/i,'').replace(/^[-#:]*/, '').replace(/^0+(?=\d)/,'')}
+function dashKey(d){const n=normalizedDash(d);return /^\d+$/.test(n)?String(n).padStart(3,'0'):''}
+function sizeRecord(d){const key=dashKey(d);const raw=AS568_DATA[key];if(!raw)return null;const id=raw[0],cs=raw[1];return {dash:key,id,cs,od:Number((id+2*cs).toFixed(3))}}
+function gcd(a,b){while(b){const t=b;b=a%b;a=t}return Math.abs(a)||1}
+function mixedFraction(value,den=64,sep=' '){const sign=value<0?'-':'';value=Math.abs(Number(value)||0);const whole=Math.floor(value+1e-9);let num=Math.round((value-whole)*den);if(num===den)return sign+(whole+1);if(num===0)return sign+String(whole);const g=gcd(num,den);num/=g;const d=den/g;if(whole===0)return sign+`${num}/${d}`;return sign+`${whole}${sep}${num}/${d}`}
+// McMaster-Carr's "Fractional ID / OD" values are AS568 nominal size
+// designations, NOT decimals rounded to the nearest 1/64 inch.
+// These piecewise nominal series follow the AS568 fractional-size chart.
+// Actual decimal ID / OD / cross-section in AS568_DATA remain unchanged and
+// drive the 1:1 drawing, metric equivalents, and packaging estimator.
+function nominalAs568(dash){
+ const key=dashKey(dash);
+ if(!AS568_DATA[key])return null;
+ const n=Number(key);
+ let id, halfWidth;
+ if(n===1){id=1/32;halfWidth=1/32;}
+ else if(n===2){id=3/64;halfWidth=3/64;}
+ else if(n===3){id=1/16;halfWidth=1/16;}
+ else if(n>=4&&n<=9){id=[5/64,3/32,1/8,5/32,3/16,7/32][n-4];halfWidth=1/16;}
+ else if(n>=10&&n<=28){id=1/4+(n-10)/16;halfWidth=1/16;}
+ else if(n>=29&&n<=41){id=1.5+(n-29)/8;halfWidth=1/16;}
+ else if(n>=42&&n<=50){id=3.25+(n-42)/4;halfWidth=1/16;}
+ else if(n>=102&&n<=108){id=1/16+(n-102)/32;halfWidth=3/32;}
+ else if(n>=109&&n<=150){id=5/16+(n-109)/16;halfWidth=3/32;}
+ else if(n===151){id=3;halfWidth=3/32;}
+ else if(n>=152&&n<=178){id=3.25+(n-152)/4;halfWidth=3/32;}
+ else if(n>=201&&n<=222){id=3/16+(n-201)/16;halfWidth=1/8;}
+ else if(n>=223&&n<=258){id=1.625+(n-223)/8;halfWidth=1/8;}
+ else if(n>=259&&n<=274){id=6.25+(n-259)/4;halfWidth=1/8;}
+ else if(n>=275&&n<=278){id=10.5+(n-275)/2;halfWidth=1/8;}
+ else if(n>=279&&n<=284){id=13+(n-279);halfWidth=1/8;}
+ else if(n>=309&&n<=324){id=7/16+(n-309)/16;halfWidth=3/16;}
+ else if(n>=325&&n<=361){id=1.5+(n-325)/8;halfWidth=3/16;}
+ else if(n>=362&&n<=377){id=6.25+(n-362)/4;halfWidth=3/16;}
+ else if(n>=378&&n<=381){id=10.5+(n-378)/2;halfWidth=3/16;}
+ else if(n>=382&&n<=395){id=13+(n-382);halfWidth=3/16;}
+ else if(n>=425&&n<=437){id=4.5+(n-425)/8;halfWidth=1/4;}
+ else if(n>=438&&n<=445){id=6.25+(n-438)/4;halfWidth=1/4;}
+ else if(n>=446&&n<=469){id=8.5+(n-446)/2;halfWidth=1/4;}
+ else if(n>=470&&n<=475){id=21+(n-470);halfWidth=1/4;}
+ else return null;
+ return {id,od:id+2*halfWidth,width:2*halfWidth};
+}
+function nominalSizeFractions(dash,rec){
+ const size=nominalAs568(dash);
+ return {id:mixedFraction(size?size.id:rec.id,64,'-'),
+         od:mixedFraction(size?size.od:rec.od,64,'-')};
+}
+function fmtIn(value){return Number(value).toFixed(3).replace(/\.000$/,'')+' in'}
+function fmtMm(value){return (Number(value)*25.4).toFixed(2).replace(/\.00$/,'')+' mm'}
+function dimHtml(actual){return `<span class="dimImperial">≈ ${escapeHtml(mixedFraction(actual,64,'-'))} in · ${escapeHtml(fmtIn(actual))}</span><span class="dimMetric">${escapeHtml(fmtMm(actual))}</span>`;}
+function nominalWidthHtml(rec,dash){const nominal=el('width').value||crossSection(dash)||'';return `<span class="dimImperial">${escapeHtml(nominal?nominal+' nominal · ':'')}${escapeHtml(fmtIn(rec.cs))} actual</span><span class="dimMetric">${escapeHtml(fmtMm(rec.cs))}</span>`;}
+function derivedSizeText(rec,dash){if(!rec)return '';const nominal=nominalSizeFractions(dash,rec);return `${nominal.id} ID × ${nominal.od} OD × ${crossSection(dash)||mixedFraction(rec.cs,64,'-')} W`;}
+function compactSizes(rec,dash){
+ const nominal=nominalSizeFractions(dash,rec);
+ const widthFraction=crossSection(dash)||mixedFraction(rec.cs,64,'-')+' in';
+ const imperial=`${nominal.id}" ID x ${nominal.od}" OD x ${widthFraction.replace(/\s*in$/, '"')} W`;
+ const metric=`${(rec.id*25.4).toFixed(2)} ID x ${(rec.od*25.4).toFixed(2)} OD x ${(rec.cs*25.4).toFixed(2)} W (mm)`;
+ const small=imperial.length>39||metric.length>46?' long':'';
+ return `<div class="sizeCallout${small}"><span class="inSize">${escapeHtml(imperial)}</span><span class="mmSize">${escapeHtml(metric)}</span></div>`;
+}
+function materialAfterSize(matName){
+ return `<div class="desc">${escapeHtml(matName)}${el('duro').value?' · '+escapeHtml(el('duro').value):''}</div>`;
+}
+function engDimText(value){return `${Number(value).toFixed(3)} in / ${(Number(value)*25.4).toFixed(2)} mm`;}
+/* 1 SVG coordinate unit = 1 mm: SVG has explicit physical mm width AND height.
+   Therefore 1:1 geometry on 80 mm receipt paper when printed at 100% scale.
+   A complete ring with OD >64 mm cannot fit on 80 mm paper; show a cropped
+   true-geometry arc rather than deceptively shrinking the ring. */
+const PRINT_VIEW_W_MM=62, FULL_RING_MAX_OD_MM=57;
+function ringDiagram(rec,dash){
+ if(!rec)return '';
+ const od=Number(rec.od),id=Number(rec.id),cs=Number(rec.cs);
+ if(!(od>0&&id>=0&&od>id&&cs>0))return '';
+ const odMm=od*25.4,idMm=id*25.4,wMm=cs*25.4;
+ const hasCert=!!(el('manufacturer').value.trim()||el('batch').value.trim()||el('cure').value.trim());
+ const extraSpecs=Number(el('showColor').checked&&!!el('color').value.trim())+Number(el('showDate').checked&&!!el('date').value.trim())+Number(!!el('sku').value.trim());
+ const fullRingHeightAllowance=27.5-(hasCert?8.0:0)-extraSpecs*3.0+(!el('showBarcode').checked?5.5:0);
+ const cropped=odMm>Math.min(FULL_RING_MAX_OD_MM,Math.max(12,fullRingHeightAllowance));
+ const svgW=PRINT_VIEW_W_MM,cx=svgW/2,outerR=odMm/2,innerR=idMm/2;
+ const yTop=cropped?8:5,cy=yTop+outerR;
+ const yBottom=cropped?42:yTop+odMm;
+ // A tall 1:1 drawing canvas is clipped only by the actual available diagram box.
+ // Unlike the old cropH cap, this exposes every millimetre of the ring that fits.
+ const svgH=cropped?Math.max(70,Math.min(100,yTop+odMm+2.2)):yBottom+2.2;
+ const roStr=outerR.toFixed(5),riStr=innerR.toFixed(5),cyStr=cy.toFixed(5);
+ const circleMarkup=`<circle cx="${cx}" cy="${cyStr}" r="${roStr}" fill="none" stroke="#000" stroke-width="0.25"/><circle cx="${cx}" cy="${cyStr}" r="${riStr}" fill="none" stroke="#000" stroke-width="0.25"/>`;
+ const idLeft=cx-innerR,idRight=cx+innerR;
+ const idDimension=!cropped?`<g stroke="#000" stroke-width="0.23" fill="none"><line x1="${idLeft.toFixed(5)}" y1="${cyStr}" x2="${idRight.toFixed(5)}" y2="${cyStr}" stroke-dasharray="0.6 0.4"/></g>
+ <g fill="#000"><path d="M ${idLeft.toFixed(5)} ${cyStr} l 1.0 -0.55 v 1.1 Z"/><path d="M ${idRight.toFixed(5)} ${cyStr} l -1.0 -0.55 v 1.1 Z"/></g>`:'';
+ const wLine=`<line x1="${cx}" y1="${yTop}" x2="${cx}" y2="${(yTop+wMm).toFixed(5)}" stroke="#000" stroke-width="0.29" stroke-dasharray="0.6 0.45"/>`;
+ // Do not artificially crop the arc to a shallow band. The flexible diagramWrap
+ // enforces the physical lower boundary and prevents printing beyond the box.
+ const actualView=cropped?`${circleMarkup}${wLine}`
+ :`${circleMarkup}${idDimension}${wLine}`;
+ return `<div class="diagramWrap"><svg class="ringSvg" xmlns="http://www.w3.org/2000/svg" width="${svgW}mm" height="${svgH.toFixed(4)}mm" viewBox="0 0 ${svgW} ${svgH.toFixed(4)}" role="img" aria-label="Actual physical 1 to 1 O-ring ${cropped?'arc':'full ring'} drawing">
+ <text x="31" y="3.8" text-anchor="middle" font-family="Arial" font-size="2.75" font-weight="bold">SCALE 1:1</text>
+ ${actualView}
+ </svg></div>`;
+}
+function derivedBlock(dash,matName){
+ const rec=sizeRecord(dash);if(!dash)return '';
+ if(!rec)return `<div class="derivedBox"><div class="dimHint">No AS568 dimensions for dash ${escapeHtml(dashKey(dash)||dash)}. Verify before printing.</div></div>`;
+ return `<div class="derivedBox">${compactSizes(rec,dash)}${materialAfterSize(matName)}${ringDiagram(rec,dash)}</div>`;
+}
+const patterns=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+function barcodeSVG(raw){const str=String(raw||'').toUpperCase().replace(/[^\x20-\x7E]/g,'').slice(0,36);if(!str)return '';const codes=[104];for(const c of str)codes.push(c.charCodeAt(0)-32);let sum=104;for(let i=1;i<codes.length;i++)sum+=codes[i]*i;codes.push(sum%103,106);let x=10,bars='';for(const code of codes){const pattern=patterns[code];for(let i=0;i<pattern.length;i++){const w=Number(pattern[i]);if(i%2===0)bars+=`<rect x="${x}" y="0" width="${w}" height="38" fill="#000"/>`;x+=w}}return `<svg class="barcode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x+10} 38" preserveAspectRatio="none" role="img" aria-label="Code 128 barcode">${bars}</svg><div class="barcodeText">${escapeHtml(str)}</div>`}
+function spec(label,value){return value?`<div class="spec"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`:''}
+function labelBlock({part,dash,qty,sku,matName,certInfo,diagramHtml}){
+ return `<div class="top"><div class="brand">O-RING</div></div><div class="partHead"><div class="partLabel">McMASTER-CARR PART NUMBER</div><div class="partNumber">${escapeHtml(part||'NOT ENTERED')}</div></div><div class="size${dash?'':' pending'}">${dash?'Dash Number '+escapeHtml(dashKey(dash)):'DASH NUMBER UNVERIFIED'}</div>${diagramHtml}${certInfo}${el('showColor').checked?spec('Color',el('color').value.trim()):''}${el('showDate').checked?spec('Original order',el('date').value.trim()):''}${spec('Inventory SKU',sku)}<div class="qty">QUANTITY: ${qty} PCS</div>${el('showBarcode').checked?barcodeSVG(part):''}`;
+}
+function qrDerivedBlock(dash,matName){
+ const rec=sizeRecord(dash);if(!dash)return '';
+ if(!rec)return `<div class="derivedBox"><div class="dimHint">No AS568 dimensions for dash ${escapeHtml(dashKey(dash)||dash)}. Verify before printing.</div></div>`;
+ const qr=largeBagQrSvg(bagQrText());
+ return `<div class="derivedBox">${compactSizes(rec,dash)}${materialAfterSize(matName)}<div class="diagramWrap qrDiagramWrap">${qr}</div></div>`;
+}
+function slip(){
+ const part=el('part').value.trim().toUpperCase(), dash=normalizedDash(el('dash').value);
+ const qty=Math.max(1,Math.floor(Number(el('qty').value)||1));
+ const sku=el('sku').value.trim().toUpperCase(), mat=el('material').value;
+ const matName=mat==='Buna-N / NBR'?'Oil-Resistant Buna-N O-Ring':mat+' O-Ring';
+ const hasCert=!!(el('manufacturer').value.trim()||el('batch').value.trim()||el('cure').value.trim());
+ const manufacturer=el('manufacturer').value.trim(), batch=el('batch').value.trim(), cure=el('cure').value.trim();
+ const certDetails=[batch?`<span>BATCH <b>${escapeHtml(batch)}</b></span>`:'',cure?`<span>CURE <b>${escapeHtml(cure)}</b></span>`:''].filter(Boolean).join('');
+ const certInfo=hasCert?`<div class="certSection"><div class="certHeading">MATERIAL CERT${manufacturer?' · '+escapeHtml(manufacturer):''}</div>${certDetails?`<div class="certMetaRow">${certDetails}</div>`:''}</div>`:'';
+ const core={part,dash,qty,sku,matName,certInfo};
+ return `<div class="slip foldSlip"><div class="foldLine" aria-label="Fold here"></div><div class="labelHalf front"><div class="labelInner">${labelBlock({...core,diagramHtml:derivedBlock(dash,matName)})}</div></div><div class="labelHalf back"><div class="labelInner">${labelBlock({...core,diagramHtml:qrDerivedBlock(dash,matName)})}</div></div></div>`;
+}
+
+// Uncalibrated packaging estimator. The receipt is untouched until explicitly applied.
+// O-ring rubber volume is the exact torus formula for circular cross-sections:
+// V = (pi^2 / 4) * (ID + CS) * CS^2 (cubic inches).
+const PACK_EST_BAG_WIDTH_IN=3.0;
+const PACK_EST_USABLE_LENGTH_IN=4.0; // reserve zipper and the seal end
+const PACK_EST_FILLED_THICKNESS_IN=0.65;
+const PACK_EST_RUBBER_FRACTION=0.20; // initial loose-fill merchandising assumption
+const PACK_EST_COUNTS=[1,2,5,10,25,50,100,200,250,500];
+let packEstimateCount=null;
+function nearestPackCount(raw){
+ if(raw<=1)return 1;
+ let best=PACK_EST_COUNTS[0];
+ for(const count of PACK_EST_COUNTS){
+  if(Math.abs(Math.log(count/raw))<Math.abs(Math.log(best/raw)))best=count;
+ }
+ return best;
+}
+function updatePackEstimator(){
+ const rec=sizeRecord(el('dash').value);
+ const output=el('packEstimateResult'),detail=el('packEstimateDetail'),apply=el('packEstimateApply');
+ packEstimateCount=null;
+ apply.disabled=true;
+ if(!rec){output.textContent='Enter a valid dash number';detail.textContent='Enter or scan an AS568 dash number to estimate the quantity.';return;}
+ const od=Number(rec.od),id=Number(rec.id),cs=Number(rec.cs);
+ if(!(od>0&&id>=0&&cs>0)){
+  output.textContent='Size unavailable';detail.textContent='No valid embedded O-ring dimensions for this dash number.';return;
+ }
+ if(od>5.0){
+  output.textContent='Fit check required';
+  detail.textContent=`This O-ring has a ${od.toFixed(2)}″ outside diameter, larger than a flat 3″ × 5″ bag can reasonably accommodate without folding. Test the fit manually; no quantity is suggested.`;
+  return;
+ }
+ const rubberVolume=(Math.PI*Math.PI/4)*(id+cs)*cs*cs;
+ const targetRubberVolume=PACK_EST_BAG_WIDTH_IN*PACK_EST_USABLE_LENGTH_IN*PACK_EST_FILLED_THICKNESS_IN*PACK_EST_RUBBER_FRACTION;
+ const raw=targetRubberVolume/rubberVolume;
+ const suggested=nearestPackCount(Math.min(500,raw));
+ const low=Math.max(1,Math.floor(raw*0.7)),high=Math.max(low,Math.ceil(raw*1.3));
+ packEstimateCount=suggested;
+ output.textContent=`${suggested} rings per bag`;
+ detail.textContent=`Unrounded estimate: ${Math.max(1,Math.round(raw))} rings · provisional range ${low}–${high}. ${od>3.0?'OD exceeds the flat bag width; verify fit and folding before using this suggestion.':'Check the actual visual fill and ease of closing on your first bag.'}`;
+ apply.disabled=false;
+}
+const MAX_SLIP_LENGTH_MM=212;
+function slipLengthMM(){const slip=el('preview').querySelector('.slip');return slip?slip.getBoundingClientRect().height*25.4/96:0;}
+function render(){const quick=el('manualPartQuick');if(quick&&document.activeElement!==quick)quick.value=el('part').value;el('preview').innerHTML=slip();updatePackEstimator();const mm=slipLengthMM(), note=el('slipLengthStatus');if(note){note.textContent=`Estimated receipt layout: ${mm.toFixed(1)} mm; calibrated from your 120 / 110 mm print measurements for two 108 mm finished panels. ${mm>MAX_SLIP_LENGTH_MM+0.8?'TOO LONG — printing disabled; trim optional fields.':'Within folded-bag target.'}`;note.style.color=mm>MAX_SLIP_LENGTH_MM+0.8?'#fca5a5':'#86efac';}}
+ids.forEach(id=>{el(id).addEventListener('input',render);el(id).addEventListener('change',render)});
+// Commit the quick-entry value to the one authoritative part-number field.
+// This deliberately reuses existing change handlers, including safeguards
+// against carrying a previous manufacturer's certificate to a new lot.
+function applyManualPart(){
+ const input=el('manualPartQuick'),feedback=el('manualPartFeedback');
+ const part=input.value.trim().toUpperCase().replace(/\s+/g,'');
+ if(!/^\d{3,6}[A-Z]\d{1,6}$/.test(part)){
+  feedback.textContent='Check the number format (example: 9452K28). No changes were applied.';
+  feedback.classList.add('error');input.focus();return;
+ }
+ const previous=el('part').value.trim().toUpperCase();
+ el('part').value=part;input.value=part;
+ feedback.classList.remove('error');
+ feedback.textContent=previous===part?'Number already active.':'Using '+part+' on the label, barcode and QR record.';
+ el('part').dispatchEvent(new Event('input',{bubbles:true}));
+}
+el('applyManualPart').addEventListener('click',applyManualPart);
+el('manualPartQuick').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyManualPart()}});
+el('manualPartQuick').addEventListener('input',()=>{el('manualPartFeedback').textContent='';el('manualPartFeedback').classList.remove('error')});
+
+el('packEstimateApply').addEventListener('click',()=>{if(packEstimateCount===null)return;el('qty').value=packEstimateCount;el('qty').dispatchEvent(new Event('input',{bubbles:true}));});
+el('dash').addEventListener('blur',()=>{const k=dashKey(el('dash').value);if(k&&sizeRecord(k)){el('dash').value=k;render();}});
+el('print').onclick=()=>{if(!el('part').value.trim()||!normalizedDash(el('dash').value)){alert('McMaster part number and dash number are required.');return}if(!sizeRecord(el('dash').value)){alert('This dash number does not exist in the embedded AS568 main-series size table. Verify the size before printing.');return}const mm=slipLengthMM();if(mm>MAX_SLIP_LENGTH_MM+0.8){alert(`This folded slip is ${mm.toFixed(1)} mm long and exceeds the calibrated 212 mm layout target. Remove optional fields and try again.`);return}const copies=Math.min(200,Math.max(1,Math.floor(Number(el('copies').value)||1)));el('printArea').innerHTML=slip().repeat(copies);window.print()};
+el('save').onclick=()=>{const data={};for(const id of ['qty','copies','showBarcode','showColor','showDate'])data[id]=el(id).type==='checkbox'?el(id).checked:el(id).value;try{localStorage.setItem('oringSlipPreferencesV6',JSON.stringify(data));alert('Print preferences saved. Part and certification data are not saved.')}catch(e){alert('Browser storage unavailable; you can still print normally.')}};
+// Start a genuinely clean label: fields, scan images, OCR/QR sessions, and print queue.
+// Stored catalog cross-references and deliberately saved print preferences remain intact.
+function clearAllAndStartNewLabel(){
+ if(!confirm('Clear the current label, all entered fields, photos, and scan results?'))return;
+ for(const id of ids){
+  const field=el(id);if(field.type==='checkbox')field.checked=(id==='showBarcode');
+  else if(id==='qty')field.value='25';
+  else if(id==='copies')field.value='1';
+  else if(id==='material')field.value='Buna-N / NBR';
+  else if(id==='partBasis')field.value='original';
+  else field.value='';
+ }
+ for(const id of ['manualPartQuick','bagQrPaste','catalogText','ocrFile','crossrefPdf','referenceFile']){
+  const field=el(id);if(field)field.value='';
+ }
+ el('manualPartFeedback').textContent='';el('manualPartFeedback').classList.remove('error');
+ el('printArea').innerHTML='';
+ // Dispatch before rendering so old certificate associations cannot carry forward.
+ window.dispatchEvent(new Event('oring-reset'));
+ window.dispatchEvent(new Event('oring-clear-all'));
+ render();
+}
+el('clear').onclick=clearAllAndStartNewLabel;
+el('clearAllTop').onclick=clearAllAndStartNewLabel;
+try{const saved=JSON.parse(localStorage.getItem('oringSlipPreferencesV6')||localStorage.getItem('oringSlipPreferencesV5')||'null');if(saved)for(const [id,v] of Object.entries(saved)){if(['qty','copies','showBarcode','showColor','showDate'].includes(id)){if(el(id).type==='checkbox')el(id).checked=!!v;else el(id).value=v}}}catch(e){}
+render();
+render();
+</script>
+<script>
+/* OCR images stay on this device; Tesseract engine is downloaded from CDN when needed. */
+(()=>{
+ const $=el;
+ let imageCanvas=document.createElement('canvas'), loaded=false,selection=null,dragStart=null,dragging=false,resetEpoch=0,imageLoadEpoch=0;
+ let lastParsed=null, worker=null,scanning=false,cameraStream=null,verifiedRequired=false, linkedCertKey=null;
+ let sources={mc:null,cert:null}, pendingCert=null,certOnlyDash=null;
+ const canvas=$('ocrCanvas'),progress=$('ocrProgress');
+ const escapeText=escapeHtml;
+ const status=(msg,kind='')=>{$('ocrStatus').textContent=msg;$('ocrStatus').className='ocrstatus '+kind};
+ const setLoaded=ok=>['ocrRotateL','ocrRotateR','ocrWhole','scanLabel'].forEach(id=>$(id).disabled=!ok);
+ const productKey=()=>$('part').value.trim().toUpperCase()+'|'+normalizedDash($('dash').value);
+ function clearCertFields(){for(const id of ['manufacturer','batch','cure','certQty','color','shelfLife'])$(id).value='';linkedCertKey=null}
+ function updateSourceCards(){
+  const mc=$('mcStatus'),cert=$('certStatus');mc.className='sourcecard'+(sources.mc?' ok':'');cert.className='sourcecard'+(linkedCertKey||certOnlyDash?' ok':pendingCert?' pending':'');
+  mc.querySelector('small').textContent=sources.mc?`${sources.mc.part||'Unknown part'} · Dash ${sources.mc.dash||'?'} (identified)`:'Not scanned yet; manual entry also works';
+  cert.querySelector('small').textContent=linkedCertKey?`Verified lot · ${$('batch').value||'No batch'} · ${$('cure').value||'No cure date'}`:certOnlyDash?`Certificate-only lot · Dash ${certOnlyDash} · ${$('batch').value||'No batch'}`:pendingCert?`Pending · Dash ${pendingCert.dash||'?'}; not yet linked`:'Not linked';
+  const canMatch=!!pendingCert && !!$('part').value.trim() && !!normalizedDash($('dash').value) && pendingCert.dash===normalizedDash($('dash').value) && (!pendingCert.material||pendingCert.material===$('material').value);
+  $('pendingCert').style.display=canMatch?'block':'none';
+ }
+ function onIdChanged(){if(certOnlyDash&&normalizedDash($('dash').value)!==certOnlyDash){clearCertFields();certOnlyDash=null;status('Dash number changed: certificate-only manufacturing details cleared; rescan the certificate.','error')}if(linkedCertKey&&productKey()!==linkedCertKey){clearCertFields();status('Part number or dash changed: previously associated manufacturer details were cleared to prevent a wrong-lot label.','error')}
+  if(sources.mc && (sources.mc.part!==$('part').value.trim().toUpperCase()||sources.mc.dash!==normalizedDash($('dash').value)))sources.mc=null;
+  updateSourceCards();render()}
+ $('part').addEventListener('input',onIdChanged);$('dash').addEventListener('input',onIdChanged);$('material').addEventListener('change',()=>{if(linkedCertKey){clearCertFields();status('Material changed: previously associated certification details were cleared.','error');updateSourceCards();render()}});
+ window.addEventListener('oring-reset',()=>{sources={mc:null,cert:null};pendingCert=null;linkedCertKey=null;certOnlyDash=null;lastParsed=null;verifiedRequired=false;$('ocrVerified').checked=false;$('verification').style.display='none';$('ocrResults').style.display='none';updateSourceCards();status('Form reset. Scan the next original package.');});
+ function draw(){if(!loaded)return;canvas.width=imageCanvas.width;canvas.height=imageCanvas.height;const c=canvas.getContext('2d');c.drawImage(imageCanvas,0,0);if(selection){const {x,y,w,h}=selection;c.fillStyle='rgba(3,105,161,.15)';c.fillRect(x,y,w,h);c.lineWidth=Math.max(3,canvas.width/450);c.strokeStyle='#38bdf8';c.setLineDash([14,8]);c.strokeRect(x,y,w,h);c.setLineDash([])}}
+ function setImage(file){if(!file||!file.type.startsWith('image/')){status('Please choose a JPG, PNG or WEBP image.','error');return}const epoch=++imageLoadEpoch;const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);if(epoch!==imageLoadEpoch)return;const sc=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));imageCanvas.width=Math.round(img.naturalWidth*sc);imageCanvas.height=Math.round(img.naturalHeight*sc);imageCanvas.getContext('2d').drawImage(img,0,0,imageCanvas.width,imageCanvas.height);loaded=true;selection=null;lastParsed=null;$('ocrResults').style.display='none';$('ocrImage').style.display='block';setLoaded(true);draw();status('Image loaded. Crop to the printed label (optional), then click Read document.')};img.onerror=()=>{URL.revokeObjectURL(url);if(epoch===imageLoadEpoch)status('Could not open image. Try a JPG or PNG.','error')};img.src=url}
+ async function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('ocrVideo').srcObject=null;$('ocrVideo').style.display='none';$('snapCam').disabled=true;$('stopCam').disabled=true;$('startCam').disabled=false}
+ window.addEventListener('oring-clear-all',()=>{
+  resetEpoch++;imageLoadEpoch++;
+  loaded=false;selection=null;dragStart=null;dragging=false;scanning=false;
+  imageCanvas=document.createElement('canvas');canvas.width=0;canvas.height=0;
+  $('ocrImage').style.display='none';$('ocrFile').value='';
+  $('ocrContrast').checked=false;$('certAssociation').checked=false;$('ocrVerified').checked=false;
+  $('ocrFields').innerHTML='';$('ocrRaw').textContent='';$('ocrWarning').textContent='';
+  $('ocrWarning').style.display='none';$('associationBox').style.display='none';
+  $('ocrResults').style.display='none';$('resultTitle').textContent='Recognized information — verify against the photo';
+  progress.value=0;progress.style.display='none';setLoaded(false);
+  stopCamera();status('Ready for a new label. Choose a photo or scan a new document.');
+ });
+ $('startCam').addEventListener('click',async()=>{const epoch=resetEpoch;if(!navigator.mediaDevices?.getUserMedia){status('Live camera requires browser permissions and a secure context. Try Choose photo.','error');return}try{const incoming=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(epoch!==resetEpoch){incoming.getTracks().forEach(t=>t.stop());return}cameraStream=incoming;$('ocrVideo').srcObject=cameraStream;$('ocrVideo').style.display='block';$('startCam').disabled=true;$('stopCam').disabled=false;$('snapCam').disabled=false;status('Camera ready: hold label close and click Capture.')}catch(e){status('Unable to start camera: '+e.message,'error')}});
+ $('snapCam').onclick=()=>{const v=$('ocrVideo');if(!cameraStream||!v.videoWidth)return;const epoch=resetEpoch;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(blob=>{if(blob&&epoch===resetEpoch)setImage(new File([blob],'seal-label.jpg',{type:'image/jpeg'}))},'image/jpeg',.94);stopCamera()};$('stopCam').onclick=stopCamera;window.addEventListener('pagehide',stopCamera);
+ $('choosePhoto').onclick=()=>{$('ocrFile').click()};$('ocrFile').onchange=e=>{if(e.target.files[0])setImage(e.target.files[0]);e.target.value=''};
+ const zone=$('dropzone');zone.addEventListener('click',e=>{if(!e.target.closest('button'))$('ocrFile').click()});zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('ocrFile').click()}});for(const type of ['dragenter','dragover'])zone.addEventListener(type,e=>{e.preventDefault();zone.classList.add('dragover')});for(const type of ['dragleave','drop'])zone.addEventListener(type,e=>{e.preventDefault();zone.classList.remove('dragover')});zone.addEventListener('drop',e=>{const file=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(file)setImage(file)});document.addEventListener('paste',e=>{const file=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'))?.getAsFile();if(file){e.preventDefault();setImage(file)}});
+ function rotate(right){if(!loaded)return;const dest=document.createElement('canvas');dest.width=imageCanvas.height;dest.height=imageCanvas.width;const c=dest.getContext('2d');c.translate(right?dest.width:0,right?0:dest.height);c.rotate(right?Math.PI/2:-Math.PI/2);c.drawImage(imageCanvas,0,0);imageCanvas=dest;selection=null;draw()};$('ocrRotateL').onclick=()=>rotate(false);$('ocrRotateR').onclick=()=>rotate(true);$('ocrWhole').onclick=()=>{selection=null;draw()};
+ function at(e){const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(canvas.width,(e.clientX-r.left)*canvas.width/r.width)),y:Math.max(0,Math.min(canvas.height,(e.clientY-r.top)*canvas.height/r.height))}}
+ canvas.addEventListener('pointerdown',e=>{if(!loaded)return;dragging=true;dragStart=at(e);selection=null;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!dragging)return;const end=at(e);selection={x:Math.min(dragStart.x,end.x),y:Math.min(dragStart.y,end.y),w:Math.abs(end.x-dragStart.x),h:Math.abs(end.y-dragStart.y)};draw()});canvas.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const end=at(e);selection={x:Math.min(dragStart.x,end.x),y:Math.min(dragStart.y,end.y),w:Math.abs(end.x-dragStart.x),h:Math.abs(end.y-dragStart.y)};if(selection.w<35||selection.h<25)selection=null;draw()});canvas.addEventListener('pointercancel',()=>{dragging=false;selection=null;draw()});
+ function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>{s.remove();reject(Error('OCR engine unavailable'))};document.head.appendChild(s)})}
+ async function loadTesseract(){if(!window.Tesseract){status('Loading OCR engine (internet needed for first download)…');try{await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js')}catch(e){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js')}}if(!worker){status('Preparing English OCR engine…');worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(!scanning)return;if(m.status){status('OCR: '+m.status.replace(/_/g,' ')+(typeof m.progress==='number'?' · '+Math.round(100*m.progress)+'%':''));if(typeof m.progress==='number'){progress.style.display='block';progress.value=m.progress}}}})}return worker}
+ function preparedImage(){let r=selection&&selection.w>35&&selection.h>25?selection:{x:0,y:0,w:imageCanvas.width,h:imageCanvas.height};const target=document.createElement('canvas'),scale=Math.min(3,Math.max(1,1800/r.w));target.width=Math.max(1,Math.round(r.w*scale));target.height=Math.max(1,Math.round(r.h*scale));const c=target.getContext('2d',{willReadFrequently:true});c.drawImage(imageCanvas,r.x,r.y,r.w,r.h,0,0,target.width,target.height);if($('ocrContrast').checked){const data=c.getImageData(0,0,target.width,target.height);for(let i=0;i<data.data.length;i+=4){const v=Math.max(0,Math.min(255,(.2126*data.data[i]+.7152*data.data[i+1]+.0722*data.data[i+2]-128)*1.65+128));data.data[i]=data.data[i+1]=data.data[i+2]=v}c.putImageData(data,0,0)}return target}
+ function cleanDigits(str){return String(str||'').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1')}
+ function parse(text){
+  const original=String(text||'');const normalized=original.replace(/[—–−]/g,'-').replace(/\u00a0/g,' '),flat=normalized.replace(/\s+/g,' ');
+  const cert=/USA\s*Sealing|Material\s*Certification/i.test(flat)||([/\bBatch\s*(?:No|Number|#)/i,/\bCure\s*Date\b/i,/\bDurometer\b/i,/\bShelf\s*Life\b/i].filter(re=>re.test(flat)).length>=2);
+  const candidates=[...flat.matchAll(/\b([0-9O]{3,6})\s*[Kk]\s*([0-9OIl]{1,6})\b/g)].map(m=>cleanDigits(m[1]+'K'+m[2]));
+  const mcPart=flat.match(/\bPart\s*(?:Number|No\.?|#)?\s*[:#-]?\s*([0-9O]{3,6})\s*[Kk]\s*([0-9OIl]{1,6})\b/i);
+  const part=mcPart?cleanDigits(mcPart[1]+'K'+mcPart[2]):candidates[0]||'';
+  const dashMc=flat.match(/\bDash\s*(?:Number|No\.?|#)?\s*[:#-]?\s*([0-9OIl]{2,3})\b/i)||flat.match(/\bAS\s*568\s*[-:]\s*([0-9OIl]{2,3})\b/i);
+  const dashCert=flat.match(/\bSize\s*[-:#]?\s*([0-9OIl]{2,3})\b/i);
+  const dash=normalizedDash(cleanDigits((cert?dashCert||dashMc:dashMc||dashCert)?.[1]));
+  const widthMatch=flat.match(/\b(1\s*\/\s*16|3\s*\/\s*32|1\s*\/\s*8|3\s*\/\s*16|1\s*\/\s*4)\s*(?:in\.?|inch(?:es)?|Fractional)?\s*(?:Width)?/i);const width=widthMatch?widthMatch[1].replace(/\s/g,'')+' in':'';
+  const order=flat.match(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+20\d{2}\b/i);
+  const hardness=flat.match(/\b(?:Duro(?:meter)?|Hardness)\s*(?:\(?(?:Shore\s*)?A\)?\s*)?[:#=\-]?\s*([3-9]0)\s*(?:°?\s*A\b|\bShore\s*A\b)?/i)
+      ||flat.match(/\b(?:Shore\s*A|Shore\s*Hardness\s*A)\s*[:#=\-]?\s*([3-9]0)\b/i);
+  const batch=flat.match(/\bBatch\s*(?:(?:N[O0]|Number)\.?\s*|#\s*)?[:#-]?\s*([A-Za-z0-9-]{3,24})\b/i);
+  const cure=flat.match(/\bCure\s*Date\s*[:#-]?\s*([1-4]\s*[QO0]\s*\d{2,4})\b/i);
+  const shelf=flat.match(/\bShelf\s*Life\s*[:#-]?\s*(\d{1,2})\s*(?:Year|Yr)s?\b/i);
+  const color=flat.match(/\bColou?r\s*[:#-]?\s*(Black|Brown|Blue|Red|Green|White|Clear|Gray|Grey)\b/i);
+  const origQty=flat.match(/\bPacks\s+of\s+(\d{1,5})\b/i)||flat.match(/\bQuantity\s*[:#-]?\s*(\d{1,5})\b/i);
+  let material='';if(/\bBuna\s*[-–]?\s*N\b|\bNBR\b/i.test(flat))material='Buna-N / NBR';else if(/\bViton\b|\bFKM\b/i.test(flat))material='FKM';else if(/\bEPDM\b/i.test(flat))material='EPDM';else if(/\bSilicone\b/i.test(flat))material='Silicone';
+  return {cert,part,dash,width,material,duro:hardness?(hardness[1].trim()+'A'):'',batch:batch?.[1]||'',cure:cure?.[1].replace(/\s/g,'').toUpperCase().replace(/^([1-4])[O0]/,'$1Q')||'',shelfLife:shelf?.[1]||'',color:color?.[1]||'',manufacturer:cert?'USA Sealing':'',date:order?.[0]||'',original:origQty?.[1]||'',text:normalized};
+ }
+ function certComparison(p){const current=normalizedDash($('dash').value);if(!p.dash)return 'Certificate size was not detected: crop and rescan.';if(!current||!$('part').value.trim())return 'Scan or enter the McMaster part number and dash number first. This certificate can be held pending.';if(p.dash!==current)return `SIZE MISMATCH: certificate dash ${p.dash} versus McMaster dash ${current}. Cannot link these records.`;if(p.material&&$('material').value!==p.material)return `MATERIAL MISMATCH: certificate ${p.material}, supplier form ${$('material').value}. Check the physical package.`;return ''}
+ function showResult(p){lastParsed=p;const pairs=p.cert?
+  [['Document','USA Sealing material certification'],['Size / dash',p.dash],['Material',p.material],['Durometer',p.duro],['Batch number',p.batch],['Cure date',p.cure],['Shelf life (reference only)',p.shelfLife?p.shelfLife+' years':''],['Color',p.color],['Original quantity',p.original]]:
+  [['Document','McMaster part label'],['McMaster part number',p.part],['Dash number',p.dash],['Cross-section',p.width],['Material',p.material],['Order date',p.date],['Original pack quantity',p.original]];
+  $('ocrFields').innerHTML='<dl>'+pairs.map(([k,v])=>`<dt>${escapeText(k)}</dt><dd>${escapeText(v||'— not detected —')}</dd>`).join('')+'</dl>';
+  $('resultTitle').textContent=p.cert?'USA Sealing certificate — review OCR':'McMaster label — review OCR';$('ocrRaw').textContent=p.text;
+  let warning='',canApply=true;
+  if(p.cert){pendingCert=p;warning=certComparison(p);if(!p.dash){canApply=false}else if(warning){canApply=false}else{warning='Dash and material agree. Confirm that this certificate physically accompanied this particular McMaster stock; another lot of the same size is not equivalent.'}}
+  else if(!p.part||!p.dash){warning='The McMaster part number or dash was not recognized. Crop to the label and rescan, or enter the missing fields manually.';canApply=false}
+  $('associationBox').style.display=(p.cert&&!certComparison(p))?'block':'none';$('certAssociation').checked=false;
+  $('ocrWarning').textContent=warning;$('ocrWarning').style.display=warning?'block':'none';$('applyOcr').disabled=!canApply;
+  $('applyOcr').textContent=p.cert?'Apply verified certification':'Apply McMaster fields';$('certOnlyStart').style.display=p.cert&&p.dash?'inline-block':'none';$('ocrResults').style.display='block';updateSourceCards();
+ }
+ function requireReview(){verifiedRequired=true;$('ocrVerified').checked=false;$('verification').style.display='block'}
+ function applyMc(p){const incomingKey=p.part+'|'+p.dash;if(certOnlyDash){clearCertFields();certOnlyDash=null;}if(productKey()!==incomingKey){clearCertFields();certOnlyDash=null;}
+  // Never carry an old certificate across different supplier part numbers.
+  if(sources.mc && (sources.mc.part!==p.part||sources.mc.dash!==p.dash))clearCertFields();
+  $('part').value=p.part;$('dash').value=dashKey(p.dash);$('partBasis').value='original';if(p.width&&[...$('width').options].some(o=>o.value===p.width))$('width').value=p.width;else $('width').value='';if(p.material)$('material').value=p.material;
+  if(p.date)$('date').value=p.date;else $('date').value='';sources.mc=p;requireReview();updateSourceCards();render();status('McMaster identification loaded. Scan the matching USA Sealing certification next, or print without certificate details.','success');
+ }
+ function applyCert(p){const mismatch=certComparison(p);if(mismatch){status(mismatch,'error');return false}if(!$('certAssociation').checked){status('Check the same-original-bag confirmation before applying manufacturing certification.','error');$('certAssociation').focus();return false}
+  if(p.duro&&$('duro').value&&p.duro!==$('duro').value){status(`Durometer conflict: certificate OCR reads ${p.duro}, but manual selection is ${$('duro').value}. Recheck the certificate and choose the correct hardness before applying.`, 'error');return false}
+  clearCertFields();$('manufacturer').value='USA Sealing';
+  // Applying a reviewed, physically associated certificate accepts its OCR hardness.
+  // Preserve the manual conflict check above; only fill when the dropdown is blank.
+  if(p.duro&&!$('duro').value)$('duro').value=p.duro;
+  if(p.batch)$('batch').value=p.batch;if(p.cure)$('cure').value=p.cure;if(p.original)$('certQty').value=p.original;if(p.color)$('color').value=p.color;if(p.shelfLife)$('shelfLife').value=p.shelfLife;
+  linkedCertKey=productKey();certOnlyDash=null;pendingCert=null;requireReview();updateSourceCards();render();status('USA Sealing data linked to the verified McMaster lot. Batch and cure date are now on the slip; OCR hardness is applied when detected.','success');return true
+ }
+ $('applyOcr').onclick=()=>{const p=lastParsed;if(!p)return;if(p.cert){if(applyCert(p))$('ocrResults').style.display='none'}else{applyMc(p);$('ocrResults').style.display='none'}};
+ $('pendingCert').onclick=()=>{if(!pendingCert)return;lastParsed=pendingCert;showResult(pendingCert);$('ocrResults').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ $('scanLabel').addEventListener('click',async()=>{if(!loaded||scanning)return;const epoch=resetEpoch;scanning=true;$('scanLabel').disabled=true;$('ocrResults').style.display='none';progress.style.display='block';progress.value=0;try{const prepared=preparedImage();const engine=await loadTesseract();if(epoch!==resetEpoch)return;status('Reading printed document…');const result=await engine.recognize(prepared);if(epoch!==resetEpoch)return;const p=parse(result.data.text||'');showResult(p);status(p.cert?'USA Sealing certificate recognized. Review size, batch and cure date.':'Supplier document recognized. Review part number and dash.','success')}catch(e){if(epoch===resetEpoch)status('OCR failed: '+(e?.message||e)+'. Manual entry remains available.','error')}finally{if(epoch===resetEpoch){scanning=false;progress.style.display='none';$('scanLabel').disabled=!loaded}}});
+ const originalPrint=$('print').onclick;$('print').onclick=()=>{if($('partBasis').value==='equivalent'){const spec=desiredSpec();const known=[...builtinReferences,...localReferences,...pdfReferences].some(r=>checkRef(r,spec)&&r.part.toUpperCase()===$('part').value.trim().toUpperCase());if(!known){alert('This certificate-only part number is not supported by the local Buna-N 70A cross-reference for the selected dash size. Verify and save its mapping before printing.');return}}if(verifiedRequired&&!$('ocrVerified').checked){alert('Confirm OCR-derived values against the original printed labels before printing.');$('ocrVerified').focus();return}if(linkedCertKey && linkedCertKey!==productKey()){alert('Manufacturer certification is no longer associated with this McMaster part. Correct the information before printing.');return}const chosen=$('width').value,expected=crossSection(normalizedDash($('dash').value));if(chosen&&chosen!=='Unknown'&&expected&&chosen!==expected){alert('The selected cross-section ('+chosen+') conflicts with the AS568 dash ('+expected+'). Check the source label before printing.');return}originalPrint()};
+
+ // Cross-reference lookup: source-matched only; no numeric sequence guessing.
+ const refStorageKey='oringReferenceLibraryV6';
+ const pdfStorageKey='oringReferenceLibraryPdfV7';
+ // Each seed was found on a manufacturer/catalog page or on a supplied original McMaster package.
+ // Note: some McMaster offerings share dimensions but differ in compound, hardness, or shape.
+ const builtinReferences=[
+  ['001','9452K111'],
+  ['002','9452K112'],
+  ['003','9452K11'],
+  ['004','9452K12'],
+  ['005','9452K13'],
+  ['006','9452K14'],
+  ['007','9452K15'],
+  ['008','9452K16'],
+  ['009','9452K17'],
+  ['010','9452K18'],
+  ['011','9452K19'],
+  ['012','9452K21'],
+  ['013','9452K57'],
+  ['014','9452K58'],
+  ['015','9452K59'],
+  ['016','9452K6'],
+  ['017','9452K71'],
+  ['018','9452K72'],
+  ['019','9452K73'],
+  ['020','9452K74'],
+  ['021','9452K75'],
+  ['022','9452K76'],
+  ['023','9452K77'],
+  ['024','9452K78'],
+  ['025','9452K79'],
+  ['026','9452K113'],
+  ['027','9452K114'],
+  ['028','9452K115'],
+  ['029','9452K116'],
+  ['030','9452K117'],
+  ['031','9452K118'],
+  ['032','9452K119'],
+  ['033','9452K121'],
+  ['034','9452K122'],
+  ['035','9452K123'],
+  ['036','9452K124'],
+  ['037','9452K125'],
+  ['038','9452K126'],
+  ['039','9452K127'],
+  ['040','9452K128'],
+  ['041','9452K129'],
+  ['042','9452K131'],
+  ['043','9452K132'],
+  ['044','9452K133'],
+  ['045','9452K134'],
+  ['046','9452K135'],
+  ['047','9452K312'],
+  ['048','9452K313'],
+  ['049','9452K314'],
+  ['050','9452K315'],
+  ['051','9452K301'],
+  ['052','9452K302'],
+  ['053','9452K303'],
+  ['054','9452K304'],
+  ['055','9452K305'],
+  ['102','9452K316'],
+  ['103','9452K317'],
+  ['104','9452K318'],
+  ['105','9452K167'],
+  ['106','9452K168'],
+  ['107','9452K169'],
+  ['108','9452K171'],
+  ['109','9452K172'],
+  ['110','9452K22'],
+  ['111','9452K23'],
+  ['112','9452K24'],
+  ['113','9452K25'],
+  ['114','9452K26'],
+  ['115','9452K27'],
+  ['116','9452K28'],
+  ['117','9452K81'],
+  ['118','9452K82'],
+  ['119','9452K83'],
+  ['120','9452K84'],
+  ['121','9452K85'],
+  ['122','9452K86'],
+  ['123','9452K87'],
+  ['124','9452K88'],
+  ['125','9452K89'],
+  ['126','9452K91'],
+  ['127','9452K92'],
+  ['128','9452K93'],
+  ['129','9452K94'],
+  ['130','9452K95'],
+  ['131','9452K136'],
+  ['132','9452K137'],
+  ['133','9452K138'],
+  ['134','9452K139'],
+  ['135','9452K141'],
+  ['136','9452K142'],
+  ['137','9452K143'],
+  ['138','9452K144'],
+  ['139','9452K145'],
+  ['140','9452K146'],
+  ['141','9452K147'],
+  ['142','9452K148'],
+  ['143','9452K149'],
+  ['144','9452K151'],
+  ['145','9452K152'],
+  ['146','9452K153'],
+  ['147','9452K154'],
+  ['148','9452K155'],
+  ['149','9452K156'],
+  ['150','9452K157'],
+  ['151','9452K158'],
+  ['152','9452K173'],
+  ['153','9452K174'],
+  ['154','9452K175'],
+  ['155','9452K176'],
+  ['156','9452K319'],
+  ['157','9452K177'],
+  ['158','9452K178'],
+  ['159','9452K224'],
+  ['160','9452K321'],
+  ['161','9452K179'],
+  ['162','9452K181'],
+  ['163','9452K322'],
+  ['164','9452K323'],
+  ['165','9452K324'],
+  ['166','9452K325'],
+  ['167','9452K326'],
+  ['168','9452K182'],
+  ['169','9452K327'],
+  ['170','9452K328'],
+  ['171','9452K329'],
+  ['172','9452K225'],
+  ['173','9452K331'],
+  ['174','9452K332'],
+  ['175','9452K333'],
+  ['176','9452K334'],
+  ['177','9452K335'],
+  ['178','9452K336'],
+  ['201','9452K337'],
+  ['202','9452K183'],
+  ['203','9452K184'],
+  ['204','9452K338'],
+  ['205','9452K339'],
+  ['206','9452K185'],
+  ['207','9452K186'],
+  ['208','9452K187'],
+  ['209','9452K188'],
+  ['210','9452K29'],
+  ['211','9452K31'],
+  ['212','9452K32'],
+  ['213','9452K33'],
+  ['214','9452K34'],
+  ['215','9452K35'],
+  ['216','9452K36'],
+  ['217','9452K37'],
+  ['218','9452K38'],
+  ['219','9452K39'],
+  ['220','9452K41'],
+  ['221','9452K42'],
+  ['222','9452K63'],
+  ['223','9452K61'],
+  ['224','9452K62'],
+  ['225','9452K96'],
+  ['226','9452K64'],
+  ['227','9452K65'],
+  ['228','9452K66'],
+  ['229','9452K67'],
+  ['230','9452K69'],
+  ['231','9452K159'],
+  ['232','9452K161'],
+  ['233','9452K162'],
+  ['234','9452K163'],
+  ['235','9452K164'],
+  ['236','9452K165'],
+  ['237','9452K166'],
+  ['238','9452K226'],
+  ['239','9452K189'],
+  ['240','9452K191'],
+  ['241','9452K351'],
+  ['242','9452K192'],
+  ['243','9452K193'],
+  ['244','9452K194'],
+  ['245','9452K195'],
+  ['246','9452K196'],
+  ['247','9452K197'],
+  ['248','9452K198'],
+  ['249','9452K352'],
+  ['250','9452K353'],
+  ['251','9452K199'],
+  ['252','9452K201'],
+  ['253','9452K354'],
+  ['254','9452K355'],
+  ['255','9452K356'],
+  ['256','9452K357'],
+  ['257','9452K202'],
+  ['258','9452K358'],
+  ['259','9452K359'],
+  ['260','9452K109'],
+  ['261','9452K361'],
+  ['262','9452K362'],
+  ['263','9452K363'],
+  ['264','9452K203'],
+  ['265','9452K364'],
+  ['266','9452K365'],
+  ['267','9452K366'],
+  ['268','9452K367'],
+  ['269','9452K368'],
+  ['270','9452K369'],
+  ['271','9452K101'],
+  ['272','9452K371'],
+  ['273','9452K372'],
+  ['274','9452K373'],
+  ['275','9452K374'],
+  ['276','9452K375'],
+  ['277','9452K376'],
+  ['278','9452K204'],
+  ['279','9452K377'],
+  ['280','9452K378'],
+  ['281','9452K379'],
+  ['282','9452K102'],
+  ['283','9452K381'],
+  ['284','9452K382'],
+  ['309','9452K383'],
+  ['310','9452K205'],
+  ['311','9452K384'],
+  ['312','9452K385'],
+  ['313','9452K386'],
+  ['314','9452K387'],
+  ['315','9452K388'],
+  ['316','9452K389'],
+  ['317','9452K4'],
+  ['318','9452K206'],
+  ['319','9452K401'],
+  ['320','9452K207'],
+  ['321','9452K402'],
+  ['322','9452K208'],
+  ['323','9452K403'],
+  ['324','9452K404'],
+  ['325','9452K44'],
+  ['326','9452K45'],
+  ['327','9452K46'],
+  ['328','9452K47'],
+  ['329','9452K48'],
+  ['330','9452K49'],
+  ['331','9452K51'],
+  ['332','9452K52'],
+  ['333','9452K53'],
+  ['334','9452K54'],
+  ['335','9452K55'],
+  ['336','9452K56'],
+  ['337','9452K97'],
+  ['338','9452K98'],
+  ['339','9452K99'],
+  ['340','9452K209'],
+  ['341','9452K211'],
+  ['342','9452K212'],
+  ['343','9452K213'],
+  ['344','9452K214'],
+  ['345','9452K215'],
+  ['346','9452K216'],
+  ['347','9452K405'],
+  ['348','9452K406'],
+  ['349','9452K407'],
+  ['350','9452K408'],
+  ['351','9452K409'],
+  ['352','9452K103'],
+  ['353','9452K411'],
+  ['354','9452K412'],
+  ['355','9452K511'],
+  ['356','9452K512'],
+  ['357','9452K513'],
+  ['358','9452K514'],
+  ['359','9452K515'],
+  ['360','9452K516'],
+  ['361','9452K517'],
+  ['362','9452K518'],
+  ['363','9452K519'],
+  ['364','9452K521'],
+  ['365','9452K523'],
+  ['366','9452K391'],
+  ['367','9452K217'],
+  ['368','9452K392'],
+  ['369','9452K393'],
+  ['370','9452K394'],
+  ['371','9452K395'],
+  ['372','9452K396'],
+  ['373','9452K397'],
+  ['374','9452K398'],
+  ['375','9452K399'],
+  ['376','9452K432'],
+  ['377','9452K433'],
+  ['378','9452K434'],
+  ['379','9452K435'],
+  ['380','9452K436'],
+  ['381','9452K437'],
+  ['382','9452K438'],
+  ['383','9452K439'],
+  ['384','9452K441'],
+  ['385','9452K487'],
+  ['386','9452K488'],
+  ['387','9452K489'],
+  ['388','9452K491'],
+  ['389','9452K524'],
+  ['390','9452K493'],
+  ['391','9452K494'],
+  ['392','9452K495'],
+  ['393','9452K496'],
+  ['394','9452K497'],
+  ['395','9452K498'],
+  ['404','9452K499'],
+  ['405','9452K501'],
+  ['406','9452K502'],
+  ['407','9452K231'],
+  ['408','9452K232'],
+  ['409','9452K233'],
+  ['410','9452K234'],
+  ['411','9452K235'],
+  ['412','9452K236'],
+  ['413','9452K237'],
+  ['414','9452K238'],
+  ['415','9452K239'],
+  ['416','9452K241'],
+  ['417','9452K218'],
+  ['418','9452K242'],
+  ['419','9452K243'],
+  ['425','9452K219'],
+  ['435','9452K421'],
+  ['452','9452K446'],
+ ].map(([dash,part])=>({dash:normalizedDash(dash),part,duro:'70A',material:'Buna-N / NBR',profile:'Round',family:'Oil-Resistant Buna-N',source:Number(dash)>=420?'individual McMaster listing (verify)':'published 2022 McMaster family listing (verify)',verified:false}));
+ let localReferences=[]; let pdfReferences=[];
+ function validRef(r){return r&&/^\d{3,6}[A-Z]\d{1,6}$/.test(String(r.part||''))&&/^\d{1,3}$/.test(String(r.dash||''))&&['Buna-N / NBR','FKM','EPDM','Silicone'].includes(r.material)&&/^(?:50|60|70|75|90)A$/.test(r.duro)&&r.profile==='Round'}
+ function loadPdfRefs(){try{const a=JSON.parse(localStorage.getItem(pdfStorageKey)||'[]');return Array.isArray(a)?a.filter(validRef):[]}catch(e){return []}}
+ pdfReferences=loadPdfRefs();
+ function safeLoadRefs(){try{const a=JSON.parse(localStorage.getItem(refStorageKey)||'[]');return Array.isArray(a)?a.filter(r=>/^\d{3,6}[A-Z]\d{1,6}$/.test(r.part)&&/^\d{1,3}$/.test(r.dash)):[]}catch(e){return []}}
+ localReferences=safeLoadRefs();
+ function persistReferences(){try{localStorage.setItem(refStorageKey,JSON.stringify(localReferences))}catch(e){notifyLookup('Browser storage blocked. Export reference CSV to keep a backup.','warn')}refreshRefCount()}
+ function refreshRefCount(){
+  const combined=uniqueMatches([...localReferences,...pdfReferences,...builtinReferences]);
+  $('referenceCount').textContent=`${combined.length} locally searchable part-number mappings (${pdfReferences.length} from imported catalog, ${localReferences.length} personally confirmed, ${builtinReferences.length} built-in). Browser storage can differ between Chrome and Edge; export CSV to keep a backup.`;
+  const pdf=$('pdfImportStatus');if(pdf&&!pdf.dataset.busy)pdf.textContent=pdfReferences.length?`✓ ${pdfReferences.length} catalog mappings available locally, including offline. Each candidate still requires a visual check against its catalog product page.`:'No catalog imported. Built-in example mappings work now; import the PDF for broader offline coverage.';
+}
+ function notifyLookup(message,kind='warn'){$('lookupResults').innerHTML=`<div class="${kind==='ok'?'lookupgood':'lookupnotice'}">${escapeText(message)}</div>`}
+ function desiredSpec(){return{dash:normalizedDash($('dash').value),material:$('material').value,duro:$('duro').value,profile:'Round'}}
+ function checkRef(r,sp){return r.dash===sp.dash && r.material==='Buna-N / NBR' && r.profile==='Round' && r.duro==='70A' && sp.material==='Buna-N / NBR' && sp.duro==='70A' && /^9452K\d+$/i.test(r.part)}
+ function uniqueMatches(refs){const out=[];for(const r of refs){if(!out.some(x=>x.part===r.part&&x.dash===r.dash&&x.material===r.material&&x.duro===r.duro))out.push(r)}return out}
+ function catalogUrl(){const d=normalizedDash($('dash').value);return /^\d{1,3}$/.test(d)?`https://www.mcmaster.com/products/o-rings/dash-number~${String(d).padStart(3,'0')}/`:'https://www.mcmaster.com/products/as568-o-rings/'}
+ function interchangeUrl(){const sp=desiredSpec();return /^\d{1,3}$/.test(sp.dash)?'https://www.globaloring.com/product/n70'+String(sp.dash).padStart(3,'0')+'/':'https://www.globaloring.com/'}
+ function googleUrl(){const sp=desiredSpec();const q=`site:mcmaster.com ${sp.dash?'"Dash Number '+String(sp.dash).padStart(3,'0')+'" ':''} "Oil-Resistant Buna-N O-Ring" "Durometer ${sp.duro}" part number`;return 'https://www.google.com/search?q='+encodeURIComponent(q)}
+ $('openCatalog').onclick=()=>window.open(catalogUrl(),'_blank','noopener,noreferrer');
+ $('openSearch').onclick=()=>window.open(googleUrl(),'_blank','noopener,noreferrer');
+ $('openInterchange').onclick=()=>window.open(interchangeUrl(),'_blank','noopener,noreferrer');
+ function useEquivalentMatch(ref,source='local reference'){
+  const sp=desiredSpec();if(!sp.dash){notifyLookup('No dash number available. Scan the certificate first.');return false}
+  if(!checkRef(ref,sp)){notifyLookup('Reference specifications differ from the scanned certificate. No number was applied.');return false}
+  const catalogConflict=[...builtinReferences,...pdfReferences,...localReferences].find(x=>x.part===ref.part && (x.dash!==sp.dash||x.duro!==sp.duro||x.material!==sp.material));
+  if(catalogConflict){notifyLookup(`Known part conflict: ${ref.part} is registered as dash ${catalogConflict.dash}, ${catalogConflict.duro}; not dash ${sp.dash}. No number applied.`);return false}
+  $('part').value=ref.part;$('partBasis').value='equivalent';sources.mc=null;
+  requireReview();render();updateSourceCards();
+  $('lookupResults').innerHTML=`<div class="lookupgood"><b>Candidate found: ${escapeText(ref.part)}</b> for dash ${escapeText(ref.dash)}, ${escapeText(ref.material)}, ${escapeText(ref.duro)} (round profile). <b>Equivalent reference, not proof that this lot came from McMaster.</b> Verify on the linked catalog product page before printing.</div><a href="https://www.mcmaster.com/${encodeURIComponent(ref.part)}/" target="_blank" rel="noopener noreferrer">Verify ${escapeText(ref.part)} on McMaster-Carr</a>`;
+  status('McMaster equivalent candidate inserted from '+source+'. Verify the product page, then confirm the review checkbox before printing.','success');return true;
+ }
+ function drawCandidates(candidates){const sp=desiredSpec();if(!candidates.length){$('lookupResults').innerHTML=`<div class="lookupnotice"><b>No validated reference for dash ${escapeText(sp.dash)} in the built-in or saved library.</b> The 2022 oil-resistant Buna-N/70A catalog table does not cover this dash number. The tool will not invent a McMaster part number. Open the size-filtered catalog and verify the correct round-profile material and hardness, then paste the individual product page below.</div><a href="${catalogUrl()}" target="_blank" rel="noopener noreferrer">Browse McMaster dash ${escapeText(sp.dash)}</a><a href="${interchangeUrl()}" target="_blank" rel="noopener noreferrer">Look up interchange part</a><a href="${googleUrl()}" target="_blank" rel="noopener noreferrer">Search McMaster references</a>`;return}
+  if(candidates.length===1){useEquivalentMatch(candidates[0],candidates[0].source||'reference library');return}
+  $('lookupResults').innerHTML=`<div class="lookupnotice">${candidates.length} matching catalog references exist for this size and material. Inspect each; the app will not automatically select among different part numbers.</div>`+candidates.map(r=>`<div class="lookupcandidate"><div><b>${escapeText(r.part)}</b><span>Dash ${escapeText(r.dash)} · ${escapeText(r.duro)} · ${escapeText(r.source||'reference')}</span></div><button type="button" class="ocrbutton" data-use-ref="${escapeText(r.part)}">Use after checking</button></div>`).join('');
+  $('lookupResults').querySelectorAll('[data-use-ref]').forEach(button=>button.onclick=()=>{const found=candidates.find(r=>r.part===button.dataset.useRef);if(found)useEquivalentMatch(found,found.source)});
+ }
+ function findMatching(){const sp=desiredSpec();if(!/^\d{1,3}$/.test(sp.dash)){notifyLookup('Scan a USA Sealing certificate or enter a valid dash number to search.');return}
+  if(!sp.duro){
+   // A missing certificate hardness is NOT a missing size or part number.
+   // Show the matching reference without applying it or asserting unverified material data.
+   const unverified=uniqueMatches([...builtinReferences,...localReferences,...pdfReferences]
+    .filter(r=>r.dash===sp.dash&&r.material==='Buna-N / NBR'&&r.duro==='70A'&&r.profile==='Round'&&/^9452K\d+$/i.test(r.part)));
+   if(unverified.length){
+    $('lookupResults').innerHTML=`<div class="lookupnotice"><b>Dash ${escapeText(sp.dash)} is recognized.</b> ${unverified.length===1?'Reference candidate':'Reference candidates'}: <b>${unverified.map(r=>escapeText(r.part)).join(', ')}</b> (round Buna-N, 70A). <b>Hardness has not been verified.</b> Select 70A after checking the certificate or original packaging, then click <i>Find matching part</i> again to enable the reference. No part number has been applied.</div>`;
+   }else notifyLookup(`Dash ${escapeText(sp.dash)} was entered, but no matching 70A part-number reference is stored. Verify hardness and consult the catalog.`);
+   return;
+  }
+  if(sp.material!=='Buna-N / NBR'||sp.duro!=='70A'){notifyLookup('This offline index is exclusively for round Oil-Resistant Buna-N (NBR), 70A. The certificate does not match this family. No number applied.');return}
+  const matches=uniqueMatches([...builtinReferences,...localReferences,...pdfReferences].filter(r=>checkRef(r,sp)));drawCandidates(matches);
+ }
+
+ // Published catalog importer: extract factual cross-references from supplier's PDF once,
+ // then operate entirely against a local database (no AI, no recurring network queries).
+ const pdfWorkerUrl='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ async function loadPdfLibrary(){
+   if(window.pdfjsLib)return window.pdfjsLib;
+   return new Promise((resolve,reject)=>{
+     const existing=document.getElementById('pdfJsLoader');
+     if(existing){existing.addEventListener('load',()=>resolve(window.pdfjsLib),{once:true});existing.addEventListener('error',()=>reject(new Error('PDF library not available')),{once:true});return}
+     const script=document.createElement('script');script.id='pdfJsLoader';script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+     script.onload=()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF library failed to initialize'));
+     script.onerror=()=>reject(new Error('Cannot load the one-time PDF reader. Connect to the internet and retry, or use CSV import.'));
+     document.head.appendChild(script);
+   });
+ }
+ const pdfMaterials={N70:['Buna-N / NBR','70A','9452K'],N90:['Buna-N / NBR','90A','5308T'],EP70:['EPDM','70A','9557K'],VBR75:['FKM','75A',null],VBL75:['FKM','75A',null],S70:['Silicone','70A',null]};
+ function parseCrossrefLine(line,pageNo){
+   // Uses the BS/AS568 suffix from the vendor's own part ID and the corresponding
+   // McMaster number printed on the SAME line. Never derive a McMaster SKU arithmetically.
+   const clean=String(line||'').replace(/[\u2013\u2014]/g,'-');
+   const match=clean.match(/OR\s*-\s*\d{5}\s*-\s*\d{3}\s*-\s*(N70|N90|EP70|VBR75|VBL75|S70)\s*-\s*(\d{3})\b/i);
+   if(!match)return null;
+   const code=match[1].toUpperCase(),dash=normalizedDash(match[2]),cfg=pdfMaterials[code];if(!cfg)return null;
+   const tokenList=[...new Set((clean.match(/\b\d{3,6}[A-Z]\d{1,6}\b/gi)||[]).map(x=>x.toUpperCase()))];
+   // Ignore other brands, unrelated alternate IDs, and any ambiguous row.
+   const candidate=tokenList.filter(x=>/^9452K/.test(x));
+   if(candidate.length!==1)return null;
+   const [material,duro,prefix]=cfg;
+   if(material!=='Buna-N / NBR'||duro!=='70A'||!candidate[0].startsWith('9452K'))return null;
+   if(/\bBS\s*0?(\d{1,3})\b/i.test(clean)){
+     const bs=normalizedDash(clean.match(/\bBS\s*0?(\d{1,3})\b/i)[1]);if(bs!==dash)return null;
+   }
+   return{dash,part:candidate[0],material,duro,profile:'Round',source:`MBA 2025.2 catalog p.${pageNo} (third-party)`};
+ }
+ function groupedPdfRows(items){
+   // Cluster text cells by baseline height, then sort cells left-to-right.
+   // A small baseline tolerance prevents fragmenting one table row into separate rows.
+   const chunks=items.map(item=>({text:String(item.str||'').trim(),y:Number(item.transform?.[5]||0),x:Number(item.transform?.[4]||0)})).filter(item=>item.text).sort((a,b)=>b.y-a.y||a.x-b.x);
+   const rows=[];for(const ch of chunks){let row=rows.find(r=>Math.abs(r.y-ch.y)<1.6);if(!row){row={y:ch.y,chunks:[]};rows.push(row)}row.chunks.push(ch)}
+   return rows.sort((a,b)=>b.y-a.y).map(row=>row.chunks.sort((a,b)=>a.x-b.x).map(c=>c.text).join(' '));
+ }
+ function parsePdfPage(items,pageNo){
+   const results=[];const rows=groupedPdfRows(items);
+   for(const row of rows){const r=parseCrossrefLine(row,pageNo);if(r)results.push(r)}
+   return results;
+ }
+ function pdfStatus(msg){const e=$('pdfImportStatus');e.textContent=msg;e.dataset.busy='1'}
+ function finishPdfStatus(msg){const e=$('pdfImportStatus');e.textContent=msg;delete e.dataset.busy}
+ async function importCrossreferencePdf(file){
+   if(!file)return;
+   pdfStatus('Loading the local PDF reader…');
+   try{
+     const lib=await loadPdfLibrary();lib.GlobalWorkerOptions.workerSrc=pdfWorkerUrl;
+     const bytes=new Uint8Array(await file.arrayBuffer());const job=lib.getDocument({data:bytes});const pdf=await job.promise;
+     const found=[];for(let i=1;i<=pdf.numPages;i++){
+       const page=await pdf.getPage(i);const content=await page.getTextContent();
+       found.push(...parsePdfPage(content.items,i));
+       if(i%5===0||i===pdf.numPages)pdfStatus(`Reading catalog page ${i} of ${pdf.numPages} · ${found.length} candidate references extracted`);
+     }
+     if(found.length<8)throw new Error('Too few complete McMaster reference rows were recognized. Check that this is the searchable MBA O-Rings cross-reference PDF (2025.2).');
+     const unique=uniqueMatches(found.filter(validRef));
+     pdfReferences=unique;
+     try{localStorage.setItem(pdfStorageKey,JSON.stringify(pdfReferences))}catch(e){finishPdfStatus(`Parsed ${unique.length} mappings, but browser storage was blocked. Export CSV before closing!`);refreshRefCount();findMatching();return}
+     refreshRefCount();finishPdfStatus(`✓ Imported ${unique.length} factual McMaster interchange references from ${pdf.numPages} catalog pages. Stored in your browser for offline use. Missing or conflicting rows are never guessed.`);
+     if(normalizedDash($('dash').value)&&$('duro').value)findMatching();
+   }catch(err){finishPdfStatus('Import failed: '+(err?.message||err)+'. You can still use built-in references and CSV import.');}
+ }
+ $('importPdfIndex').onclick=()=>$('crossrefPdf').click();
+ $('crossrefPdf').onchange=e=>{const f=e.target.files[0];if(f)importCrossreferencePdf(f);e.target.value=''};
+ $('clearPdfIndex').onclick=()=>{if(!confirm('Remove the imported cross-reference PDF index from this browser? Your personally saved references will be preserved.'))return;pdfReferences=[];try{localStorage.removeItem(pdfStorageKey)}catch(e){}refreshRefCount();finishPdfStatus('Imported catalog index cleared. Built-in and personally verified mappings remain available.')};
+ $('exportCompleteIndex').onclick=()=>{
+   const data=uniqueMatches([...localReferences,...pdfReferences,...builtinReferences]);
+   const rows=[['dash','part','material','duro','profile','source'],...data.map(r=>[r.dash,r.part,r.material,r.duro,r.profile,r.source])];
+   const text=rows.map(a=>a.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+   const url=URL.createObjectURL(new Blob([text],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='oring_offline_mcmaster_index.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ window._oringParseCatalogLine=parseCrossrefLine;window._oringParsePdfRows=parsePdfPage;
+
+ $('findPart').onclick=findMatching;
+ $('duro').addEventListener('change',()=>{
+   const dash=normalizedDash($('dash').value);
+   // A 9452K equivalent is valid only for 70A Buna-N. Avoid showing a stale match.
+   if($('partBasis').value==='equivalent'&&$('duro').value!=='70A'&&$('part').value.trim()){
+     $('part').value='';render();updateSourceCards();
+   }
+   if(!dash)return;
+   if(!$('part').value.trim()||$('partBasis').value==='equivalent')findMatching();
+   else notifyLookup(`Manually selected ${$('duro').value||'unverified hardness'}. Original McMaster part number was left unchanged; use Find matching part to check a cross-reference.`,'ok');
+ });
+ function fillCertificateWithoutMc(p){
+  if(!p.dash){notifyLookup('Certificate size not recognized. Rescan before starting a new lot.');return}
+  if(p.duro&&$('duro').value&&p.duro!==$('duro').value){notifyLookup(`Certificate OCR reads ${p.duro}, but you selected ${$('duro').value}. Verify the hardness and correct the dropdown before continuing.`);return}
+  // New manufacturer-only lot; reset previous supplier and certificate association.
+  for(const id of ['part','date','sku'])$(id).value='';
+  clearCertFields();sources.mc=null;linkedCertKey=null;pendingCert=null;certOnlyDash=p.dash;
+  $('dash').value=dashKey(p.dash);$('partBasis').value='equivalent';$('width').value='';
+  if(p.material)$('material').value=p.material;
+  $('manufacturer').value='USA Sealing';
+  // A reviewed certificate with a recognized durometer fills an empty dropdown.
+  // If a manual choice already conflicts, the guard above blocks this workflow.
+  if(p.duro&&!$('duro').value)$('duro').value=p.duro;
+  if(p.batch)$('batch').value=p.batch;if(p.cure)$('cure').value=p.cure;if(p.original)$('certQty').value=p.original;
+  if(p.color)$('color').value=p.color;if(p.shelfLife)$('shelfLife').value=p.shelfLife;
+  sources.cert=p;requireReview();updateSourceCards();render();$('ocrResults').style.display='none';
+  findMatching();status('Manufacturer-only lot started. Searching validated McMaster equivalents by dash size, Buna-N, round profile and hardness.','success');
+ }
+ $('certOnlyStart').onclick=()=>{if(lastParsed?.cert)fillCertificateWithoutMc(lastParsed)};
+ function currentRef(){return{dash:normalizedDash($('dash').value),part:$('part').value.trim().toUpperCase(),duro:$('duro').value||'70A',material:$('material').value,profile:'Round',source:'user verified',verified:true}}
+ function upsertRef(r){const idx=localReferences.findIndex(q=>q.part===r.part);if(idx>=0)localReferences[idx]=r;else localReferences.push(r);persistReferences()}
+ $('saveReference').onclick=()=>{const r=currentRef();if(!/^\d{3,6}[A-Z]\d{1,6}$/.test(r.part)||!/^\d{1,3}$/.test(r.dash)){notifyLookup('Enter a valid McMaster part and dash number before saving.');return}
+   if(!$('duro').value){notifyLookup('Choose a verified durometer before saving the cross-reference.');return}
+   if(!confirm(`Did you independently verify that McMaster ${r.part} is dash ${r.dash}, ${r.material}, ${r.duro}, round profile? Save only after checking a real McMaster label or product page.`))return;
+   upsertRef(r);notifyLookup(`Saved verified reference ${r.part} ↔ dash ${r.dash}. It can now be suggested automatically for certificate-only stock.`,'ok')};
+ $('exportReferences').onclick=()=>{const rows=[['dash','part','material','duro','profile','source'],...localReferences.map(r=>[r.dash,r.part,r.material,r.duro,r.profile,r.source])];const data=rows.map(a=>a.map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='oring_verified_references.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+ $('importReferences').onclick=()=>$('referenceFile').click();
+ $('referenceFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const lines=(await f.text()).split(/\r?\n/);let n=0;
+  for(const line of lines){const cells=[...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>(m[1]??m[2]??'').replace(/""/g,'"').trim());if(cells[0]==='dash')continue;const [dash,part,material,duro,profile]=cells;
+   if(/^\d{1,3}$/.test(dash||'')&&/^\d{3,6}[A-Z]\d{1,6}$/.test((part||'').toUpperCase())&&['Buna-N / NBR','FKM','EPDM','Silicone'].includes(material)&&/^(?:50|60|70|75|90)A$/.test(duro||'')&&profile==='Round'){upsertRef({dash:normalizedDash(dash),part:part.toUpperCase(),material,duro,profile,source:'imported / review source',verified:true});n++}}
+  e.target.value='';notifyLookup(`Imported ${n} reference rows. Import only catalogs that have been checked for accuracy.`,'ok');};
+ function examinePastedCatalog(raw){const t=String(raw||'').replace(/[—–−]/g,'-');const inter=(t.match(/MCMASTER\s*[- ]\s*CARR\s+([0-9]{3,6}[A-Z]\d{1,6})/i)||[])[1];
+  const matches=inter?[inter.toUpperCase()]:[...new Set((t.match(/\b\d{3,6}[A-Z]\d{1,6}\b/gi)||[]).map(x=>x.toUpperCase()))];
+  const dash=normalizedDash((t.match(/\bDash\s*(?:Number|No\.?|#)\s*[:|]?\s*[-]?\s*(\d{1,3})\b/i)||t.match(/\bSize\s*[|:]\s*(\d{1,3})\b/i)||t.match(/\b(\d{1,3})\s+O[- ]RING\s+NITRILE/i)||[])[1]||'');
+  const hard=(t.match(/\bDurometer\s*([3-9]0A)\b/i)||t.match(/\b([3-9]0)\s+DUROMETER\b/i)||[])[1]||'';
+  const normalizedHard=/^\d{2}$/.test(hard)?hard+'A':hard;
+  if(matches.length!==1){notifyLookup(matches.length?`Found ${matches.length} part numbers in this text. Paste a SINGLE McMaster product detail page, not a listing with multiple products.`:'No McMaster-style part number recognized. Copy an individual product page.');return}
+  const sp=desiredSpec(),part=matches[0];if(!dash){notifyLookup('The pasted page contains a part number but no readable dash size. Verify the product page and save the mapping manually.');return}
+  if(dash!==sp.dash){notifyLookup(`SIZE MISMATCH: pasted McMaster page dash ${dash}, current certificate dash ${sp.dash}. Did not apply ${part}.`);return}
+  if(!/\bBuna\s*[-]?\s*N\b|\bNBR\b/i.test(t)){notifyLookup('Could not verify Buna-N from this catalog text. Product reference not applied.');return}
+  if(normalizedHard&&sp.duro&&normalizedHard!==sp.duro){notifyLookup(`HARDNESS MISMATCH: catalog ${normalizedHard}, certificate ${sp.duro}. No number applied.`);return}
+  if(!normalizedHard){notifyLookup('Could not read hardness from this catalog text. Confirm 70A (or the certificate hardness) on the McMaster product page before manually saving the part number.');return}
+  if(/\bCross\s*Section\s*Shape\s*[:|]?\s*(Square|X|Double X)\b/i.test(t)){notifyLookup('The catalog part has a non-round cross-section. Not a standard O-ring match.');return}
+  const r={dash,part,duro:normalizedHard,material:'Buna-N / NBR',profile:'Round',source:'catalog text (verify)',verified:false};
+  if(!useEquivalentMatch(r,'pasted catalog page'))return;
+  $('lookupResults').insertAdjacentHTML('beforeend',`<button type="button" class="ocrbutton" id="rememberPasted" style="margin-top:8px">Save this verified catalog reference for future scans</button>`);
+  $('rememberPasted').onclick=()=>{if(confirm(`Save catalog cross-reference ${part} for dash ${dash}, ${normalizedHard}? Only do this if you checked the original McMaster product page.`)){upsertRef({...r,source:'user checked catalog',verified:true});notifyLookup(`Reference ${part} saved. Ready for other dash ${dash} certificates.`,'ok')}};
+ }
+ $('checkCatalogText').onclick=()=>examinePastedCatalog($('catalogText').value);
+ refreshRefCount();
+ updateSourceCards();
+ // Exposed to browser tests only; does not use or transmit customer data.
+ window.ORingOCR={parse,checkRef,examinePastedCatalog,findMatching,fillCertificateWithoutMc};
+})();
+</script>
+
+<script>
+/* Inventory QR decoding shares the existing OCR webcam but does not run OCR. */
+(()=>{
+ const $=el, status=$('bagQrStatus'); if(!status) return;
+ let detector=null,active=false,timer=null,busy=false,qrResetEpoch=0;
+ function say(t,err=false){status.textContent=t;status.className=err?'error':''}
+ async function getDetector(){
+  if(typeof BarcodeDetector==='function'){
+   try{const available=await BarcodeDetector.getSupportedFormats();if(available.includes('qr_code'))return new BarcodeDetector({formats:['qr_code']})}catch(e){}
+  }
+  if(typeof window.jsQR!=='function'){
+   say('Loading QR decoder…');
+   const cdns=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
+   let loaded=false;
+   for(const url of cdns){try{await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=url;script.async=true;script.onload=resolve;script.onerror=()=>reject(Error('Decoder unavailable'));document.head.appendChild(script)});if(typeof window.jsQR==='function'){loaded=true;break}}catch(e){}}
+   if(!loaded)throw Error('Could not load the QR decoder. Check internet access for the first scan, or paste the QR text manually.');
+  }
+  const cv=document.createElement('canvas');
+  return {detect:async source=>{
+   const width=source.videoWidth||source.naturalWidth||source.width,height=source.videoHeight||source.naturalHeight||source.height;
+   if(!width||!height)return [];
+   const f=Math.min(1,1400/Math.max(width,height));cv.width=Math.max(1,Math.round(width*f));cv.height=Math.max(1,Math.round(height*f));
+   const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,0,0,cv.width,cv.height);
+   const pixels=ctx.getImageData(0,0,cv.width,cv.height);
+   const result=window.jsQR(pixels.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});
+   return result?[{rawValue:result.data}]:[];
+  }};
+ }
+ function stop(){active=false;if(timer){clearInterval(timer);timer=null}$('bagQrStop').disabled=true;$('bagQrScan').disabled=false}
+ async function apply(raw){
+  let data;try{data=unpackBagQr(raw)}catch(e){say('QR found, but it is not a valid bag record: '+e.message,true);return false}
+  const summary=`Part: ${data.part}\nDash: ${data.dash}\nQuantity: ${data.qty}\nMaterial: ${data.material}\nDurometer: ${data.duro||'not recorded'}\nManufacturer: ${data.manufacturer||'not recorded'}\nBatch: ${data.batch||'not recorded'}\nCure: ${data.cure||'not recorded'}`;
+  if(!confirm('Replace the current form with this bag record?\n\n'+summary)){say('QR recognized; import cancelled.');return true}
+  window.dispatchEvent(new Event('oring-reset'));
+  for(const id of BAG_QR_FIELDS){const field=$(id);if(!field)continue;if(field.type==='checkbox')field.checked=!!data[id];else field.value=data[id]??''}
+  $('dash').value=data.dash;render();
+  say(`Cloned ${data.part} / dash ${data.dash} / ${data.qty} pieces.`);return true;
+ }
+ async function detect(source){if(!detector)detector=await getDetector();const hits=await detector.detect(source);return hits.find(h=>h.rawValue?.startsWith(BAG_QR_PREFIX))?.rawValue||null}
+ $('bagQrScan').onclick=async()=>{
+  const epoch=qrResetEpoch;
+  try{detector=await getDetector()}catch(e){if(epoch===qrResetEpoch)say(e.message,true);return}
+  if(epoch!==qrResetEpoch)return;
+  const video=$('ocrVideo'); if(video.style.display==='none'||!video.srcObject){$('startCam').click(); say('Starting the webcam. Hold the QR code steady in view.')} else say('Scanning the open webcam view…');
+  active=true;$('bagQrStop').disabled=false;$('bagQrScan').disabled=true;
+  timer=setInterval(async()=>{
+   if(!active||busy||!video.videoWidth||!video.srcObject)return;busy=true;
+   try{const code=await detect(video);if(epoch!==qrResetEpoch)return;if(code){stop();$('stopCam').click();await apply(code)}}catch(e){if(epoch===qrResetEpoch){stop();say('Could not scan QR: '+e.message,true)}}finally{busy=false}
+  },250);
+ };
+ $('bagQrStop').onclick=()=>{stop();say('QR scan stopped.')};
+ $('bagQrFromImage').onclick=async()=>{
+  const epoch=qrResetEpoch;const c=$('ocrCanvas');if(!c.width){say('Load a photo through Choose photo first.',true);return}
+  try{const found=await detect(c);if(epoch!==qrResetEpoch)return;if(found)await apply(found);else say('No O-ring bag QR found in the current photo. Try a closer view.',true)}catch(e){if(epoch===qrResetEpoch)say(e.message,true)}
+ };
+ $('bagQrImport').onclick=()=>apply($('bagQrPaste').value);
+ window.addEventListener('oring-clear-all',()=>{qrResetEpoch++;stop();busy=false;$('bagQrPaste').value='';say('Ready to scan a new bag QR code.');});
+ window.addEventListener('pagehide',stop);
+})();
+</script>
+
+</body></html>
