@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Screen Price Generator — v11.19</title>
+<title>Screen Price Generator — v11.20</title>
 <script>
 (function(){
  let promptEvent=null,refresh=null;
@@ -29,7 +29,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=4">
 <meta name="theme-color" content="#b91c2e">
 <link rel="apple-touch-icon" href="./pearl-crimson-icon-192-r1.png">
-<script>if(location.protocol==='https:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
+<script>if(location.protocol==='https:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});});}</script>
 
 <style>
 :root{--bg:#dfe2e5;--paper:#fff;--ink:#161616;--accent:#b11f2c;--ok:#17643c;--warn:#955600}
@@ -644,7 +644,7 @@ body{background:linear-gradient(155deg,#edf5fb 0%,#d8e9f6 40%,#eef4f9 78%,#dceaf
  <div class="order-shell">
   <section class="order-card">
    <div class="section-heading">Customer / Job</div>
-   <p class="order-keyboard-help"><strong>Keyboard entry:</strong> Left / Right moves between fields, even with a dropdown open. Up / Down changes dropdown choices or navigates ordinary fields. Enter / Shift+Enter advances / goes back. Space opens a dropdown; Escape closes it. Ctrl+Enter adds a new line in notes. Alt + any arrow navigates; Tab works as usual.</p>
+   <p class="order-keyboard-help"><strong>Keyboard entry · v11.20:</strong> All four arrows move between closed fields. Left / Up goes back; Right / Down advances. Space opens a dropdown; Up / Down selects while open, or use Alt+Up / Down when closed. Left / Right leaves an open dropdown. Enter / Shift+Enter advances / goes back. Escape closes the list. Ctrl+Enter adds a new line in notes; Tab works as usual.</p>
    <div class="form-grid">
     <div class="field"><label for="employeeName">Employee Name</label><input id="employeeName" type="text" autocomplete="off"></div>
     <div class="field"><label for="customerName">Customer</label><input id="customerName" type="text" autocomplete="off"></div>
@@ -1120,7 +1120,7 @@ function writePdfOrder(customer,cards){
  objs[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${count} >>`;
  const metadata=objs.length;
  const title=`${customer.customer||'Customer'} - ${customer.date} - Screen Service Order`;
- objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.19) >>`);
+ objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.20) >>`);
  const parts=[];let off=0;
  const writeBytes=bytes=>{parts.push(bytes);off+=bytes.length;};
  const write=s=>writeBytes(encoder.encode(s));
@@ -1225,7 +1225,7 @@ function enhanceEntrySelects(card){
   const label=select.closest('.field')?.querySelector('label')?.textContent||'Selection';button.setAttribute('aria-label',label+(select.dataset.field.endsWith('Frac')?' fraction':''));
   const value=document.createElement('span');value.className='entry-select-value';const arrow=document.createElement('span');arrow.className='entry-select-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='▾';button.append(value,arrow);
   select.hidden=true;select.tabIndex=-1;select.classList.add('entry-native-select');select.after(button);syncEntrySelect(select);
-  select.addEventListener('change',()=>syncEntrySelect(select));button.addEventListener('click',()=>openEntryMenu?.button===button?closeEntryMenu():showEntryMenu(button));
+  select.addEventListener('change',()=>syncEntrySelect(select));button.addEventListener('click',()=>{button.focus();openEntryMenu?.button===button?closeEntryMenu():showEntryMenu(button);});
   button.addEventListener('blur',()=>{if(openEntryMenu?.button===button)closeEntryMenu();});
  }
 }
@@ -1237,29 +1237,27 @@ function focusEntry(el){
  if(el.matches('input[type="text"],input[type="tel"],input[type="number"]')){try{el.select();}catch(_){}}
 }
 function orderEntryKey(event){
- if(event.defaultPrevented||event.isComposing||event.metaKey)return;
- const el=event.target,fields=orderEntryFields(),add=document.getElementById('addScreenBottomBtn'),i=fields.indexOf(el),key=event.key;
- const dropdown=el.classList.contains('entry-select'),expanded=openEntryMenu?.button===el;
- if(el===add){if(key==='ArrowLeft'||key==='ArrowUp'||(key==='Enter'&&event.shiftKey&&!event.ctrlKey&&!event.altKey)){event.preventDefault();focusEntry(fields[fields.length-1]);}return;}
+ if(event.isComposing||event.metaKey||event.defaultPrevented)return;
+ const fields=orderEntryFields(),add=document.getElementById('addScreenBottomBtn'),key=event.key;
+ const el=document.activeElement,i=fields.indexOf(el);
+ const arrows=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+ const backwards=key==='ArrowUp'||key==='ArrowLeft';
+ function consume(){event.preventDefault();event.stopPropagation();}
+ if(el===add){if((arrows.includes(key)&&backwards&&!event.ctrlKey&&!event.shiftKey)||(key==='Enter'&&event.shiftKey&&!event.ctrlKey&&!event.altKey)){consume();focusEntry(fields[fields.length-1]);}return;}
  if(i<0)return;
- if(dropdown&&key==='Escape'&&expanded){event.preventDefault();closeEntryMenu();return;}
- if(key==='Enter'&&event.ctrlKey&&!event.altKey&&el.tagName==='TEXTAREA'){event.preventDefault();el.setRangeText('\n',el.selectionStart,el.selectionEnd,'end');el.dispatchEvent(new Event('input',{bubbles:true}));return;}
- if(event.ctrlKey)return;
- if(dropdown&&(key===' '||key==='F4')&&!event.shiftKey&&!event.altKey){event.preventDefault();expanded?closeEntryMenu():showEntryMenu(el);return;}
- let step=0;
- if(key==='Enter'&&!event.altKey){step=event.shiftKey?-1:1;}
- else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)&&!event.shiftKey){
-  const backwards=key==='ArrowUp'||key==='ArrowLeft';
-  if(dropdown&&!event.altKey&&(key==='ArrowUp'||key==='ArrowDown')){event.preventDefault();stepEntryOption(el.previousElementSibling,backwards?-1:1);return;}
-  // All horizontal arrows navigate, even when a dropdown is expanded.
-  // Vertical arrows in dates and notes remain native unless Alt is held.
-  if(!event.altKey&&(el.tagName==='TEXTAREA'||el.type==='date')&&(key==='ArrowUp'||key==='ArrowDown'))return;
-  step=backwards?-1:1;
- }
- if(!step)return;
- event.preventDefault();closeEntryMenu();const next=fields[i+step]||(step>0&&i===fields.length-1?add:null);if(next)focusEntry(next);
+ const dropdown=el.classList.contains('entry-select'),expanded=openEntryMenu?.button===el;
+ if(dropdown&&key==='Escape'&&expanded){consume();closeEntryMenu();return;}
+ if(key==='Enter'&&event.ctrlKey&&!event.altKey&&el.tagName==='TEXTAREA'){consume();el.setRangeText('\n',el.selectionStart,el.selectionEnd,'end');el.dispatchEvent(new Event('input',{bubbles:true}));return;}
+ if(event.ctrlKey||event.shiftKey&&arrows.includes(key))return;
+ if(dropdown&&(key===' '||key==='F4')&&!event.shiftKey&&!event.altKey){consume();expanded?closeEntryMenu():showEntryMenu(el);return;}
+ // Selection is explicit: Up/Down only selects when the list is open or Alt is held.
+ if(dropdown&&(key==='ArrowUp'||key==='ArrowDown')&&(expanded&&!event.altKey||event.altKey&&!expanded)){consume();stepEntryOption(el.previousElementSibling,backwards?-1:1);return;}
+ // Every closed field uses the same four-arrow policy, including dates and notes.
+ if(!arrows.includes(key)&&!(key==='Enter'&&!event.altKey))return;
+ consume();closeEntryMenu();const step=key==='Enter'?(event.shiftKey?-1:1):(backwards?-1:1);
+ const next=fields[i+step]||(step>0&&i===fields.length-1?add:null);if(next)focusEntry(next);
 }
-orderRoot.addEventListener('keydown',orderEntryKey,{capture:true});
+window.addEventListener('keydown',orderEntryKey,{capture:true});
 document.addEventListener('pointerdown',event=>{if(openEntryMenu&&!openEntryMenu.menu.contains(event.target)&&!openEntryMenu.button.contains(event.target))closeEntryMenu();});
 window.addEventListener('resize',closeEntryMenu);window.addEventListener('scroll',event=>{if(openEntryMenu&&!openEntryMenu.menu.contains(event.target))closeEntryMenu();},true);
 function addAndFocusScreen(){
@@ -1281,7 +1279,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
     <div class="secret-credit-emblem" aria-hidden="true"></div>
     <p class="secret-credit-intro">Created by</p>
     <h2 id="secretCreditName" class="secret-credit-name">Cody H.</h2>
-    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.19</span></p>
+    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.20</span></p>
     <dl class="secret-credit-contacts">
       <dt>Developer</dt><dd><a href="https://github.com/merlin-dev-33" target="_blank" rel="noopener noreferrer">merlin-dev-33 on GitHub</a></dd>
     </dl>
@@ -1292,7 +1290,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
 </div>
 <script>
 (()=>{
-  const APP_VERSION = '11.19';
+  const APP_VERSION = '11.20';
   const versionDisplay = document.getElementById('secretCreditVersion');
   if (versionDisplay) versionDisplay.textContent = 'Version ' + APP_VERSION;
   const title = document.getElementById('secretScreenTitle');
