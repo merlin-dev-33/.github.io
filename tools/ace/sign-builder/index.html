@@ -354,6 +354,27 @@ function loadState(){
     }
   }catch(e){}
   if(!loaded&&EMBEDDED_STATE)state=cloneData(EMBEDDED_STATE);
+  // Consolidation: preserve legacy SKU Wall data only when no newer layout exists.
+  if(!loaded&&!EMBEDDED_STATE){
+    try{
+      if(localStorage.getItem(STORAGE_KEY)===null){
+        const legacyRaw=localStorage.getItem('aceSkuWallTemplateV7');
+        if(legacyRaw){
+          const legacy=JSON.parse(legacyRaw);
+          if(legacy&&Array.isArray(legacy.cards)){
+            const stringOr=(value,fallback)=>typeof value==='string'?value:fallback;
+            state.wall={
+              wallTitle:stringOr(legacy.wallTitle,'BUILDING MATERIALS SKU WALL'),
+              sheetLabel:stringOr(legacy.sheetLabel,'STORE REFERENCE'),
+              category:stringOr(legacy.title,'CATEGORY / GROUP NAME'),
+              cards:Array.from({length:12},(_,i)=>({sku:stringOr(legacy.cards[i]?.sku,''),desc:stringOr(legacy.cards[i]?.desc,''),skuLabel:'SKU #:'}))
+            };
+            localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+          }
+        }
+      }
+    }catch(e){}
+  }
   ensureState();
   const requested=new URLSearchParams(location.search).get('mode');
   mode=MODE_COUNTS[requested]?requested:(state.mode&&MODE_COUNTS[state.mode]?state.mode:'wall');

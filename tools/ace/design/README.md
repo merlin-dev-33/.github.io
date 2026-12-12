@@ -15,8 +15,12 @@ Approved aesthetic reference for the Ace retail utilities. Refined Aero with mod
 - Keep the actual printed signage, SKU sheets, barcodes, order forms, pricing tables and their original print rules unchanged. The interface is themed, not the printed document.
 - Do not alter business logic, pricing data, app IDs, or storage keys during design updates.
 
-Canonical stylesheet: [pearl-crimson-v0.5.css](pearl-crimson-v0.5.css). The launcher and three existing Ace applications embed the same approved rules with local screen-only adapters.
+Canonical stylesheet: [pearl-crimson-v0.5.css](pearl-crimson-v0.5.css). The launcher and two existing Ace applications embed the same approved rules with local screen-only adapters.
 
 ## Ace logo treatment
 
 Use the original logo silhouette with the [crimson satin](ace-logo-crimson.svg) treatment on light backgrounds, and [pearl relief](ace-logo-pearl.svg) on dark rails. These are screen-only variants derived from the existing embedded artwork. Embed them as SVG data URLs in standalone tools. Preserve the original logos in print and in fixed preprinted-stock/template artwork. Do not alter the logo's shape, proportions, or placement.
+
+## Consolidated sign tools
+
+Sign Builder includes the original 12-card SKU Wall mode, duplex cashier binder, large/medium/small signs and preprinted-stock support. The retired standalone SKU Wall v8 is available in repository history. New installations should use Sign Builder. On first use, a saved standalone SKU Wall layout is imported from the same browser origin only when no existing Sign Builder layout or embedded snapshot exists. The legacy storage entry is retained; existing Sign Builder layouts are never overwritten.
