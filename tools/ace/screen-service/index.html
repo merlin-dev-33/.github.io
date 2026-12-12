@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Screen Price Generator — v11.16</title>
+<title>Screen Price Generator — v11.17</title>
 <script>
 (function(){
  let promptEvent=null,refresh=null;
@@ -605,6 +605,13 @@ body{background:linear-gradient(155deg,#edf5fb 0%,#d8e9f6 40%,#eef4f9 78%,#dceaf
 .order-workspace .order-total-label,.order-workspace .agreement{font-size:13px;color:var(--pc-ink)}
 }
 </style>
+<style id="pc-order-keyboard">
+@media screen {
+.order-keyboard-help{margin:2px 0 12px;font:500 13px/1.5 var(--pc-font);color:var(--pc-ink)}
+.order-keyboard-help strong{font-weight:750}
+.order-workspace .field :is(input,select,textarea):focus-visible{outline:3px solid var(--pc-focus);outline-offset:2px}
+}
+</style>
 </head>
 <body>
 <div class="pc-window-titlebar" aria-hidden="true"><div class="pc-window-titlebar-inner"><img src="data:image/png;base64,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" alt="" width="20" height="20" draggable="false"><span>Screen Service</span></div></div>
@@ -626,6 +633,7 @@ body{background:linear-gradient(155deg,#edf5fb 0%,#d8e9f6 40%,#eef4f9 78%,#dceaf
  <div class="order-shell">
   <section class="order-card">
    <div class="section-heading">Customer / Job</div>
+   <p class="order-keyboard-help"><strong>Keyboard entry:</strong> Enter / Shift+Enter moves forward / back. Up / Down moves between ordinary fields or selects a dropdown option. Left / Right moves between dropdowns; Alt + any arrow moves between fields. Ctrl+Enter adds a new line in notes. Tab works as usual.</p>
    <div class="form-grid">
     <div class="field"><label for="employeeName">Employee Name</label><input id="employeeName" type="text" autocomplete="off"></div>
     <div class="field"><label for="customerName">Customer</label><input id="customerName" type="text" autocomplete="off"></div>
@@ -800,13 +808,13 @@ function updateItem(card){
  card.querySelector('.matrix-used').textContent=p.rw&&p.rh?`${p.rw}\" × ${p.rh}\"`:'—';
  card.querySelector('.base-price').textContent=p.base==null?'—':money(p.base);
  card.querySelector('.price-each').textContent=p.each==null?'—':money(p.each);card.querySelector('.line-total').textContent=p.total==null?'—':money(p.total);card.querySelector('.screen-error').textContent=p.error;
- card.dataset.lineTotal=p.total==null?'':String(p.total);card.dataset.priced=p.total==null?'0':'1';updateVisual(card,p);updateTotals();
+ card.dataset.lineTotal=p.total==null?'':String(p.total);card.dataset.quantity=String(p.qty);card.dataset.priced=p.total==null?'0':'1';updateVisual(card,p);updateTotals();
 }
 function updateAll(){[...items.children].forEach(updateItem);}
 function updateTotals(){
- let total=0,incomplete=0;[...items.children].forEach(card=>{const v=Number(card.dataset.lineTotal);if(card.dataset.priced==='1'&&Number.isFinite(v))total+=v;else incomplete++;});
+ let total=0,incomplete=0,screenCount=0;[...items.children].forEach(card=>{const v=Number(card.dataset.lineTotal);screenCount+=Number(card.dataset.quantity)||1;if(card.dataset.priced==='1'&&Number.isFinite(v))total+=v;else incomplete++;});
  document.getElementById('orderTotal').textContent=money(total);
- const status=document.getElementById('orderStatus');status.textContent=incomplete?`${incomplete} screen${incomplete===1?'':'s'} not fully priced`: `${items.children.length} screen${items.children.length===1?'':'s'} • ${money(total)}`;status.classList.toggle('warning',incomplete>0);
+ const status=document.getElementById('orderStatus');status.textContent=incomplete?`${incomplete} screen type${incomplete===1?'':'s'} not fully priced`: `${screenCount} screen${screenCount===1?'':'s'} • ${money(total)}`;status.classList.toggle('warning',incomplete>0);
 }
 function buildPrintGraphic(w,h,widthText,heightText,tabLocation){
  const location=selectedTabLocation(tabLocation);
@@ -907,7 +915,7 @@ function buildPrint(){
  const cornersLabel=f.corners==='45'?'45°':f.corners==='90'?'90° (Plastic Square)':'—';
  const tabLocationLabel=f.tabLocation==='long'?'Long Side':f.tabLocation==='short'?'Short Side':'None';
  return `<div class="print-item"><div class="print-item-title">Screen ${i+1} — ${esc(workLabel(f.workType))}</div><div class="print-item-grid">
-  <div><b>Width:</b> ${esc(widthText)}<br><b>Length:</b> ${esc(heightText)}<br><b>Screen:</b> ${esc(MATERIALS.find(x=>x[0]===f.material)?.[1]||f.material)}<br><b>Quantity:</b> ${esc(f.quantity||'1')}</div>
+  <div><b>Width:</b> ${esc(widthText)}<br><b>Length:</b> ${esc(heightText)}<br><b>Screen:</b> ${esc(MATERIALS.find(x=>x[0]===f.material)?.[1]||f.material)}<br><b>Quantity:</b> ${p.qty>1?`<strong style="font-size:14px;color:#111">${p.qty} IDENTICAL SCREENS</strong>`:esc(p.qty)}</div>
   <div>${f.workType!=='rescreen'?`<b>Frame Color:</b> ${esc(frameColorLabel)}<br><b>Frame Thickness:</b> ${esc(f.frameThickness||'—')}<br><b>Corners:</b> ${esc(cornersLabel)}<br>`:'<b>Service:</b> Rescreen Only'}<br><b>Tabs:</b> ${esc(tabLocationLabel)}</div>
   <div><b>Matrix:</b> ${p.rw&&p.rh?`${p.rw}" × ${p.rh}"`:'—'}<br><b>Price Each:</b> ${p.each==null?'TBD':money(p.each)}<br><b>Line Total:</b> ${p.total==null?'TBD':money(p.total)}</div>
   <div>${buildPrintGraphic(p.w,p.h,widthText,heightText,f.tabLocation)}</div>
@@ -999,6 +1007,13 @@ function writePdfOrder(customer,cards){
   fill(x,y,3,33,red);
   text(x+14,y+21,`Screen ${index+1}`,11.4,true,dark);
   text(x+102,y+21,pdfSafe(workLabel(f.workType)),9.1,false,muted);
+  if(p.qty>1){
+   // Black-on-white, outlined callout stays prominent on monochrome printers.
+   fill(x+388,y+5,126,23,[1,1,1]);
+   box(x+388,y+5,126,23,dark,1.3);
+   text(x+397,y+21,`QTY: ${p.qty}`,14,true,dark);
+   text(x+466,y+20,'SCREENS',8,true,dark);
+  }
   line(x+12,y+33,x+w-12,y+33,soft,.5);
   const mesh=MATERIALS.find(z=>z[0]===f.material)?.[1]||f.material;
   const frameColor=f.frameColor==='mill'?'Mill':f.frameColor==='bronze'?'Bronze':f.frameColor==='white'?'White':'-';
@@ -1007,7 +1022,7 @@ function writePdfOrder(customer,cards){
   text(x+14,y+68,`Width: ${dimText(f.widthWhole,f.widthFrac)}`,9.2,false,dark);
   text(x+14,y+84,`Length: ${dimText(f.heightWhole,f.heightFrac)}`,9.2,false,dark);
   text(x+14,y+100,`Mesh: ${mesh}`,8.8,false,dark);
-  text(x+14,y+116,`Quantity: ${p.qty}`,9.2,false,dark);
+  text(x+14,y+116,`Quantity: ${p.qty}`,p.qty>1?11:9.2,p.qty>1,dark);
   text(x+175,y+52,'FRAME',8.1,true,muted);
   if(f.workType==='rescreen'){
     text(x+175,y+68,'Rescreen only',9.2,false,dark);
@@ -1026,10 +1041,11 @@ function writePdfOrder(customer,cards){
   noteLines.forEach((n,i)=>text(x+14,y+178+i*12,n,8.15,false,muted));
   return h;
  }
- function footer(total,extras,startY){
+ function footer(total,screenCount,startY){
   let y=startY;
   line(margin,y,570,y,soft,.8);y+=26;
   text(margin,y,'Order total',11,true,dark);
+  text(margin+145,y,`Total screens: ${screenCount}`,11,true,dark);
   text(451,y,money(total),19,true,red);
   y+=22;
   const agreement="All screens are paid for in advance and are built to the customer's specifications. By signing, the customer confirms the order details. Any discrepancies in the finished product will be adjusted by Ace Hardware if the final measurements differ from the signed contract. Adjustments must be made within seven days of pickup.";
@@ -1067,7 +1083,7 @@ function writePdfOrder(customer,cards){
   for(const p of pageCards){const h=itemBlock(p,globalIndex++,y);y+=h+7;}
   if(i===count-1){
    const total=cards.reduce((sum,p)=>sum+(p.total||0),0);
-   footer(total,[],y+7);
+   footer(total,cards.reduce((sum,p)=>sum+p.qty,0),y+7);
   }
   closePage();
  }
@@ -1090,7 +1106,7 @@ function writePdfOrder(customer,cards){
  objs[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${count} >>`;
  const metadata=objs.length;
  const title=`${customer.customer||'Customer'} - ${customer.date} - Screen Service Order`;
- objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.16) >>`);
+ objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.17) >>`);
  const parts=[];let off=0;
  const writeBytes=bytes=>{parts.push(bytes);off+=bytes.length;};
  const write=s=>writeBytes(encoder.encode(s));
@@ -1151,7 +1167,54 @@ function printOrder(){
  // create, download, or delete any customer files.
  setTimeout(()=>URL.revokeObjectURL(url),300000);
 }
-document.getElementById('addScreenBtn').addEventListener('click',()=>addItem());document.getElementById('addScreenBottomBtn').addEventListener('click',()=>addItem());document.getElementById('clearOrderBtn').addEventListener('click',clearOrder);document.getElementById('printOrderBtn').addEventListener('click',printOrder);
+// Keyboard-first order entry; only visible order fields participate.
+function orderEntryFields(){
+ return [...orderRoot.querySelectorAll('.order-workspace .field input,.order-workspace .field select,.order-workspace .field textarea')].filter(el=>!el.disabled&&!el.readOnly&&el.tabIndex!==-1&&el.getClientRects().length>0);
+}
+function focusEntry(el){
+ if(!el)return;
+ el.focus();
+ if(el.matches('input[type="text"],input[type="tel"],input[type="number"]')){try{el.select();}catch(_){}}
+}
+function orderEntryKey(event){
+ if(event.defaultPrevented||event.isComposing||event.metaKey)return;
+ const el=event.target,fields=orderEntryFields(),add=document.getElementById('addScreenBottomBtn'),i=fields.indexOf(el),key=event.key;
+ if(el===add){
+  if((key==='Enter'&&event.shiftKey&&!event.ctrlKey&&!event.altKey)||key==='ArrowUp'||key==='ArrowLeft'){event.preventDefault();focusEntry(fields[fields.length-1]);}
+  return;
+ }
+ if(i<0)return;
+ if(key==='Enter'&&event.ctrlKey&&!event.altKey&&el.tagName==='TEXTAREA'){
+  event.preventDefault();
+  el.setRangeText('\n',el.selectionStart,el.selectionEnd,'end');
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+  return;
+ }
+ if(event.ctrlKey)return;
+ let step=0;
+ if(key==='Enter'&&!event.altKey){step=event.shiftKey?-1:1;}
+ else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)&&!event.shiftKey){
+  const backwards=key==='ArrowUp'||key==='ArrowLeft';
+  if(event.altKey){step=backwards?-1:1;}
+  else if(el.tagName==='SELECT'){
+   // Native up/down changes the option; left/right moves between fields.
+   if(key==='ArrowLeft'||key==='ArrowRight')step=backwards?-1:1;
+  }else if(el.tagName!=='TEXTAREA'&&el.type!=='date'){
+   if(key==='ArrowUp'||key==='ArrowDown')step=backwards?-1:1;
+   else if(typeof el.selectionStart==='number'&&el.selectionStart===el.selectionEnd&&((key==='ArrowLeft'&&el.selectionStart===0)||(key==='ArrowRight'&&el.selectionEnd===el.value.length)))step=backwards?-1:1;
+  }
+ }
+ if(!step)return;
+ const next=fields[i+step]||(step>0&&i===fields.length-1?add:null);
+ if(next){event.preventDefault();focusEntry(next);}
+ else if(key==='Enter'){event.preventDefault();}
+}
+orderRoot.addEventListener('keydown',orderEntryKey);
+function addAndFocusScreen(){
+ const card=addItem();
+ focusEntry(card.querySelector('[data-field="workType"]'));
+}
+document.getElementById('addScreenBtn').addEventListener('click',addAndFocusScreen);document.getElementById('addScreenBottomBtn').addEventListener('click',addAndFocusScreen);document.getElementById('clearOrderBtn').addEventListener('click',clearOrder);document.getElementById('printOrderBtn').addEventListener('click',printOrder);
 document.getElementById('orderDate').value=today();addItem();
 const appTitle=document.title;window.addEventListener('afterprint',()=>{document.body.classList.remove('print-order','print-sheets');document.title=appTitle;});
 // Recalculate against edited pricing whenever the user opens the order tab.
@@ -1166,7 +1229,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
     <div class="secret-credit-emblem" aria-hidden="true"></div>
     <p class="secret-credit-intro">Created by</p>
     <h2 id="secretCreditName" class="secret-credit-name">Cody H.</h2>
-    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.16</span></p>
+    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.17</span></p>
     <dl class="secret-credit-contacts">
       <dt>Developer</dt><dd><a href="https://github.com/merlin-dev-33" target="_blank" rel="noopener noreferrer">merlin-dev-33 on GitHub</a></dd>
     </dl>
@@ -1177,7 +1240,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
 </div>
 <script>
 (()=>{
-  const APP_VERSION = '11.14';
+  const APP_VERSION = '11.17';
   const versionDisplay = document.getElementById('secretCreditVersion');
   if (versionDisplay) versionDisplay.textContent = 'Version ' + APP_VERSION;
   const title = document.getElementById('secretScreenTitle');
