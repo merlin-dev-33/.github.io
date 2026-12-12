@@ -1,12 +1,12 @@
 # Pearl Crimson v0.5 — Retail Tools
 
-Approved aesthetic reference for the Ace retail utilities. Refined Aero with modern minimalism: satin crimson, pearl-white surfaces, ice-blue surroundings, restrained bevels and layered shadows. No white outlines on headings.
+Approved aesthetic reference for the Ace retail utilities. Refined Aero with modern minimalism: satin crimson, pearl-white surfaces, ice-blue surroundings, restrained bevels and layered shadows. Typography prioritizes legibility: near-black lettering on light surfaces, without decorative text relief.
 
 ## Rules
 
 - Use the original approved dimensional PNG app icons with transparent corners.
 - Primary actions: crimson lacquer gradient, dark border, subtle top highlight, white lettering with dark text shadow.
-- Secondary and download actions: pearl-white to silver gradient, graphite or crimson lettering, 8 px control radius.
+- Secondary and download actions: pearl-white to silver gradient, graphite lettering, 8 px control radius. Reserve crimson lettering for meaningful semantic accents.
 - Panels: 15 px corner radius, restrained surface gradient, fine border, contact and ambient shadows.
 - Readability first: near-black titles (#101419), graphite body text (#111820), and dark supporting text (#252e38) on pearl/ice. No decorative text shadows or outlines on light surfaces. Prefer 13–16 px for working labels and supporting copy, 700 weight for controls, and 750–800 for headings. Reserve crimson for accents, selected states and primary actions. Preserve all printed typography and geometry.
 - Typography: Segoe UI / system sans-serif. Preserve document typefaces and print geometry.
@@ -16,6 +16,30 @@ Approved aesthetic reference for the Ace retail utilities. Refined Aero with mod
 - Do not alter business logic, pricing data, app IDs, or storage keys during design updates.
 
 Canonical stylesheet: [pearl-crimson-v0.5.css](pearl-crimson-v0.5.css). The launcher and two existing Ace applications embed the same approved rules with local screen-only adapters.
+
+## Approved typography standard — readability revision 2
+
+The final readability treatment was approved on December 12, 2026. It supersedes the earlier burgundy headings and layered text relief. Keep the Pearl Crimson identity in the materials, icons and controls rather than in decorative lettering.
+
+| Element | Standard |
+| --- | --- |
+| Main headings | Near-black `#101419`, 750–800 weight, normal letter spacing |
+| Body text and field values | Dark graphite `#111820`, generally 500 weight |
+| Supporting text | `#252e38`, generally 13–16 px, 500–600 weight |
+| Working field labels | 13 px, 700 weight |
+| Buttons and tabs | 13–14 px, 700 weight |
+| Primary actions and selected tabs | White lettering on satin crimson; subtle dark text shadow permitted |
+| Light-surface typography | No text shadow, outline, glow or decorative relief |
+
+Retain Segoe UI with system sans-serif fallbacks. Reserve crimson lettering for meaningful semantic accents such as destructive actions and price emphasis, not ordinary headings or navigation. Keep disabled states distinct, and never use color alone to communicate state.
+
+### Implementation and acceptance
+
+- Use the canonical `--pc-title-ink`, `--pc-ink` and `--pc-muted` tokens. The screen-only readability rules override the older base typography.
+- Embed the canonical CSS in every standalone Ace HTML utility; use local screen-only adapters for size and weight adjustments, including installation dialogs.
+- Keep gradient fills, dimensional icons, surface shadows, window chrome and existing control states.
+- Keep printable documents, barcode geometry and print typography unchanged.
+- Before releasing new utilities, check actual rendering in Chrome at normal desktop scale, narrow window widths and installed-app mode. Verify that text remains legible, controls do not clip, and printed output is unaffected.
 
 ## Ace logo treatment
 
