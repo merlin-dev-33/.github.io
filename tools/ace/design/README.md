@@ -86,3 +86,7 @@ Screen Service shell cache revision 2 uses network requests with no-store and re
 ### v11.21 contextual help
 
 Keep working forms uncluttered: place the keyboard reference, short technical overview and developer credit in a collapsed-by-default More Info disclosure next to the Customer / Job heading. Use the existing pearl secondary-control styling, near-black typography, and a responsive two-column help panel. The disclosure is screen-only with the order workspace; it must never change keyboard navigation, order calculations or cashier output.
+
+### Toolbar More Info and shared banker entry — Screen Service v11.22 / Sign Builder v25
+
+Place a More Info secondary action immediately after Clear Order / Clear Layout in each utility's primary toolbar. Open a native modal dialog with the keyboard reference, brief technical overview and developer credit; close by button, Escape or clicking the backdrop. Restore focus to the More Info button. Keep help out of printed documents. Screen Service retains the approved v11.20 navigation handler exactly. Sign Builder uses the same four-arrow and Enter policy for all active canvas inputs, with modifier-assisted text editing preserved, and groups retail-sign fields in logical per-sign order. The listener is delegated to window capture and queries live fields so every template, binder side, imported layout and re-render participates. Existing storage, barcode generation, print geometry and business logic are retained.
