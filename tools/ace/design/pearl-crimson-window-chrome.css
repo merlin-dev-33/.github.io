@@ -1,0 +1,26 @@
+/* Pearl Crimson — installed desktop window chrome.
+   The browser retains all native window controls. Ordinary tabs and print are unaffected. */
+.pc-window-titlebar{display:none}
+@media screen and (display-mode: window-controls-overlay){
+  :root{--pc-titlebar-space:calc(env(titlebar-area-y,0px) + env(titlebar-area-height,0px))}
+  body{padding-top:var(--pc-titlebar-space)}
+  .pc-window-titlebar{
+    display:block;position:fixed;z-index:1000;top:0;left:0;right:0;
+    height:var(--pc-titlebar-space);box-sizing:border-box;
+    background:var(--pc-lacquer,linear-gradient(180deg,#c83b4c 0%,#b51e33 42%,#9e142b 66%,#8d1024 100%));
+    box-shadow:inset 0 1px 0 #ffffff40,inset 0 -1px 0 #60091c55;
+    color:#fff;overflow:hidden;user-select:none;pointer-events:none;
+  }
+  .pc-window-titlebar-inner{
+    display:flex;align-items:center;gap:9px;position:absolute;
+    top:env(titlebar-area-y,0px);left:env(titlebar-area-x,0px);
+    width:env(titlebar-area-width,0px);height:env(titlebar-area-height,0px);
+    padding:0 12px;box-sizing:border-box;overflow:hidden;
+    font:600 12px/1.2 var(--pc-font,'Segoe UI',system-ui,sans-serif);
+    text-shadow:0 1px 2px #52071dbf;white-space:nowrap;
+    pointer-events:auto;-webkit-app-region:drag;app-region:drag;
+  }
+  .pc-window-titlebar-inner img{width:20px;height:20px;max-height:75%;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px #52071d55);pointer-events:none}
+  .pc-window-titlebar-inner span{min-width:0;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+}
+@media print{.pc-window-titlebar{display:none!important}}

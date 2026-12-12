@@ -24,3 +24,7 @@ Use the original logo silhouette with the [crimson satin](ace-logo-crimson.svg) 
 ## Consolidated sign tools
 
 Sign Builder includes the original 12-card SKU Wall mode, duplex cashier binder, large/medium/small signs and preprinted-stock support. The retired standalone SKU Wall v8 is available in repository history. New installations should use Sign Builder. On first use, a saved standalone SKU Wall layout is imported from the same browser origin only when no existing Sign Builder layout or embedded snapshot exists. The legacy storage entry is retained; existing Sign Builder layouts are never overwritten.
+
+## Installed desktop title bars
+
+Use the Window Controls Overlay manifest display override with standalone fallback. Extend the canonical satin crimson material into the title-bar area only in overlay display mode; keep the draggable icon/name within the `titlebar-area-*` safe rectangle and leave native controls to the browser. Offset sticky toolbars below the title bar. Hide the custom chrome in regular tabs and in print; preserve application IDs, start URLs and scopes. Browser-controlled buttons and their backgrounds can differ from the custom gradient. Existing installations may need to enable the overlay or reinstall to refresh their manifest.
