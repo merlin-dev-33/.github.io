@@ -56,3 +56,9 @@ Use the Window Controls Overlay manifest display override with standalone fallba
 ## Desktop icon revisions
 
 Chrome treats installed app icon URLs as immutable for update detection. When changing icon artwork, publish it at a new versioned filename and update the manifest, installation dialog, and launcher card references together. Keep app IDs, scopes and start URLs stable. Leave previous icon assets available for older cached pages. Existing installations may require accepting the app icon update or uninstalling/reinstalling without clearing site data.
+
+## Installed application identity — mandatory
+
+Each installable utility on the shared GitHub Pages origin must declare a unique, explicit root-relative manifest `id` including the repository and application directory (for example `/.github.io/tools/ace/screen-service/`). A relative `id: "./"` resolves against the start URL's **origin**, not the manifest's directory; it therefore collides across sibling applications. Keep the corrected IDs stable for future releases. The app's start URL, scope and service-worker cache remain directory-local. The launcher may have a broader scope than the child tools, but its identity must still be distinct.
+
+The December 12, 2026 identity correction applies to all five currently published Merlin apps. Previous shortcuts installed under the shared root ID cannot reliably identify their intended application. Uninstall old conflicting entries via Chrome's installed-app list without clearing site data, refresh the launcher, and reinstall each desired application individually. Existing browser-origin storage keys are unchanged. For release testing, install multiple apps in the same Chrome profile, close and reopen each shortcut, and verify the name, icon and actual launch URL.
