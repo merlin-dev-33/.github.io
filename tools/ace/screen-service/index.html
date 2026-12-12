@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Screen Price Generator — v11.20</title>
+<title>Screen Price Generator — v11.21</title>
 <script>
 (function(){
  let promptEvent=null,refresh=null;
@@ -607,8 +607,24 @@ body{background:linear-gradient(155deg,#edf5fb 0%,#d8e9f6 40%,#eef4f9 78%,#dceaf
 </style>
 <style id="pc-order-keyboard">
 @media screen {
-.order-keyboard-help{margin:2px 0 12px;font:500 13px/1.5 var(--pc-font);color:var(--pc-ink)}
-.order-keyboard-help strong{font-weight:750}
+.order-customer-heading{display:flow-root;margin-bottom:12px}
+.order-customer-heading>.section-heading{float:left;margin:6px 0 0}
+.order-more-info>summary{float:right;display:inline-flex;align-items:center;justify-content:center;gap:9px;list-style:none;cursor:pointer;box-sizing:border-box;min-height:36px;padding:7px 12px;border:1px solid #aebdca;border-radius:var(--pc-radius-control);background:var(--pc-pearl);box-shadow:var(--pc-pearl-shadow);color:var(--pc-ink);font:700 13px/1.2 var(--pc-font);text-shadow:none}
+.order-more-info>summary::-webkit-details-marker{display:none}
+.order-more-info>summary:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px}
+.order-more-info>summary:hover{filter:brightness(1.045)}
+.order-info-chevron{width:7px;height:7px;border-right:2px solid var(--pc-ink);border-bottom:2px solid var(--pc-ink);transform:rotate(45deg);margin-top:-3px}
+.order-more-info[open] .order-info-chevron{transform:rotate(225deg);margin-top:3px}
+.order-info-content{clear:both;position:relative;top:10px;margin:0 0 10px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border:1px solid var(--pc-border);border-radius:var(--pc-radius-control);background:#fff;color:var(--pc-ink);font:500 13px/1.5 var(--pc-font)}
+.order-info-section{min-width:0}
+.order-info-section h3{margin:0 0 10px;color:var(--pc-title-ink);font:750 16px/1.3 var(--pc-font)}
+.order-info-section p{margin:0 0 10px}
+.order-info-keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;margin:0;align-items:start}
+.order-info-keys dt{font-weight:600}.order-info-keys dd{margin:0}
+.order-info-keys kbd{font:700 12px/1.5 var(--pc-font);display:inline-block;padding:0 4px;border:1px solid #bccbd8;border-radius:4px;background:#f1f5f9;color:var(--pc-ink)}
+.order-info-credit{margin-top:12px;padding-top:10px;border-top:1px solid var(--pc-border);color:var(--pc-muted)}
+.order-info-credit a{color:#174c77;overflow-wrap:anywhere}
+@media(max-width:780px){.order-info-content{grid-template-columns:minmax(0,1fr);gap:16px}}
 .order-workspace .field :is(input,select,textarea):focus-visible{outline:3px solid var(--pc-focus);outline-offset:2px}
 }
 </style>
@@ -643,8 +659,32 @@ body{background:linear-gradient(155deg,#edf5fb 0%,#d8e9f6 40%,#eef4f9 78%,#dceaf
  </div>
  <div class="order-shell">
   <section class="order-card">
-   <div class="section-heading">Customer / Job</div>
-   <p class="order-keyboard-help"><strong>Keyboard entry · v11.20:</strong> All four arrows move between closed fields. Left / Up goes back; Right / Down advances. Space opens a dropdown; Up / Down selects while open, or use Alt+Up / Down when closed. Left / Right leaves an open dropdown. Enter / Shift+Enter advances / goes back. Escape closes the list. Ctrl+Enter adds a new line in notes; Tab works as usual.</p>
+   <div class="order-customer-heading"><div class="section-heading">Customer / Job</div>
+    <details class="order-more-info">
+     <summary>More Info <span class="order-info-chevron" aria-hidden="true"></span></summary>
+     <div class="order-info-content">
+      <div class="order-info-section">
+       <h3>Keyboard entry</h3>
+       <dl class="order-info-keys">
+        <dt><kbd>←</kbd> <kbd>↑</kbd></dt><dd>Previous field</dd>
+        <dt><kbd>→</kbd> <kbd>↓</kbd></dt><dd>Next field</dd>
+        <dt><kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd></dt><dd>Next / previous field</dd>
+        <dt><kbd>Space</kbd> / <kbd>Esc</kbd></dt><dd>Open / close dropdown</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd> (open dropdown)</dt><dd>Change option; Left / Right leaves the list</dd>
+        <dt><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Change a closed dropdown's option</dd>
+        <dt><kbd>Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>New line in notes</dd>
+        <dt><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></dt><dd>Standard focus navigation</dd>
+       </dl>
+      </div>
+      <div class="order-info-section">
+       <h3>Under the hood</h3>
+       <p>Screen Service is a self-contained HTML, CSS and JavaScript application. Dimensions and fractions are converted into numeric measurements and matched against embedded pricing matrices by service type, mesh and applicable frame finish. Quantities multiply the unit price, while diagrams and totals update as the order is entered.</p>
+       <p>The app generates a vector PDF locally in memory, including the SKU 44 barcode, screen specifications, quantity callouts and signature lines. It opens a print-ready preview without automatically saving a file. The installed app supports offline use after its shell is cached; order calculations and PDF generation require no server.</p>
+       <div class="order-info-credit"><strong>Designed and developed by Cody H.</strong><br>Merlin · Created August 31, 2026 · v11.21<br><a href="https://github.com/merlin-dev-33" target="_blank" rel="noopener noreferrer">merlin-dev-33 on GitHub</a></div>
+      </div>
+     </div>
+    </details>
+   </div>
    <div class="form-grid">
     <div class="field"><label for="employeeName">Employee Name</label><input id="employeeName" type="text" autocomplete="off"></div>
     <div class="field"><label for="customerName">Customer</label><input id="customerName" type="text" autocomplete="off"></div>
@@ -1120,7 +1160,7 @@ function writePdfOrder(customer,cards){
  objs[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${count} >>`;
  const metadata=objs.length;
  const title=`${customer.customer||'Customer'} - ${customer.date} - Screen Service Order`;
- objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.20) >>`);
+ objs.push(`<< /Title (${pdfEscape(title)}) /Author (ACE Screen Service) /Creator (Screen Price Generator v11.21) >>`);
  const parts=[];let off=0;
  const writeBytes=bytes=>{parts.push(bytes);off+=bytes.length;};
  const write=s=>writeBytes(encoder.encode(s));
@@ -1279,7 +1319,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
     <div class="secret-credit-emblem" aria-hidden="true"></div>
     <p class="secret-credit-intro">Created by</p>
     <h2 id="secretCreditName" class="secret-credit-name">Cody H.</h2>
-    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.20</span></p>
+    <p class="secret-credit-date">Created August 31, 2026 <span class="secret-credit-separator" aria-hidden="true">·</span> <span id="secretCreditVersion">Version 11.21</span></p>
     <dl class="secret-credit-contacts">
       <dt>Developer</dt><dd><a href="https://github.com/merlin-dev-33" target="_blank" rel="noopener noreferrer">merlin-dev-33 on GitHub</a></dd>
     </dl>
@@ -1290,7 +1330,7 @@ document.querySelector('[data-panel="generatorPanel"]').addEventListener('click'
 </div>
 <script>
 (()=>{
-  const APP_VERSION = '11.20';
+  const APP_VERSION = '11.21';
   const versionDisplay = document.getElementById('secretCreditVersion');
   if (versionDisplay) versionDisplay.textContent = 'Version ' + APP_VERSION;
   const title = document.getElementById('secretScreenTitle');
