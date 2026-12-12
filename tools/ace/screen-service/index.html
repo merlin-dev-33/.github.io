@@ -576,6 +576,12 @@ body{background:linear-gradient(155deg,#edf5fb 0%,#d8e9f6 40%,#eef4f9 78%,#dceaf
 .order-workspace .price-row.total strong,.order-workspace .order-total-value{color:var(--pc-crimson-deep)}
 .order-workspace .order-total-label,.order-workspace .agreement{font-size:13px;color:var(--pc-ink)}
 }
+
+/* Preview: keep caption inside card and reserve space for diagram and tabs. */
+.screen-visual-wrap{height:205px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:12px 10px 10px;justify-content:initial}
+.screen-visual-stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.screen-visual{flex:none}
+.visual-label{flex:none;margin:0;line-height:16px;color:#59636d;font-weight:600;text-align:center}
 </style>
 <style id="pc-more-info">
 @media screen {
@@ -759,7 +765,7 @@ function itemTemplate(id,data={}){
     <div class="field span-4"><label>Special Notes</label><textarea data-field="notes"></textarea></div>
    </div></div>
    <aside class="screen-side">
-    <div><div class="screen-visual-wrap"><div class="screen-visual"></div></div><div class="visual-label">Enter width and length</div></div>
+    <div class="screen-visual-wrap"><div class="screen-visual-stage"><div class="screen-visual"></div></div><div class="visual-label">Enter width and length</div></div>
     <div><div class="price-box">
      <div class="price-row"><span>Matrix size</span><span class="matrix-used">—</span></div>
      <div class="price-row"><span>Matrix price</span><span class="base-price">—</span></div>
