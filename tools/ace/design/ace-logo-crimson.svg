@@ -16,7 +16,7 @@
     <stop offset="0" stop-color="white" stop-opacity=".22"/><stop offset="1" stop-color="white" stop-opacity="0"/>
   </radialGradient>
   <filter id="relief" x="-4%" y="-6%" width="108%" height="112%" color-interpolation-filters="sRGB">
-    <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#3e0d20" flood-opacity=".26"/>
+    <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#3e0d20" flood-opacity=".26" result="cast"/>
     <feOffset in="SourceAlpha" dx="0" dy="6" result="lowered"/>
     <feComposite in="SourceAlpha" in2="lowered" operator="out" result="topEdge"/>
     <feFlood flood-color="#ffffff" flood-opacity=".27" result="light"/>
@@ -25,7 +25,7 @@
     <feComposite in="SourceAlpha" in2="raised" operator="out" result="bottomEdge"/>
     <feFlood flood-color="#5c0618" flood-opacity=".32" result="shade"/>
     <feComposite in="shade" in2="bottomEdge" operator="in" result="rim"/>
-    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="highlight"/><feMergeNode in="rim"/></feMerge>
+    <feMerge><feMergeNode in="cast"/><feMergeNode in="SourceGraphic"/><feMergeNode in="highlight"/><feMergeNode in="rim"/></feMerge>
   </filter>
 </defs>
 <g filter="url(#relief)"><g mask="url(#silhouette)"><rect width="1614" height="728" fill="url(#material)"/><rect width="1614" height="728" fill="url(#reflection)"/></g></g>
