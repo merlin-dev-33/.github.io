@@ -28,3 +28,7 @@ Sign Builder includes the original 12-card SKU Wall mode, duplex cashier binder,
 ## Installed desktop title bars
 
 Use the Window Controls Overlay manifest display override with standalone fallback. Extend the canonical satin crimson material into the title-bar area only in overlay display mode; keep the draggable icon/name within the `titlebar-area-*` safe rectangle and leave native controls to the browser. Offset sticky toolbars below the title bar. Hide the custom chrome in regular tabs and in print; preserve application IDs, start URLs and scopes. Browser-controlled buttons and their backgrounds can differ from the custom gradient. Existing installations may need to enable the overlay or reinstall to refresh their manifest.
+
+## Desktop icon revisions
+
+Chrome treats installed app icon URLs as immutable for update detection. When changing icon artwork, publish it at a new versioned filename and update the manifest, installation dialog, and launcher card references together. Keep app IDs, scopes and start URLs stable. Leave previous icon assets available for older cached pages. Existing installations may require accepting the app icon update or uninstalling/reinstalling without clearing site data.
