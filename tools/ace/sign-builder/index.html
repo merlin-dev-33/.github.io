@@ -14,7 +14,7 @@
   const host=document.createElement('div');host.id='desktop-install-panel';document.body.appendChild(host);
   const shadow=host.attachShadow({mode:'open'});
   shadow.innerHTML=`<style>:host{position:fixed;inset:0;z-index:2147483647;font:15px/1.5 system-ui,sans-serif;color:#191b20}@media print{:host{display:none!important}}.veil{position:absolute;inset:0;background:#10182799;display:grid;place-items:center;padding:16px}.panel{box-sizing:border-box;width:min(440px,100%);max-height:90vh;overflow:auto;background:white;border-radius:16px;padding:25px;box-shadow:0 18px 70px #0005}.top{display:flex;align-items:center;gap:14px}.top img{border-radius:12px;width:56px;height:56px}h2{font-size:21px;line-height:1.2;margin:0}p{color:#616975;margin:14px 0}button{font:inherit;font-weight:650;border-radius:9px;padding:11px 15px;cursor:pointer;border:1px solid #d7dbe0;background:#fff;color:#20242b}button.primary{background:#b91c2e;border-color:#b91c2e;color:white}.buttons{display:flex;flex-wrap:wrap;gap:9px}button:focus-visible{outline:3px solid #1269ae;outline-offset:3px}details{font-size:13px;color:#59616b;margin-top:16px}summary{cursor:pointer;font-weight:600}li{margin:6px 0}button[disabled]{opacity:.55;cursor:default}
-@media screen {:host{font-family:var(--pc-font);color:var(--pc-ink)}.panel{background:var(--pc-glass);border:1px solid var(--pc-border);border-radius:var(--pc-radius-panel);box-shadow:var(--pc-panel-shadow);box-shadow:var(--pc-panel-shadow),0 18px 70px #0005}.top h2{color:#961429;text-shadow:var(--pc-text-title);font-weight:750;}p,details{color:var(--pc-muted)}button{background:var(--pc-pearl);color:var(--pc-ink);border:1px solid #aebdca;border-radius:var(--pc-radius-control);box-shadow:var(--pc-pearl-shadow);text-shadow:var(--pc-text-pearl);transition:filter 130ms ease,transform 100ms ease,box-shadow 130ms ease;}button.primary{background:var(--pc-lacquer);color:#fff;border:1px solid #891328;border-radius:var(--pc-radius-control);box-shadow:var(--pc-primary-shadow);text-shadow:var(--pc-text-crimson);}button:hover:not(:disabled){filter:brightness(1.045)}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px;}button[disabled]{background:#e7ebef;color:#626c78;border-color:#c7cfd7;text-shadow:none;box-shadow:none;opacity:1}@media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){transform:none}}}
+@media screen {:host{font-family:var(--pc-font);color:var(--pc-ink)}.panel{background:var(--pc-glass);border:1px solid var(--pc-border);border-radius:var(--pc-radius-panel);box-shadow:var(--pc-panel-shadow);box-shadow:var(--pc-panel-shadow),0 18px 70px #0005}.top h2{color:var(--pc-title-ink);text-shadow:var(--pc-text-title);font-weight:750;}p,details{color:var(--pc-muted)}button{background:var(--pc-pearl);color:var(--pc-ink);border:1px solid #aebdca;border-radius:var(--pc-radius-control);box-shadow:var(--pc-pearl-shadow);text-shadow:var(--pc-text-pearl);transition:filter 130ms ease,transform 100ms ease,box-shadow 130ms ease;}button.primary{background:var(--pc-lacquer);color:#fff;border:1px solid #891328;border-radius:var(--pc-radius-control);box-shadow:var(--pc-primary-shadow);text-shadow:var(--pc-text-crimson);}button:hover:not(:disabled){filter:brightness(1.045)}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px;}button[disabled]{background:#e7ebef;color:#626c78;border-color:#c7cfd7;text-shadow:none;box-shadow:none;opacity:1}@media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){transform:none}}}
 </style><div class="veil"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="install-title"><div class="top"><img src="./pearl-crimson-icon-192-r1.png" alt=""><h2 id="install-title">Install Sign Builder</h2></div><p id="message" aria-live="polite">Install this tool as its own application with a dedicated icon.</p><div class="buttons"><button class="primary" id="install">Install app</button><button id="close">Continue to tool</button></div><details id="help"><summary>Install manually</summary><ul><li>Chrome: open the menu, then Cast, save, and share (or Save and share) → Install page as app.</li><li>Microsoft Edge: open the menu → Apps → Install this site as an app.</li><li>If already installed, launch the app from Start or the browser's installed apps list. Desktop shortcuts can be created through the browser or Windows.</li></ul></details></section></div>`;
   const msg=shadow.getElementById('message'),install=shadow.getElementById('install'),help=shadow.getElementById('help'),close=shadow.getElementById('close');
   function dismiss(){host.remove();refresh=null;history.replaceState(null,'',location.pathname+location.search)}
@@ -215,7 +215,18 @@ input::placeholder{color:#aaa;opacity:1}
 
 /* Restrained screen-only type relief; keep small copy and data crisp. */
 @media screen {
-  .pc-title {text-shadow:var(--pc-text-title);}
+  /* Readability refinement: deep ink and clean, short shadows on pearl/ice. */
+  :root {
+    --pc-title-ink:#641222;
+    --pc-ink:#17212b;
+    --pc-muted:#394858;
+    --pc-text-title:0 1px 1px #233b5726;
+    --pc-text-section:0 1px 1px #233b571a;
+    --pc-text-heading:0 1px 1px #233b5714;
+    --pc-text-pearl:none;
+    --pc-text-crimson:0 1px 1px #52071d99;
+  }
+  .pc-title {color:var(--pc-title-ink);text-shadow:var(--pc-text-title);}
   .pc-section-heading {text-shadow:var(--pc-text-section);}
   .pc-heading {text-shadow:var(--pc-text-heading);}
   .pc-raised-label,.pc-button:not(.pc-primary):not(:disabled),.pc-tab {text-shadow:var(--pc-text-pearl);}
@@ -232,13 +243,13 @@ input::placeholder{color:#aaa;opacity:1}
 @media screen {
 body{background:linear-gradient(155deg,#edf5fb 0%,#d8e9f6 40%,#eef4f9 78%,#dceaf5 100%);background-attachment:fixed;}
 .toolbar{background:linear-gradient(180deg,#ffffffef,#eaf1f7);color:var(--pc-ink);border-top:3px solid var(--pc-crimson);border-bottom:1px solid var(--pc-border);box-shadow:0 3px 12px #263e571a;font-family:var(--pc-font)}
-.toolbar .pc-app-heading{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin:0 5px 0 0;font:750 19px/1.15 var(--pc-font);color:#961429;text-shadow:var(--pc-text-title);font-weight:750;}
+.toolbar .pc-app-heading{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin:0 5px 0 0;font:750 19px/1.15 var(--pc-font);color:var(--pc-title-ink);text-shadow:var(--pc-text-title);font-weight:750;}
 .pc-app-heading img{width:36px;height:36px;flex:none;filter:drop-shadow(0 2px 3px #263e5726)}
 .toolbar button,.toolbar button:hover{background:var(--pc-pearl);color:var(--pc-ink);border:1px solid #aebdca;border-radius:var(--pc-radius-control);box-shadow:var(--pc-pearl-shadow);text-shadow:var(--pc-text-pearl);font:600 13px/1.2 var(--pc-font);min-height:36px;padding:8px 12px;transition:filter 130ms ease,transform 100ms ease,box-shadow 130ms ease;}
 .toolbar button.primary,.toolbar button.primary:hover{background:var(--pc-lacquer);color:#fff;border:1px solid #891328;border-radius:var(--pc-radius-control);box-shadow:var(--pc-primary-shadow);text-shadow:var(--pc-text-crimson);}
 .toolbar button:hover:not(:disabled){filter:brightness(1.045)} .toolbar button:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 5px #16283d32;filter:brightness(.96)} .toolbar button:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px;} .toolbar button:disabled{background:#e7ebef;color:#626c78;border-color:#c7cfd7;box-shadow:none;text-shadow:none;opacity:1;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.toolbar button{transition:none}.toolbar button:active:not(:disabled){transform:none}}
 .toolbar .hint,.toolbar .print-note{color:var(--pc-muted);opacity:1}
-.toolbar .builder-credit{color:var(--pc-muted);opacity:.65}
+.toolbar .builder-credit{color:var(--pc-muted);opacity:1}
 .page{box-shadow:0 5px 22px #263e5730,0 1px 4px #263e5720}
 .toolbar .mode-group,.toolbar .binder-side-group{background:#dce7f0;border:1px solid #b7c5d2;border-radius:9px;padding:3px;gap:3px;overflow:visible;flex-wrap:wrap}
 .toolbar .mode-btn,.toolbar .binder-side-btn,.toolbar .mode-btn:hover,.toolbar .binder-side-btn:hover{background:var(--pc-pearl);color:var(--pc-ink);border:1px solid #aebdca;border-radius:var(--pc-radius-control);box-shadow:var(--pc-pearl-shadow);text-shadow:var(--pc-text-pearl);font-size:12px}

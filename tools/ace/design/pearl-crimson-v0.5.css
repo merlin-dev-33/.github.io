@@ -47,7 +47,18 @@
 
 /* Restrained screen-only type relief; keep small copy and data crisp. */
 @media screen {
-  .pc-title {text-shadow:var(--pc-text-title);}
+  /* Readability refinement: deep ink and clean, short shadows on pearl/ice. */
+  :root {
+    --pc-title-ink:#641222;
+    --pc-ink:#17212b;
+    --pc-muted:#394858;
+    --pc-text-title:0 1px 1px #233b5726;
+    --pc-text-section:0 1px 1px #233b571a;
+    --pc-text-heading:0 1px 1px #233b5714;
+    --pc-text-pearl:none;
+    --pc-text-crimson:0 1px 1px #52071d99;
+  }
+  .pc-title {color:var(--pc-title-ink);text-shadow:var(--pc-text-title);}
   .pc-section-heading {text-shadow:var(--pc-text-section);}
   .pc-heading {text-shadow:var(--pc-text-heading);}
   .pc-raised-label,.pc-button:not(.pc-primary):not(:disabled),.pc-tab {text-shadow:var(--pc-text-pearl);}
