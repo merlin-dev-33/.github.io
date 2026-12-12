@@ -51,7 +51,7 @@ Sign Builder includes the original 12-card SKU Wall mode, duplex cashier binder,
 
 ## Installed desktop title bars
 
-Use the Window Controls Overlay manifest display override with standalone fallback. Extend the canonical satin crimson material into the title-bar area only in overlay display mode; keep the draggable icon/name within the `titlebar-area-*` safe rectangle and leave native controls to the browser. Offset sticky toolbars below the title bar. Hide the custom chrome in regular tabs and in print; preserve application IDs, start URLs and scopes. Browser-controlled buttons and their backgrounds can differ from the custom gradient. Existing installations may need to enable the overlay or reinstall to refresh their manifest.
+Use standard standalone display mode with native browser-managed desktop title bars. Do not request Window Controls Overlay or add custom title-bar markup, gradients, or toolbar offsets. This avoids the browser's optional Show title bar toggle. Preserve Pearl Crimson gradients in the application content, along with application IDs, start URLs and scopes. Existing installations may require reinstalling without clearing site data to refresh the manifest.
 
 ## Desktop icon revisions
 
