@@ -8,7 +8,7 @@ Approved aesthetic reference for the Ace retail utilities. Refined Aero with mod
 - Primary actions: crimson lacquer gradient, dark border, subtle top highlight, white lettering with dark text shadow.
 - Secondary and download actions: pearl-white to silver gradient, graphite or crimson lettering, 8 px control radius.
 - Panels: 15 px corner radius, restrained surface gradient, fine border, contact and ambient shadows.
-- Titles: deep burgundy (#641222) on pearl/ice, with a short, restrained shadow instead of heavy layered relief. Use dark graphite (#17212b) for standard text and #394858 for supporting text. No white outline. Keep small labels and secondary button lettering shadow-free, and preserve the original print typography.
+- Readability first: near-black titles (#101419), graphite body text (#111820), and dark supporting text (#252e38) on pearl/ice. No decorative text shadows or outlines on light surfaces. Prefer 13–16 px for working labels and supporting copy, 700 weight for controls, and 750–800 for headings. Reserve crimson for accents, selected states and primary actions. Preserve all printed typography and geometry.
 - Typography: Segoe UI / system sans-serif. Preserve document typefaces and print geometry.
 - Preserve disabled, destructive, selected and focus states. Use reduced-motion support.
 - Embed the canonical stylesheet into every distributable HTML tool; use screen-only adapters for existing selectors. Never make standalone tools depend on a remote CSS file.

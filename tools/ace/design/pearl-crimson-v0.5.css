@@ -47,17 +47,20 @@
 
 /* Restrained screen-only type relief; keep small copy and data crisp. */
 @media screen {
-  /* Readability refinement: deep ink and clean, short shadows on pearl/ice. */
+  /* Readability first: solid near-black type, no relief on light surfaces. */
   :root {
-    --pc-title-ink:#641222;
-    --pc-ink:#17212b;
-    --pc-muted:#394858;
-    --pc-text-title:0 1px 1px #233b5726;
-    --pc-text-section:0 1px 1px #233b571a;
-    --pc-text-heading:0 1px 1px #233b5714;
+    --pc-title-ink:#101419;
+    --pc-ink:#111820;
+    --pc-muted:#252e38;
+    --pc-text-title:none;
+    --pc-text-section:none;
+    --pc-text-heading:none;
     --pc-text-pearl:none;
     --pc-text-crimson:0 1px 1px #52071d99;
   }
+  .pc-title,.pc-section-heading,.pc-heading {color:var(--pc-title-ink);font-weight:750;letter-spacing:0;}
+  .pc-button:not(:disabled),.pc-tab {font-weight:700;}
+  .pc-input {font-weight:500;}
   .pc-title {color:var(--pc-title-ink);text-shadow:var(--pc-text-title);}
   .pc-section-heading {text-shadow:var(--pc-text-section);}
   .pc-heading {text-shadow:var(--pc-text-heading);}
