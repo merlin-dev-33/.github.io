@@ -1,0 +1,2 @@
+1024 emitted-stub control-flow cases passed; 2 repair cases; normal continuation registers preserved.
+LIMIT: stock GPIO writer modeled; no Pi32v2 hardware, full firmware emulation, or RF testing.
