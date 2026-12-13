@@ -1,0 +1,19 @@
+{
+  "stock_sha256": "c4d0beb5281f3a06d7a56083e1744b925f78ff9917c8364e006418ff0bbd0cd6",
+  "patched_sha256": "2529ed9869b80162452f55f82cd32d428ee3a0f3199675d9cfe11d78c3da0ef2",
+  "stock_app_sha256": "11a07bc0b7f23ba809451256004f26e31547f1c251bbbc5f02ef905c968f9cd3",
+  "patched_app_sha256": "eb0a6de29c387b7473c1ec4df88ce4463c89e17f14c808200579174598e24f2e",
+  "hook": "0x1e5235e",
+  "cave": "0x1ea78f0",
+  "hook_bytes": "c2eac7aa",
+  "stub_bytes": "84e8103080f8101684f80e02c3ff00501e00336053e808104021bdea0d550000fdea8255fdea2555fdea7e55",
+  "app_bytes_changed": 63,
+  "package_crc": "PASS",
+  "flash_crc": "PASS",
+  "app_crc": "PASS",
+  "app_md5": "PASS",
+  "boot_region": "unchanged",
+  "resources": "unchanged except application MD5",
+  "ui_marker": "RX-R1 FW Ver (English UI labels only)",
+  "hardware_test": "NOT RUN"
+}
