@@ -1,0 +1,6 @@
+*.fw
+*.bin
+*.zip
+*.exe
+__pycache__/
+*.pyc
