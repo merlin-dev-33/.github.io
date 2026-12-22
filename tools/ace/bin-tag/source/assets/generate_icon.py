@@ -1,6 +1,8 @@
 """Generate the Pearl Crimson label-printer app icon (Pillow required)."""
 from PIL import Image, ImageDraw, ImageFilter
 import math
+from struct import pack
+from io import BytesIO
 from pathlib import Path
 OUT=Path(__file__).resolve().parent
 N=512; S=2; Z=N*S
@@ -63,4 +65,31 @@ rr((174,398,339,406),3,(125,131,134,255))
 # crisp independent 512 PNG and standard Windows ICO sizes
 im=im.resize((512,512),Image.Resampling.LANCZOS)
 im.save(OUT/'bin-tag-icon.png',optimize=True)
-im.save(OUT/'bin-tag.ico',sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])
+# Explorer and older icon extraction paths expect standard 32-bit DIB
+# frames at small sizes, with a 1-bit AND mask and correct planes metadata.
+# The 256 px frame uses PNG, as supported by Windows Vista and later.
+sizes=[16,24,32,48,64,128,256]
+frames=[]
+for n in sizes:
+    pic=im.resize((n,n),Image.Resampling.LANCZOS).convert('RGBA')
+    if n==256:
+        buf=BytesIO();pic.save(buf,format='PNG',optimize=True);payload=buf.getvalue()
+    else:
+        # ICO DIB height is doubled for the XOR bitmap + AND mask.
+        # Rows are bottom-up; XOR is BGRA with straight alpha.
+        xor=bytearray();andmask=bytearray();stride=((n+31)//32)*4
+        for y in range(n-1,-1,-1):
+            mask=bytearray(stride)
+            for x in range(n):
+                r,g,b,a=pic.getpixel((x,y))
+                xor.extend((b,g,r,a))
+                if a==0:mask[x//8]|=0x80>>(x%8)
+            andmask.extend(mask)
+        header=pack('<IiiHHIIiiII',40,n,n*2,1,32,0,len(xor)+len(andmask),0,0,0,0)
+        payload=header+xor+andmask
+    frames.append(payload)
+directory=bytearray(pack('<HHH',0,1,len(sizes)))
+offset=6+16*len(sizes)
+for n,frame in zip(sizes,frames):
+    directory.extend(pack('<BBBBHHII',n%256,n%256,0,0,1,32,len(frame),offset));offset+=len(frame)
+(OUT/'bin-tag.ico').write_bytes(directory+b''.join(frames))

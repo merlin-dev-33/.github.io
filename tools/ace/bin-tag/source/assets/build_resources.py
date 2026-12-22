@@ -14,9 +14,9 @@ def version_block(key, value=b'', kind=0, children=()):
 
 def t(key,value):return version_block(key,(value+'\0').encode('utf-16le'),1)
 def version():
-    ms=(1<<16)|9;ls=0
+    ms=(1<<16)|9;ls=1<<16
     fixed=pack('<13I',0xFEEF04BD,0x10000,ms,ls,ms,ls,0x3f,0,0x40004,1,0,0,0)
-    strings=version_block('040904B0',children=[t('CompanyName','Store Tools'),t('FileDescription','Bin Tag - Zebra Label Utility'),t('FileVersion','1.9.0'),t('InternalName','Bin_Tag'),t('OriginalFilename','Bin_Tag.exe'),t('ProductName','Store Tools - Bin Tag'),t('ProductVersion','1.9.0')],kind=1)
+    strings=version_block('040904B0',children=[t('CompanyName','Store Tools'),t('FileDescription','Bin Tag - Zebra Label Utility'),t('FileVersion','1.9.1'),t('InternalName','Bin_Tag'),t('OriginalFilename','Bin_Tag.exe'),t('ProductName','Store Tools - Bin Tag'),t('ProductVersion','1.9.1')],kind=1)
     s=version_block('StringFileInfo',kind=1,children=[strings])
     v=version_block('VarFileInfo',kind=1,children=[version_block('Translation',pack('<HH',0x409,1200))])
     return version_block('VS_VERSION_INFO',fixed,children=[s,v])
@@ -26,6 +26,7 @@ _,kind,count=unpack_from('<HHH',ico);assert kind==1
 icons={};group=pack('<HHH',0,1,count)
 for i in range(count):
     w,h,n,res,planes,bits,size,offset=unpack_from('<BBBBHHII',ico,6+16*i)
+    assert planes==1 and bits==32, "ICO must declare 1 plane and 32 bits"
     icons[i+1]={1033:ico[offset:offset+size]}
     group+=pack('<BBBBHHIH',w,h,n,res,planes,bits,size,i+1)
 tree={3:icons,14:{1:{1033:group}},16:{1:{1033:version()}}}

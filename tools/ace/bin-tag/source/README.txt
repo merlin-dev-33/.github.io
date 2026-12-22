@@ -1,4 +1,4 @@
-STORE TOOLS — BIN TAG NATIVE v1.9
+STORE TOOLS — BIN TAG NATIVE v1.9.1
 
 Windows 10/11 x64. Microsoft Edge required for the app window.
 No installer, administrator access, printer driver, or separately installed print service is required.
@@ -64,7 +64,7 @@ border. Notes remain in memory when switching tabs, but are not saved
 between launches. Ctrl+Enter prints using the same exact raster ZPL path.
 Overlong notes and content clipped by calibration offsets are blocked.
 
-v1.9 — first deployment candidate. Uses the approved Pearl Crimson v0.5
+v1.9.1 — first deployment candidate. Uses the approved Pearl Crimson v0.5
 screen design (tools/ace/design/README.md in Store Tools) with canonical CSS
 embedded in index.html. The actual printed raster and label modes are unchanged.
 The Windows executable includes the new multi-size thermal-printer icon and
@@ -78,3 +78,7 @@ and metadata; no resource compiler is required. To regenerate the artwork
 and resources, run assets/generate_icon.py (requires Pillow), followed by
 assets/build_resources.py (standard library only). Windows x64 only.
 This application is not digitally code-signed; Windows may show a warning.
+
+Icon compatibility revision: Windows Explorer receives traditional 32-bit DIB
+frames with AND masks from 16–128 px and a 256 px PNG frame. If Explorer
+shows a cached older icon, download with a new filename.

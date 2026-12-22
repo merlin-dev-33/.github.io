@@ -113,7 +113,7 @@ func main() {
 		defer f.Close()
 		logger.SetOutput(f)
 	}
-	logger.Printf("v1.9 start PID %d", os.Getpid())
+	logger.Printf("v1.9.1 start PID %d", os.Getpid())
 	report := func(text string) { logger.Print(text); message(text + "\n\nDiagnostics: " + logPath) }
 	edge := findEdge()
 	if edge == "" {
